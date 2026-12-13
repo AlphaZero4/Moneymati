@@ -34,9 +34,11 @@ export default function GoalCalculatorPage() {
   const monthlyRate = er / 100 / 12;
   const months = yr * 12;
   const monthlySIP =
-    remainingCorpus <= 0
+    remainingCorpus <= 0 || months <= 0
       ? 0
-      : Math.round((remainingCorpus * monthlyRate) / (Math.pow(1 + monthlyRate, months) - 1));
+      : monthlyRate > 0
+        ? Math.round((remainingCorpus * monthlyRate) / (Math.pow(1 + monthlyRate, months) - 1))
+        : Math.round(remainingCorpus / months); // 0% return: just split the remaining corpus
 
   useEffect(() => {
     return () => { if (animFrameRef.current) clearTimeout(animFrameRef.current); };

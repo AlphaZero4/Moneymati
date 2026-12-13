@@ -8,6 +8,32 @@ import Footer from "@/components/footer";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-inter" });
 
+// Sukanya Samriddhi Yojana: deposits for up to 15 years, the account matures 21 years after
+// opening, and interest is worked out monthly on the balance but credited once a year.
+const SSY_DEPOSIT_YEARS = 15;
+const SSY_MATURITY_YEARS = 21;
+const PERIODS: Record<string, number> = { Monthly: 12, Quarterly: 4, Yearly: 1 };
+
+/** Year-end balances for years 1..21. `annualAmount` is the total deposited per year. */
+function projectSsy(annualAmount: number, frequency: string, tenureYears: number, rate: number): number[] {
+  const perYear = PERIODS[frequency] ?? 1;
+  const everyMonths = 12 / perYear;
+  const depositYears = Math.min(Math.max(0, Math.round(tenureYears)), SSY_DEPOSIT_YEARS);
+  if (annualAmount <= 0 || depositYears === 0) return [];
+  const balances: number[] = [];
+  let balance = 0;
+  for (let year = 1; year <= SSY_MATURITY_YEARS; year++) {
+    let interest = 0;
+    for (let month = 0; month < 12; month++) {
+      if (year <= depositYears && month % everyMonths === 0) balance += annualAmount / perYear;
+      interest += (balance * rate) / 12;
+    }
+    balance += interest;
+    balances.push(balance);
+  }
+  return balances;
+}
+
 export default function SukanyaSamriddhiCalculatorPage() {
   const [amountInvested, setAmountInvested] = useState("50000");
   const [investingFrequency, setInvestingFrequency] = useState("Yearly");
@@ -25,22 +51,10 @@ export default function SukanyaSamriddhiCalculatorPage() {
   const _tenure = parseFloat(tenure) || 0;
   const r = interestRate / 100;
 
-  let maturityValue = 0;
-  if (investingFrequency === "Yearly") {
-    maturityValue = _amountInvested * (((_tenure > 0 ? (Math.pow(1 + r, _tenure) - 1) / r : 0)) * (1 + r));
-  } else if (investingFrequency === "Monthly") {
-    const monthlyRate = r / 12;
-    const months = _tenure * 12;
-    const monthlyAmount = _amountInvested / 12;
-    maturityValue = monthlyAmount * (((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate));
-  } else if (investingFrequency === "Quarterly") {
-    const quarterlyRate = r / 4;
-    const quarters = _tenure * 4;
-    const quarterlyAmount = _amountInvested / 4;
-    maturityValue = quarterlyAmount * (((Math.pow(1 + quarterlyRate, quarters) - 1) / quarterlyRate) * (1 + quarterlyRate));
-  }
-
-  const totalInvested = _amountInvested * _tenure;
+  const balances = projectSsy(_amountInvested, investingFrequency, _tenure, r);
+  const maturityValue = balances[balances.length - 1] ?? 0;
+  const depositYears = Math.min(Math.max(0, Math.round(_tenure)), SSY_DEPOSIT_YEARS);
+  const totalInvested = _amountInvested * depositYears;
   const totalReturns = maturityValue - totalInvested;
   const fmt = (n: number) => n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
@@ -96,22 +110,11 @@ export default function SukanyaSamriddhiCalculatorPage() {
   };
 
   // Chart data: year-by-year invested vs maturity growth
-  const numYears = Math.max(1, Math.min(Math.round(_tenure), 15));
-  const chartBars = Array.from({ length: numYears }, (_, i) => {
-    const y = i + 1;
-    const invested = _amountInvested * y;
-    let value = 0;
-    if (investingFrequency === "Yearly") {
-      value = _amountInvested * (((Math.pow(1 + r, y) - 1) / r) * (1 + r));
-    } else if (investingFrequency === "Monthly") {
-      const mr = r / 12; const m = y * 12; const ma = _amountInvested / 12;
-      value = ma * (((Math.pow(1 + mr, m) - 1) / mr) * (1 + mr));
-    } else {
-      const qr = r / 4; const q = y * 4; const qa = _amountInvested / 4;
-      value = qa * (((Math.pow(1 + qr, q) - 1) / qr) * (1 + qr));
-    }
-    return { year: y, value, invested };
-  });
+  const chartBars = balances.map((value, i) => ({
+    year: i + 1,
+    value,
+    invested: _amountInvested * Math.min(i + 1, depositYears),
+  }));
   const maxValRaw = chartBars.length > 0 ? Math.max(...chartBars.map((b) => b.value)) : 1;
   const maxVal = Number.isFinite(maxValRaw) && maxValRaw > 0 ? maxValRaw : 1;
   const gp = Number.isFinite(graphProgress) ? graphProgress : 0;

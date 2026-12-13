@@ -27,11 +27,13 @@ export default function SIPCalculatorPage() {
   const monthlyRate = _roi / 100 / 12;
   const months = _years * 12;
   const monthlySIP =
-    months > 0 && monthlyRate > 0
-      ? Math.round((_targetAmount * monthlyRate) / (Math.pow(1 + monthlyRate, months) - 1))
-      : 0;
+    months <= 0
+      ? 0
+      : monthlyRate > 0
+        ? Math.round((_targetAmount * monthlyRate) / (Math.pow(1 + monthlyRate, months) - 1))
+        : Math.round(_targetAmount / months); // 0% return: just split the target
   const totalInvested = monthlySIP * months;
-  const totalReturns = _targetAmount - totalInvested;
+  const totalReturns = Math.max(0, _targetAmount - totalInvested); // rounding the SIP up can overshoot slightly
 
   useEffect(() => {
     return () => { if (animFrameRef.current) clearTimeout(animFrameRef.current); };

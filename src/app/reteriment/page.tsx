@@ -11,9 +11,9 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "
 export default function RetirementCalculatorPage() {
   const [monthlyExpenditure, setMonthlyExpenditure] = useState("50000");
   const [yearsToRetirement, setYearsToRetirement] = useState("10");
-  const [lifeExpectancy, setLifeExpectancy] = useState("5000");
+  const [lifeExpectancy, setLifeExpectancy] = useState("85");
   const [inflationRate, setInflationRate] = useState("12");
-  const [retirementAge, setRetirementAge] = useState("12");
+  const [retirementAge, setRetirementAge] = useState("60");
   const [rateOfReturn, setRateOfReturn] = useState("15.1");
   const [pfAccumulated, setPfAccumulated] = useState("12");
   const [monthlyPfContribution, setMonthlyPfContribution] = useState("12");
@@ -38,7 +38,9 @@ export default function RetirementCalculatorPage() {
   const futureMonthlyExp = _monthlyExpenditure * Math.pow(1 + _inflationRate / 100, _yearsToRetirement);
 
   const monthlyReturnRate = _rateOfReturn / 100 / 12;
-  const retirementMonths = _lifeExpectancy * 12;
+  // Years spent in retirement = life expectancy - retirement age (never negative).
+  const _retirementAge = parseFloat(retirementAge) || 0;
+  const retirementMonths = Math.max(0, _lifeExpectancy - _retirementAge) * 12;
   const retirementCorpusFromExp =
     retirementMonths > 0 && monthlyReturnRate > 0
       ? (futureMonthlyExp * (1 - Math.pow(1 + monthlyReturnRate, -retirementMonths))) / monthlyReturnRate
@@ -52,10 +54,11 @@ export default function RetirementCalculatorPage() {
 
   const totalInvestmentsValue = totalPfValue;
 
-  const netRetirementCorpus = Math.max(0, retirementCorpusFromExp - totalPfValue - totalInvestmentsValue);
+  // PF is the only existing investment the form asks for, so it is subtracted once.
+  const netRetirementCorpus = Math.max(0, retirementCorpusFromExp - totalPfValue);
 
   const monthlySIPRequired =
-    netRetirementCorpus <= 0
+    netRetirementCorpus <= 0 || months <= 0
       ? 0
       : Math.round((netRetirementCorpus * sipRate) / (Math.pow(1 + sipRate, months) - 1));
 
@@ -122,7 +125,7 @@ export default function RetirementCalculatorPage() {
       _pfAccumulated * Math.pow(1 + mr, m) +
       (_monthlyPfContribution * (Math.pow(1 + mr, m) - 1)) / mr;
     const futureExp = _monthlyExpenditure * Math.pow(1 + _inflationRate / 100, y);
-    const retMonths = _lifeExpectancy * 12;
+    const retMonths = retirementMonths;
     const mRet = _rateOfReturn / 100 / 12;
     const corpus =
       retMonths > 0 && mRet > 0
@@ -366,7 +369,7 @@ export default function RetirementCalculatorPage() {
                 <label>Retirement Age</label>
                 <div className="ret-input-wrap">
                   <input type="number" value={retirementAge} onChange={(e) => { setRetirementAge(e.target.value); setSubmitted(false); setDone(false); }} placeholder="60" />
-                  <span className="sfx">%</span>
+                  <span className="sfx">yrs</span>
                 </div>
               </div>
               <div className="ret-field">

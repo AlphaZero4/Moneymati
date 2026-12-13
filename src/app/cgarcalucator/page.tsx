@@ -8,17 +8,18 @@ import Footer from "@/components/footer";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-inter" });
 
+const PERIODS_PER_YEAR: Record<string, number> = { Monthly: 12, Quarterly: 4, Yearly: 1 };
+
 export default function CAGRCalculatorPage() {
   const [lsInvestment, setLsInvestment] = useState("50000");
-  const [lsMaturityAmount, setLsMaturityAmount] = useState("10");
-  const [lsYears, setLsYears] = useState("5000");
+  const [lsMaturityAmount, setLsMaturityAmount] = useState("100000");
+  const [lsYears, setLsYears] = useState("5");
 
   const [ulipInvestment, setUlipInvestment] = useState("");
   const [ulipFrequency, setUlipFrequency] = useState("Monthly");
   const [ulipYears, setUlipYears] = useState("15");
-  const [ulipInterimPV, setUlipInterimPV] = useState("12");
   const [ulipMaturityAmount, setUlipMaturityAmount] = useState("");
-  const [ulipYearsAtMaturity, setUlipYearsAtMaturity] = useState("12");
+  const [ulipYearsAtMaturity, setUlipYearsAtMaturity] = useState("20");
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -30,15 +31,35 @@ export default function CAGRCalculatorPage() {
 
   const n = (v: string) => parseFloat(v) || 0;
 
+  // CAGR = (maturity / investment)^(1 / years) - 1
   const lsCAGR =
-    n(lsInvestment) > 0 && n(lsYears) > 0
-      ? (Math.pow(n(lsYears) / n(lsInvestment), 1 / n(lsMaturityAmount)) - 1) * 100
+    n(lsInvestment) > 0 && n(lsMaturityAmount) > 0 && n(lsYears) > 0
+      ? (Math.pow(n(lsMaturityAmount) / n(lsInvestment), 1 / n(lsYears)) - 1) * 100
       : 0;
 
-  const ulipCAGR =
-    n(ulipInvestment) > 0 && n(ulipYearsAtMaturity) > 0 && n(ulipMaturityAmount) > 0
-      ? (Math.pow(n(ulipMaturityAmount) / n(ulipInvestment), 1 / n(ulipYearsAtMaturity)) - 1) * 100
-      : 0;
+  // ULIP: a premium paid at the start of every period for `ulipYears`, one maturity amount
+  // at `ulipYearsAtMaturity`. The annualised return (IRR) is found by bisection.
+  const ulipCAGR = (() => {
+    const premium = n(ulipInvestment);
+    const maturity = n(ulipMaturityAmount);
+    const perYear = PERIODS_PER_YEAR[ulipFrequency] ?? 12;
+    const payments = Math.round(n(ulipYears) * perYear);
+    const horizon = Math.round(n(ulipYearsAtMaturity) * perYear);
+    if (premium <= 0 || maturity <= 0 || payments <= 0 || horizon < payments) return 0;
+    const futureValue = (annual: number) => {
+      const i = Math.pow(1 + annual, 1 / perYear) - 1;
+      let fv = 0;
+      for (let t = 0; t < payments; t++) fv += premium * Math.pow(1 + i, horizon - t);
+      return fv;
+    };
+    let lo = -0.99, hi = 10;
+    if (futureValue(lo) > maturity || futureValue(hi) < maturity) return 0;
+    for (let k = 0; k < 100; k++) {
+      const mid = (lo + hi) / 2;
+      if (futureValue(mid) < maturity) lo = mid; else hi = mid;
+    }
+    return ((lo + hi) / 2) * 100;
+  })();
 
   const fmt = (v: number) =>
     isFinite(v) ? v.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "0.00";
@@ -95,7 +116,7 @@ export default function CAGRCalculatorPage() {
   };
 
   // Build chart data from lumpsum CAGR over years
-  const numYears = Math.max(1, Math.min(Math.round(n(lsMaturityAmount)), 15));
+  const numYears = Math.max(1, Math.min(Math.round(n(lsYears)), 15));
   const chartBars = Array.from({ length: numYears }, (_, i) => {
     const y = i + 1;
     const invested = n(lsInvestment);
@@ -273,7 +294,7 @@ export default function CAGRCalculatorPage() {
               <div className="cagr-field">
                 <label>Maturity Amount *</label>
                 <div className="cagr-input-wrap">
-                  <input type="number" value={lsMaturityAmount} onChange={(e) => { setLsMaturityAmount(e.target.value); setSubmitted(false); setDone(false); }} placeholder="10" />
+                  <input type="number" value={lsMaturityAmount} onChange={(e) => { setLsMaturityAmount(e.target.value); setSubmitted(false); setDone(false); }} placeholder="1,00,000" />
                   <span className="sfx">Years</span>
                 </div>
               </div>
@@ -281,7 +302,7 @@ export default function CAGRCalculatorPage() {
                 <label>Number of years</label>
                 <div className="cagr-input-wrap">
                   <span className="pfx">₹</span>
-                  <input type="number" value={lsYears} onChange={(e) => { setLsYears(e.target.value); setSubmitted(false); setDone(false); }} placeholder="5,000" />
+                  <input type="number" value={lsYears} onChange={(e) => { setLsYears(e.target.value); setSubmitted(false); setDone(false); }} placeholder="5" />
                 </div>
               </div>
             </div>
@@ -330,12 +351,6 @@ export default function CAGRCalculatorPage() {
             </div>
 
             <div className="field-grid-2">
-              <div className="cagr-field">
-                <label>Interim PV {ulipFrequency}</label>
-                <div className="cagr-input-wrap">
-                  <input type="number" value={ulipInterimPV} onChange={(e) => { setUlipInterimPV(e.target.value); setSubmitted(false); setDone(false); }} placeholder="12" />
-                </div>
-              </div>
               <div className="cagr-field">
                 <label>Maturity Amount *</label>
                 <div className="cagr-input-wrap">
