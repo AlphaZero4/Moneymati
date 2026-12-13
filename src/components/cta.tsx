@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
@@ -72,7 +74,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     }
     setErrors({});
     try {
-      const res = await fetch("/api/appointments", {
+      const res = await apiFetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, phone, datetime }),
@@ -165,7 +167,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           }}
         >
           <img
-            src="/best new moneymati logo.svg"
+            src={withBase("/best new moneymati logo.svg")}
             alt="MoneyMati"
             style={{ width: 68, height: 68, borderRadius: 8 }}
           />
@@ -265,7 +267,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             }}
           >
             <img
-              src="/best new moneymati logo.svg"
+              src={withBase("/best new moneymati logo.svg")}
               alt="MoneyMati"
               style={{ width: 36, height: 36, borderRadius: 6 }}
             />
@@ -870,7 +872,7 @@ export default function CTASection() {
     <section
       className={`${playfair.variable} w-full py-24 px-8 flex flex-col items-center justify-center text-center relative`}
       style={{
-        backgroundImage: "url('/ctabg.svg')",
+        backgroundImage: `url('${withBase("/ctabg.svg")}')`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

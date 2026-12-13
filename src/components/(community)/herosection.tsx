@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Dancing_Script, Inter } from "@/lib/google-fonts";
@@ -61,7 +62,7 @@ export default function CommunityHero() {
         }}
       >
         <Image
-          src="/Rectangle 8.svg"
+          src={withBase("/Rectangle 8.svg")}
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center" }}
@@ -81,7 +82,7 @@ export default function CommunityHero() {
         }}
       >
         <Image
-          src="/SVG (6).svg"
+          src={withBase("/SVG (6).svg")}
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center" }}

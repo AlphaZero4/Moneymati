@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Playfair_Display, Inter } from "@/lib/google-fonts";
 
@@ -6,12 +7,12 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["800"], variabl
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter" });
 
 const teamMembers = [
-  { name: "Anjali Bhatt Manda", role: "Founder", image: "/image 7.svg" },
-  { name: "CA Diksha Chainwala Surana", role: "Insurance & Tax Consultant", image: "/image 6.svg" },
-  { name: "Anu Khetan", role: "Partner - Markets", image: "/image 5.svg" },
-  { name: "Jyothi Dt", role: "Consultant - Legal (Wills, Estate Planning)", image: "/image 4.svg" },
-  { name: "Anushka Goyal", role: "Consultant - Technology", image: "/image 3.svg" },
-  { name: "Dilip Singh", role: "Consultant - Technology", image: "/image 2.svg" },
+  { name: "Anjali Bhatt Manda", role: "Founder", image: withBase("/image 7.svg") },
+  { name: "CA Diksha Chainwala Surana", role: "Insurance & Tax Consultant", image: withBase("/image 6.svg") },
+  { name: "Anu Khetan", role: "Partner - Markets", image: withBase("/image 5.svg") },
+  { name: "Jyothi Dt", role: "Consultant - Legal (Wills, Estate Planning)", image: withBase("/image 4.svg") },
+  { name: "Anushka Goyal", role: "Consultant - Technology", image: withBase("/image 3.svg") },
+  { name: "Dilip Singh", role: "Consultant - Technology", image: withBase("/image 2.svg") },
 ];
 
 export default function TeamExperts() {

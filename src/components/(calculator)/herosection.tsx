@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Dancing_Script, Inter } from "@/lib/google-fonts";
@@ -77,7 +78,7 @@ export default function FinancialCalculators() {
           {/* BG image */}
           <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
             <Image
-              src="/financial-planning.svg"
+              src={withBase("/financial-planning.svg")}
               alt=""
               fill
               style={{ objectFit: "cover", objectPosition: "center" }}

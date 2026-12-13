@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useEffect, useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -149,7 +150,7 @@ export default function ReviewsManager() {
   const totalPages = Math.max(1, Math.ceil(reviews.length / 10));
 
   const fetchReviews = () => {
-    fetch("/api/reviews")
+    apiFetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => {
         const items = Array.isArray(data?.items) ? data.items : [];
@@ -175,7 +176,7 @@ export default function ReviewsManager() {
   }, []);
 
   const handleDelete = (id: number) => {
-    fetch(`/api/reviews/${id}`, { method: "DELETE" })
+    apiFetch(`/api/reviews/${id}`, { method: "DELETE" })
       .catch((err) => console.error("Failed to delete review", err))
       .finally(() => fetchReviews());
   };
@@ -194,7 +195,7 @@ export default function ReviewsManager() {
       rating: draft.rating,
       testimonial: draft.testimonial.trim(),
     };
-    fetch("/api/reviews", {
+    apiFetch("/api/reviews", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

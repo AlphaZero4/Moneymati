@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useEffect, useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -106,7 +107,7 @@ export default function ManageBlogs() {
     const isSample = fallbackPosts.some((p) => p.id === id);
     if (isSample) return;
     try {
-      await fetch(`/api/blog/${id}`, { method: "DELETE" });
+      await apiFetch(`/api/blog/${id}`, { method: "DELETE" });
     } catch (e) {
       console.warn("Delete request failed, removing locally", e);
     }
@@ -130,7 +131,7 @@ export default function ManageBlogs() {
     const load = async () => {
       setLoading(true);
       try {
-        const res = await fetch("/api/blog");
+        const res = await apiFetch("/api/blog");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const body = await res.json();
         const data = body?.data ?? [];

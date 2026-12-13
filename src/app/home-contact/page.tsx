@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 import { Playfair_Display, Dancing_Script, Inter } from "@/lib/google-fonts";
@@ -260,7 +261,7 @@ export default function ContactSection() {
                   {socialLinks.map((s) => (
                     <a
                       key={s.name}
-                      href={s.href}
+                      href={withBase(s.href)}
                       target="_blank"
                       rel="noopener noreferrer"
                       title={s.name}

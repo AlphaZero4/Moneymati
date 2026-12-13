@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Inter } from "@/lib/google-fonts";
@@ -78,7 +79,7 @@ export default function SIPCalculatorBanner() {
         >
           {/* Blury background */}
           <Image
-            src="/blury.svg"
+            src={withBase("/blury.svg")}
             alt=""
             fill
             style={{ objectFit: "cover", objectPosition: "center", zIndex: 0 }}
@@ -183,7 +184,7 @@ export default function SIPCalculatorBanner() {
         {/* Right — image */}
         <div className="sip-image-panel" style={{ position: "relative", minHeight: "240px" }}>
           <Image
-            src="/financila-chart.svg"
+            src={withBase("/financila-chart.svg")}
             alt="SIP growth chart"
             fill
             style={{ objectFit: "cover", objectPosition: "center" }}

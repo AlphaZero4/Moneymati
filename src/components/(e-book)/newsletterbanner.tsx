@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState } from "react";
 import { Inter } from "@/lib/google-fonts";
@@ -26,7 +27,7 @@ export default function NewsletterBanner() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/personalize", {
+      const res = await apiFetch("/api/personalize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

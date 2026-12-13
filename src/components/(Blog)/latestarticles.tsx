@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import React, { useEffect, useState } from "react";
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -15,7 +17,7 @@ const DesktopArticleCard: React.FC<{ article: (typeof blogArticles)[number] }> =
   const imgSrc = article.image && article.image.trim() !== "" ? article.image : "/placeholder.svg";
   return (
     <a
-      href={article.href}
+      href={withBase(article.href)}
       style={{
         textDecoration: "none",
         display: "flex",
@@ -162,7 +164,7 @@ const MobileArticleCard: React.FC<{ article: (typeof blogArticles)[number] }> = 
   const imgSrc = article.image && article.image.trim() !== "" ? article.image : "/placeholder.svg";
   return (
     <a
-      href={article.href}
+      href={withBase(article.href)}
       style={{
         textDecoration: "none",
         display: "flex",
@@ -254,7 +256,7 @@ const WeeklyDigest: React.FC = () => {
     }
     setLoading(true);
     try {
-      const res = await fetch("/api/personalize", {
+      const res = await apiFetch("/api/personalize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -359,7 +361,7 @@ export default function LatestArticles() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/blog?published=true")
+    apiFetch("/api/blog?published=true")
       .then((res) => res.json())
       .then((data) => {
         if (cancelled) return;

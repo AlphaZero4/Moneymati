@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { DM_Sans } from "@/lib/google-fonts";
@@ -229,7 +230,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
 
       {/* CTA */}
       <a
-        href={calc.href || "#"}
+        href={withBase(calc.href || "#")}
         style={{
           display: "inline-flex",
           alignItems: "center",

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -270,12 +271,12 @@ export default function CancellationPolicy() {
 
       {/* ── HERO ── */}
       <section className="pp-hero">
-        <img src="/can.svg" alt="" className="pp-hero-bg" />
+        <img src={withBase("/can.svg")} alt="" className="pp-hero-bg" />
         <div className="pp-hero-overlay" />
         <div className="pp-hero-content" data-animate>
           <div className="pp-hero-eyebrow">
             {/* ✅ HOME navigates to home page */}
-            <a href="/">Home</a>
+            <a href={withBase("/")}>Home</a>
             <span>›</span>
             Cancellation Policy
           </div>
@@ -297,7 +298,7 @@ export default function CancellationPolicy() {
             <ol className="pp-toc-list">
               {tocItems.map((item, i) => (
                 <li key={item.href}>
-                  <a href={item.href}>
+                  <a href={withBase(item.href)}>
                     <span className="pp-toc-num">{i + 1}.</span>
                     {item.label}
                   </a>

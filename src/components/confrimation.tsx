@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -27,7 +29,7 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
     setSubmitting(true);
 
     try {
-      const res = await fetch("/api/personalize", {
+      const res = await apiFetch("/api/personalize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -208,7 +210,7 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
 
             <p style={{ textAlign: "center", fontSize: "10px", color: "#aaa", marginTop: "12px", letterSpacing: "0.3px", textTransform: "uppercase" }}>
               By clicking get started, you agree to our{" "}
-              <a href="/privacy-policy" style={{ color: "#11803a", textDecoration: "none" }}>Privacy Policy</a>
+              <a href={withBase("/privacy-policy")} style={{ color: "#11803a", textDecoration: "none" }}>Privacy Policy</a>
             </p>
           </div>
         )}

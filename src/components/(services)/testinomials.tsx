@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -21,21 +22,21 @@ const testimonials: Testimonial[] = [
     quote: '"The Investment Basics webinar was a game-changer. I went from being afraid of the stock market to making my first investment within a week."',
     name: "Priya R.",
     role: "Marketing Executive",
-    avatar: "/Priya R..svg",
+    avatar: withBase("/Priya R..svg"),
   },
   {
     id: 2,
     quote: '"MoneyMati provides the kind of clarity that banks don\'t. The community support is incredible and the experts are truly knowledgeable."',
     name: "Sarah J.",
     role: "Entrepreneur",
-    avatar: "/Sarah J.svg",
+    avatar: withBase("/Sarah J.svg"),
   },
   {
     id: 3,
     quote: '"Finally, a financial platform that speaks my language. I feel empowered and for the first time, in control of my financial future."',
     name: "Elena M.",
     role: "Health Professional",
-    avatar: "/Elena M..svg",
+    avatar: withBase("/Elena M..svg"),
   },
 ];
 

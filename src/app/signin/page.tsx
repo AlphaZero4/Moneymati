@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Inter } from "@/lib/google-fonts";
 import { useState } from "react";
@@ -139,7 +140,7 @@ export default function LoginPage() {
 
         {/* Logo */}
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
-          <img src="/best new moneymati logo.svg" alt="MoneyMati" width={120} height={80} style={{ objectFit: "contain" }} />
+          <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" width={120} height={80} style={{ objectFit: "contain" }} />
         </div>
 
         {/* Card */}
@@ -303,7 +304,7 @@ export default function LoginPage() {
         {/* Sign up link */}
         <p style={{ margin: 0, fontSize: "13px", color: "#64748b" }}>
           Don't have an account?{" "}
-          <a href="/signup" style={{ color: "#11D462", fontWeight: 600, textDecoration: "none" }}>
+          <a href={withBase("/signup")} style={{ color: "#11D462", fontWeight: 600, textDecoration: "none" }}>
             Create An Account
           </a>
         </p>

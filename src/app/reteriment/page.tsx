@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState, useRef, useEffect } from "react";
 import { Inter } from "@/lib/google-fonts";
@@ -279,7 +280,7 @@ export default function RetirementCalculatorPage() {
         style={{ position: "relative", minHeight: "320px", padding: "80px 48px 120px", backgroundColor: "#0d2818" }}
       >
         <img
-          src="/financial-planning.svg"
+          src={withBase("/financial-planning.svg")}
           alt=""
           style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block", zIndex: 0 }}
         />
@@ -287,9 +288,9 @@ export default function RetirementCalculatorPage() {
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg,rgba(14,61,39,0.4) 0%,rgba(26,92,58,0.2) 100%)", zIndex: 1 }} />
         <div className="anim-hero-text" style={{ position: "relative", zIndex: 2, maxWidth: "1200px", margin: "0 auto" }}>
           <div style={{ fontSize: 13, color: "#11D462", marginBottom: 12 }}>
-            <a href="/" style={{ color: "#11D462", textDecoration: "none" }}>Home</a>
+            <a href={withBase("/")} style={{ color: "#11D462", textDecoration: "none" }}>Home</a>
             <span style={{ margin: "0 8px", color: "#ffffff50" }}>›</span>
-            <a href="/calucator" style={{ color: "#11D462", textDecoration: "none" }}>Calculator</a>
+            <a href={withBase("/calucator")} style={{ color: "#11D462", textDecoration: "none" }}>Calculator</a>
             <span style={{ margin: "0 8px", color: "#ffffff50" }}>›</span>
             <span style={{ color: "#11D462", fontWeight: 600 }}>Retirement Calculator</span>
           </div>
@@ -626,7 +627,7 @@ export default function RetirementCalculatorPage() {
               { title: "Sukanya Samriddhi", desc: "Secure your daughter's future.", cls: "anim-calc-card-2", href: "/sukanya", icon: (<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.5 8.75C11.15 8.75 10.8542 8.62917 10.6125 8.3875C10.3708 8.14583 10.25 7.85 10.25 7.5C10.25 7.15 10.3708 6.85417 10.6125 6.6125C10.8542 6.37083 11.15 6.25 11.5 6.25C11.85 6.25 12.1458 6.37083 12.3875 6.6125C12.6292 6.85417 12.75 7.15 12.75 7.5C12.75 7.85 12.6292 8.14583 12.3875 8.3875C12.1458 8.62917 11.85 8.75 11.5 8.75ZM9 18C7.75 18 6.57917 17.7625 5.4875 17.2875C4.39583 16.8125 3.44583 16.1708 2.6375 15.3625C1.82917 14.5542 1.1875 13.6042 0.7125 12.5125C0.2375 11.4208 0 10.25 0 9C0 7.75 0.2375 6.57917 0.7125 5.4875C1.1875 4.39583 1.82917 3.44583 2.6375 2.6375C3.44583 1.82917 4.39583 1.1875 5.4875 0.7125C6.57917 0.2375 7.75 0 9 0C10.25 0 11.4208 0.2375 12.5125 0.7125C13.6042 1.1875 14.5542 1.82917 15.3625 2.6375C16.1708 3.44583 16.8125 4.39583 17.2875 5.4875C17.7625 6.57917 18 7.75 18 9C18 10.25 17.7625 11.4208 17.2875 12.5125C16.8125 13.6042 16.1708 14.5542 15.3625 15.3625C14.5542 16.1708 13.6042 16.8125 12.5125 17.2875C11.4208 17.7625 10.25 18 9 18Z" fill="#11D462"/></svg>) },
               { title: "CAGR Calculator", desc: "Find annual compound returns.", cls: "anim-calc-card-3", href: "/cgarcalucator", icon: (<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 7C2.53333 7 1.70833 6.65833 1.025 5.975C0.341667 5.29167 0 4.46667 0 3.5C0 2.53333 0.341667 1.70833 1.025 1.025C1.70833 0.341667 2.53333 0 3.5 0C4.46667 0 5.29167 0.341667 5.975 1.025C6.65833 1.70833 7 2.53333 7 3.5C7 4.46667 6.65833 5.29167 5.975 5.975C5.29167 6.65833 4.46667 7 3.5 7ZM12.5 16C11.5333 16 10.7083 15.6583 10.025 14.975C9.34167 14.2917 9 13.4667 9 12.5C9 11.5333 9.34167 10.7083 10.025 10.025C10.7083 9.34167 11.5333 9 12.5 9C13.4667 9 14.2917 9.34167 14.975 10.025C15.6583 10.7083 16 11.5333 16 12.5C16 13.4667 15.6583 14.2917 14.975 14.975C14.2917 15.6583 13.4667 16 12.5 16ZM1.4 16L0 14.6L14.6 0L16 1.4L1.4 16Z" fill="#11D462"/></svg>) },
             ].map((item) => (
-              <a key={item.title} href={item.href} className={`calc-link-card ${item.cls}`}>
+              <a key={item.title} href={withBase(item.href)} className={`calc-link-card ${item.cls}`}>
                 <div style={{ width: 40, height: 40, background: "#f0faf4", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 12 }}>{item.icon}</div>
                 <p style={{ fontSize: 14, fontWeight: 700, color: "#0d1f0d", margin: "0 0 6px" }}>{item.title}</p>
                 <p style={{ fontSize: 12, color: "#888", margin: 0 }}>{item.desc}</p>

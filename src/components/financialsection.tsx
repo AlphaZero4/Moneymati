@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Dancing_Script, Playfair_Display, Inter } from "@/lib/google-fonts";
 
@@ -21,7 +22,7 @@ export default function FinancialConfidence() {
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: "url('/Rectangle 3.svg')",
+          backgroundImage: `url('${withBase("/Rectangle 3.svg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           zIndex: 0,
@@ -33,7 +34,7 @@ export default function FinancialConfidence() {
         style={{
           position: "absolute",
           inset: 0,
-          backgroundImage: "url('/finac.svg')",
+          backgroundImage: `url('${withBase("/finac.svg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           zIndex: 1,

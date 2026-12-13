@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 export type BlogArticle = {
   id: string | number;
   title: string;
@@ -16,7 +17,7 @@ export type BlogArticle = {
 export const blogArticles: BlogArticle[] = [
   {
     id: 1,
-    image: "/financial-goals.svg",
+    image: withBase("/financial-goals.svg"),
     title: "Family's Financial Goals",
     excerpt: "As a hashtag #couple we have some mandatory financial goals as a family and some individual goals...",
     author: "Amit Sharma",
@@ -28,7 +29,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     id: 2,
-    image: "/black-swan.svg",
+    image: withBase("/black-swan.svg"),
     title: "How to deal with losses during black swan events?",
     excerpt: "Dealing with substantial portfolio losses during a black swan event requires a combination of emotion...",
     author: "Priya Kapur",
@@ -40,7 +41,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     id: 3,
-    image: "/midas.svg",
+    image: withBase("/midas.svg"),
     title: "The midas touch for your portfolio",
     excerpt: "Add the midas touch to your portfolio. As the founder of Moneymati, I've seen firsthand how a we...",
     author: "Rajesh V.",
@@ -52,7 +53,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     id: 4,
-    image: "/ulips.svg",
+    image: withBase("/ulips.svg"),
     title: "Problems with ULIPs in India",
     excerpt: "Unit Linked Insurance Plans (ULIPs) have historically faced criticism due to several issues that made them...",
     author: "Sarah M.",

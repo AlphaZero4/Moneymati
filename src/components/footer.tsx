@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -14,9 +16,9 @@ const companyLinks = [
 ];
 
 const resourcesLinks = [
-  { label: "Blog",      href: "/blog" },
-  { label: "Courses",   href: "/courses" },
-  { label: "Webinars",  href: "/webinars" },
+  { label: "Blog",      href: "/Blog" },
+  { label: "Courses",   href: "/e-book" },
+  { label: "Webinars",  href: "/services" },
 ];
 
 const legalLinks = [
@@ -50,7 +52,7 @@ export default function Footer() {
     }
     setLoading(true);
     try {
-      const res = await fetch("/api/personalize", {
+      const res = await apiFetch("/api/personalize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -313,9 +315,9 @@ export default function Footer() {
 
           {/* ── 1. Brand ── */}
           <div className="mm-brand-col">
-            <a href="/" style={{ display: "block", width: 100, height: 100, overflow: "hidden", backgroundColor: "#fff", flexShrink: 0 }}>
+            <a href={withBase("/")} style={{ display: "block", width: 100, height: 100, overflow: "hidden", backgroundColor: "#fff", flexShrink: 0 }}>
               <img
-                src="/best new moneymati logo.svg"
+                src={withBase("/best new moneymati logo.svg")}
                 alt="MoneyMati"
                 style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
@@ -354,25 +356,25 @@ export default function Footer() {
 
             {/* Socials */}
             <div className="mm-socials-row">
-              <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
+              <a href={withBase(socialLinks.linkedin)} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/>
                   <circle cx="4" cy="4" r="2"/>
                 </svg>
               </a>
-              <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
+              <a href={withBase(socialLinks.instagram)} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
                 </svg>
               </a>
-              <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
+              <a href={withBase(socialLinks.facebook)} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
                 </svg>
               </a>
-              <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
+              <a href={withBase(socialLinks.twitter)} target="_blank" rel="noopener noreferrer" className="mm-link" style={{ color: "#fff", display: "flex" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
@@ -389,7 +391,7 @@ export default function Footer() {
               <ul className="mm-link-list">
                 {companyLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
+                    <a href={withBase(href)} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
                       {label}
                     </a>
                   </li>
@@ -403,7 +405,7 @@ export default function Footer() {
               <ul className="mm-link-list">
                 {resourcesLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
+                    <a href={withBase(href)} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
                       {label}
                     </a>
                   </li>
@@ -417,7 +419,7 @@ export default function Footer() {
               <ul className="mm-link-list">
                 {legalLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <a href={href} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
+                    <a href={withBase(href)} className="mm-navlink" style={{ fontSize: "0.85rem", color: "#a8c4a8", textDecoration: "none" }}>
                       {label}
                     </a>
                   </li>

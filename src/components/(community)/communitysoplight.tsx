@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { DM_Sans, Playfair_Display } from "@/lib/google-fonts";
@@ -138,7 +139,7 @@ export default function CommunitySpotlight() {
               }}
             >
               <Image
-                src="/DilipSingh.svg"
+                src={withBase("/DilipSingh.svg")}
                 alt="DilipSingh"
                 fill
                 style={{ objectFit: "cover" }}

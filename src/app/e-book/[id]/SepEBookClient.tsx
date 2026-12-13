@@ -1,5 +1,6 @@
 // src/app/e-book/[id]/SepEBookClient.tsx
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import Image from "next/image";
@@ -53,7 +54,7 @@ function MoreGuides({ currentId }: { currentId: number }) {
             <h2 className="more-guides-title">More Guides for You</h2>
             <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "16px", color: "#64748B" }}>Continue your financial education journey.</p>
           </div>
-          <a href="/e-book" style={{ color: "#064E3B", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>View All →</a>
+          <a href={withBase("/e-book")} style={{ color: "#064E3B", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>View All →</a>
         </div>
         <div className="more-guides-grid">
           {others.map((book) => (

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 
@@ -8,27 +9,27 @@ const ebooks = [
     title: "Navratri Financial Empowerment Flip Book",
     badge: "SPECIAL EDITION",
     badgeColor: "#e05a2b",
-    file: "/FLIP-BOOK.pdf",
+    file: withBase("/FLIP-BOOK.pdf"),
     filename: "FLIP-BOOK.pdf",
-    image: "/navatri.svg",  // ← add this
+    image: withBase("/navatri.svg"),  // ← add this
   },
   {
     id: 2,
     title: "5 Investing Mistakes You Must Avoid",
     badge: "INVESTMENT",
     badgeColor: "#0d3d20",
-    file: "/ebook1.pdf",
+    file: withBase("/ebook1.pdf"),
     filename: "ebook1.pdf",
-    image: "/guide-investing-mistakes.svg",   // ← add this
+    image: withBase("/guide-investing-mistakes.svg"),   // ← add this
   },
   {
     id: 3,
     title: "Top Government Saving Schemes",
     badge: "GOVERNMENT",
     badgeColor: "#0d3d20",
-    file: "/ebook2.pdf",
+    file: withBase("/ebook2.pdf"),
     filename: "ebook2.pdf",
-    image: "/piggybank.svg",   // ← add this
+    image: withBase("/piggybank.svg"),   // ← add this
   },
 ];
 
@@ -183,7 +184,7 @@ export default function TopEbooks() {
           <h2 className="ebook-section-title">Top Featuring Ebooks</h2>
           <p className="ebook-section-sub">Expert insights and strategic blueprints for the sophisticated investor.</p>
         </div>
-        <a href="/e-book" className="ebook-view-all">
+        <a href={withBase("/e-book")} className="ebook-view-all">
           View All
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="#11803a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>

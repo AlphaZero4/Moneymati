@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useState, useRef, useEffect } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -21,28 +23,28 @@ export const testimonialsData: TestimonialItem[] = [
     quote: "A wonderful session that taught me to be more confident to manage my investments through diverse mutual funds. I wish to learn more about equities, and how to plan my taxes.",
     name: "Maloncho Raychaudhuri",
     role: "Global Real Estate and Program Lead Workplace Experience @ JPMorganChase",
-    avatar: "/image 14.svg",
+    avatar: withBase("/image 14.svg"),
   },
   {
     stars: 5,
     quote: "You are an inspiration in this field. Wishing you continued success and may the knowledge that you share result in better financial outcomes for those who are not very much into it.",
     name: "Prashantha Sawhney",
     role: "Scaleup CEOs",
-    avatar: "/ps.jpeg",
+    avatar: withBase("/ps.jpeg"),
   },
   {
     stars: 5,
     quote: "Truly inspiring work ... Real impact begins with awareness and action—more power to you and this mission",
     name: "Meenu Krishna",
     role: "Business Consultant",
-    avatar: "/Amara Okafor.svg",
+    avatar: withBase("/Amara Okafor.svg"),
   },
   {
     stars: 5,
     quote: "This was a wonderful session on \"Money Matters for Women\" that covered various aspects on managing money, budgeting, prudent borrowing and rules for investing.",
     name: "Anita K Manda",
     role: "EVP with Broadridge | Founder of The ProjeKT40 | Doctoral Student at ISB",
-    avatar: "/anita.jpeg",
+    avatar: withBase("/anita.jpeg"),
   },
 ];
 
@@ -70,7 +72,7 @@ export default function Testimonials() {
   const [dbReviews, setDbReviews] = useState<TestimonialItem[]>([]);
 
   const fetchReviews = () => {
-    fetch("/api/reviews")
+    apiFetch("/api/reviews")
       .then((res) => res.json())
       .then((data) => {
         const items = Array.isArray(data?.items) ? data.items : [];

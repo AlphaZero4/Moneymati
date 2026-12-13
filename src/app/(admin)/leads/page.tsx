@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useEffect, useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -21,7 +22,7 @@ export default function LeadsPage() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await fetch("/api/admin/leads");
+        const res = await apiFetch("/api/admin/leads");
         const data = await res.json();
         setLeads(data.items ?? []);
       } catch (err) {

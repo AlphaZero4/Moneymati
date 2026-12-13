@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -7,18 +8,18 @@ import Footer from "@/components/footer";
 import { useRouter } from "next/navigation";
 
 const relatedArticles = [
-  { tag: "READ MORE", image: "/blog-family.svg", title: "Family's Financial Goals", showTag: false },
-  { tag: "READ MORE", image: "/blog-blackswan.svg", title: "How to deal with losses during black swan events?", showTag: true },
-  { tag: "READ MORE", image: "/blog-nps.svg", title: "NPS: The Game Changer", showTag: true },
+  { tag: "READ MORE", image: withBase("/blog-family.svg"), title: "Family's Financial Goals", showTag: false },
+  { tag: "READ MORE", image: withBase("/blog-blackswan.svg"), title: "How to deal with losses during black swan events?", showTag: true },
+  { tag: "READ MORE", image: withBase("/blog-nps.svg"), title: "NPS: The Game Changer", showTag: true },
 ];
 
 function Breadcrumb() {
   const router = useRouter();
   return (
     <nav className="breadcrumb anim-breadcrumb" style={{ marginBottom: "20px", display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-      <a href="/" onClick={e => { e.preventDefault(); router.push("/"); }}>Home</a><span>&gt;</span>
-      <a href="/Blog" onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Blog</a><span>&gt;</span>
-      <a href="/blog/insurance" onClick={e => { e.preventDefault(); router.push("/blog/insurance"); }}>Insurance</a><span>&gt;</span>
+      <a href={withBase("/")} onClick={e => { e.preventDefault(); router.push("/"); }}>Home</a><span>&gt;</span>
+      <a href={withBase("/Blog")} onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Blog</a><span>&gt;</span>
+      <a href={withBase("/Blog")} onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Insurance</a><span>&gt;</span>
       <span style={{ color: "#555", fontWeight: 400 }}>Problems with ULIPs in India</span>
     </nav>
   );
@@ -161,7 +162,7 @@ export default function ULIPsBlog() {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/Hero Section2.svg"
+                src={withBase("/Hero Section2.svg")}
                 alt="Problems with ULIPs in India"
                 style={{
                   position: "absolute",

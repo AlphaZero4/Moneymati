@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React, { useState } from "react";
 import { Playfair_Display, DM_Sans, Inter } from "@/lib/google-fonts";
@@ -33,9 +34,9 @@ const discussions: Discussion[] = [
     replies: 142,
     views: "2.1k",
     lastPostUser: "Sarah M.",
-    lastPostAvatar: "/sarah.svg",
+    lastPostAvatar: withBase("/sarah.svg"),
     isHot: true,
-    authorAvatar: "/alexander.svg",
+    authorAvatar: withBase("/alexander.svg"),
     online: true,
   },
   {
@@ -47,7 +48,7 @@ const discussions: Discussion[] = [
     replies: 56,
     views: "890",
     lastPostUser: undefined,
-    authorAvatar: "/marcus.svg",
+    authorAvatar: withBase("/marcus.svg"),
     online: false,
   },
   {
@@ -59,8 +60,8 @@ const discussions: Discussion[] = [
     replies: 312,
     views: "5.4k",
     lastPostUser: "James K.",
-    lastPostAvatar: "/james.svg",
-    authorAvatar: "/elena.svg",
+    lastPostAvatar: withBase("/james.svg"),
+    authorAvatar: withBase("/elena.svg"),
     online: true,
   },
 ];

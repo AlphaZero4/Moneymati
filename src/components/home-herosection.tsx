@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Playfair_Display, Dancing_Script, Inter } from "@/lib/google-fonts";
 
@@ -25,7 +26,7 @@ export default function MeetTheTeamHero() {
     >
       {/* Background SVG */}
       <img
-        src="/SVG (7).svg"
+        src={withBase("/SVG (7).svg")}
         alt=""
         style={{
           position: "absolute",

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useRouter } from "next/navigation";
 import { Playfair_Display, Dancing_Script, DM_Sans } from "@/lib/google-fonts";
@@ -153,7 +154,7 @@ const FeaturedArticleCard: React.FC<FeaturedArticleCardProps> = ({
         <div
           className="featured-bg"
           style={{
-            backgroundImage: `url('/${bgImage}')`,
+            backgroundImage: `url('${withBase("/" + bgImage)}')`,
           }}
         />
 

@@ -1,3 +1,5 @@
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 import Image from "next/image";
 import { Playfair_Display } from "@/lib/google-fonts";
 import { useEffect, useState } from "react";
@@ -19,7 +21,7 @@ const staticWebinars: PublicWebinar[] = [
     title: "Shubharambh – Make Your Financial Plan",
     description:
       "Learn how to build a diversified investment portfolio from scratch with expert guidance.",
-    image: "/webinar1.svg",
+    image: withBase("/webinar1.svg"),
     link: "",
   },
   {
@@ -27,7 +29,7 @@ const staticWebinars: PublicWebinar[] = [
     title: "Nipuna – Equity Investing",
     description:
       "Discover strategies to make your money work harder and grow your wealth faster.",
-    image: "/webinar2.svg",
+    image: withBase("/webinar2.svg"),
     link: "",
   },
   {
@@ -35,7 +37,7 @@ const staticWebinars: PublicWebinar[] = [
     title: "Nivritti – Make your Retirement Plan",
     description:
       "A hands-on workshop to help you understand the stock market and make your first investment.",
-    image: "/webinar3.svg",
+    image: withBase("/webinar3.svg"),
     link: "",
   },
 ];
@@ -79,7 +81,7 @@ function StatusButton({
   if (status === "live") {
     return (
       <a
-        href={link || "#"}
+        href={withBase(link || "#")}
         target="_blank"
         rel="noopener noreferrer"
         className="bg-[#4CAF50] text-white text-xs font-semibold px-5 py-2 rounded-full w-fit hover:bg-[#43a047] transition-colors inline-block"
@@ -115,7 +117,7 @@ export default function WebinarsSection() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/webinars");
+        const res = await apiFetch("/api/webinars");
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
         const items = Array.isArray(data?.items) ? data.items : [];
@@ -126,7 +128,7 @@ export default function WebinarsSection() {
             title: w.title ?? `Webinar ${idx + 1}`,
             description: w.description ?? "Join us to learn more about personal finance and investing.",
             link: w.link ?? "#",
-            image: "/webinar1.svg",
+            image: withBase("/webinar1.svg"),
             status: status === "live" || status === "completed" || status === "upcoming" ? status : undefined,
           } satisfies PublicWebinar;
         });

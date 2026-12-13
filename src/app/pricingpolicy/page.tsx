@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -492,7 +493,7 @@ export default function PricingPolicy() {
 
       {/* ── HERO ── */}
       <section className="pp-hero">
-        <img src="/Header.svg" alt="" className="pp-hero-bg" />
+        <img src={withBase("/Header.svg")} alt="" className="pp-hero-bg" />
         <div className="pp-hero-overlay" />
         <div className="pp-hero-content" data-animate>
           <h1 className="pp-hero-title">Pricing Policy</h1>
@@ -526,7 +527,7 @@ export default function PricingPolicy() {
             <ol className="pp-toc-list">
               {tocItems.map((item, i) => (
                 <li key={item.href}>
-                  <a href={item.href}>
+                  <a href={withBase(item.href)}>
                     <span className="pp-toc-num">{i + 1}.</span>
                     {item.label}
                   </a>

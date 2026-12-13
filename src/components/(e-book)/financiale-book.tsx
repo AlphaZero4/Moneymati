@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Dancing_Script, Inter } from "@/lib/google-fonts";
@@ -49,10 +51,10 @@ const categoryIcon = (label: string) => {
 const TAGS = ["Equity", "SIP", "Money Mati", "Money", "Budget Planning", "Invest"];
 
 const CARD_IMAGES: Record<number, string> = {
-  1: "/i1.svg",
-  2: "/i2 (2).svg",
-  3: "/i3 (2).svg",
-  4: "/i4 (2).svg",
+  1: withBase("/i1.svg"),
+  2: withBase("/i2 (2).svg"),
+  3: withBase("/i3 (2).svg"),
+  4: withBase("/i4 (2).svg"),
 };
 
 /* ── shared download button style ── */
@@ -82,7 +84,7 @@ function PublicationCard({ pub }: { pub: { id: number; category: string; categor
       onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 10px rgba(0,0,0,0.06)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
     >
       <div style={{ width: "100%", height: "160px", position: "relative", overflow: "hidden" }}>
-        <img src={CARD_IMAGES[pub.id] ?? "/i1.svg"} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+        <img src={CARD_IMAGES[pub.id] ?? withBase("/i1.svg")} alt={pub.title} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
       </div>
       <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "8px", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
@@ -143,7 +145,7 @@ export default function FinancialResources() {
   const featured = publications[0];
   const openFlipBook = () => {
     if (typeof window !== "undefined") {
-      window.open("/FLIP-BOOK.pdf", "_blank", "noopener,noreferrer");
+      window.open(withBase("/FLIP-BOOK.pdf"), "_blank", "noopener,noreferrer");
     }
   };
 
@@ -159,7 +161,7 @@ export default function FinancialResources() {
   React.useEffect(() => {
     const loadCounts = async () => {
       try {
-        const res = await fetch("/api/admin/ebooks");
+        const res = await apiFetch("/api/admin/ebooks");
         if (!res.ok) throw new Error("Failed to fetch categories");
         const data = await res.json();
         const items: { category?: string }[] = data?.items ?? [];
@@ -244,7 +246,7 @@ export default function FinancialResources() {
               >
                 {/* Book cover image */}
                 <div style={{ width: "160px", minWidth: "160px", height: "240px", borderRadius: "8px", position: "relative", overflow: "hidden", flexShrink: 0 }}>
-                  <img src="/navatri.svg" alt="Navratri Financial Empowerment Flip Book" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <img src={withBase("/navatri.svg")} alt="Navratri Financial Empowerment Flip Book" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <div style={{ position: "absolute", bottom: "10px", left: "8px", backgroundColor: "#f97316", color: "#fff", fontSize: "8px", fontWeight: 700, letterSpacing: "0.5px", padding: "3px 8px", borderRadius: "4px", fontFamily: "var(--font-inter), sans-serif", textTransform: "uppercase" }}>Special Edition</div>
                 </div>
 
@@ -256,7 +258,7 @@ export default function FinancialResources() {
 
                     {/* ✅ Download button — opens PDF and stops card navigation */}
                     <a
-                      href="/FLIP-BOOK.pdf"
+                      href={withBase("/FLIP-BOOK.pdf")}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => { e.stopPropagation(); }}
@@ -280,7 +282,7 @@ export default function FinancialResources() {
                 style={{ backgroundColor: "#ffffff", borderRadius: "16px", overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", border: "1px solid rgba(0,0,0,0.05)", cursor: "pointer" }}
               >
                 <div style={{ width: "100%", height: "220px", position: "relative", overflow: "hidden" }}>
-                  <img src="/navatri.svg" alt="Navratri Financial Empowerment Flip Book" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  <img src={withBase("/navatri.svg")} alt="Navratri Financial Empowerment Flip Book" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <div style={{ position: "absolute", bottom: "12px", left: "12px", backgroundColor: "#f97316", color: "#fff", fontSize: "8px", fontWeight: 700, letterSpacing: "0.5px", padding: "3px 8px", borderRadius: "4px", fontFamily: "var(--font-inter), sans-serif", textTransform: "uppercase" }}>Special Edition</div>
                 </div>
                 <div style={{ padding: "20px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -290,7 +292,7 @@ export default function FinancialResources() {
 
                     {/* ✅ Download button — opens PDF and stops card navigation */}
                     <a
-                      href="/FLIP-BOOK.pdf"
+                      href={withBase("/FLIP-BOOK.pdf")}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={e => { e.stopPropagation(); }}

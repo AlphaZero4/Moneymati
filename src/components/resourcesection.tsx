@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Image from "next/image";
 
 const resources = [
@@ -6,21 +7,21 @@ const resources = [
     title: "The Beginner's Guide to Your First Financial Plan",
     description:
       "Learn the essential steps to creating a financial plan that works for your unique goals and lifestyle.",
-    image: "/blog1.svg",
+    image: withBase("/blog1.svg"),
   },
   {
     category: "INVESTING",
     title: "How To Start Investing in Your 20s & 30s: A Beginner's Guide",
     description:
       "Discover the key principles of investing early and building a portfolio that grows with you.",
-    image: "/blog2.svg",
+    image: withBase("/blog2.svg"),
   },
   {
     category: "MARKETS",
     title: "Everything You Need to Know About Investing in Stocks for Beginners",
     description:
       "A comprehensive guide to understanding the stock market and making informed investment decisions.",
-    image: "/blog3.svg",
+    image: withBase("/blog3.svg"),
   },
 ];
 
@@ -51,7 +52,7 @@ export default function ResourcesSection() {
             <br />
             Your Knowledge
           </h2>
-         <a href="/Blog">
+         <a href={withBase("/Blog")}>
   <button className="border border-white text-white text-sm px-5 py-2 rounded-full hover:bg-white hover:text-[#1a3a2a] transition-colors mt-2">
     View All Resources
   </button>

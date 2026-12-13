@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import Image from "next/image";
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
 
@@ -118,7 +119,7 @@ export default function WhySection() {
 
           <div className="why-image-wrap">
             <Image
-              src="/img.svg"
+              src={withBase("/img.svg")}
               alt="Why MoneyMati"
               fill
               className="object-cover"

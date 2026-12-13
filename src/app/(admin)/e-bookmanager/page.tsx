@@ -1,4 +1,6 @@
 ﻿"use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useState, useRef } from "react";
 import SideNav from "@/components/sidenav";
@@ -462,7 +464,7 @@ export default function EBooksManager() {
   const handleDelete = (id: string) => setEbooks((prev) => prev.filter((b) => b.id !== id));
   const handleAdd = async (book: EBook) => {
     try {
-      const res = await fetch("/api/admin/ebooks", {
+      const res = await apiFetch("/api/admin/ebooks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -498,7 +500,7 @@ export default function EBooksManager() {
   useEffect(() => {
     const fetchEbooks = async () => {
       try {
-        const res = await fetch("/api/admin/ebooks");
+        const res = await apiFetch("/api/admin/ebooks");
         if (!res.ok) throw new Error(`Failed to load e-books (HTTP ${res.status})`);
         const data = await res.json();
         const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -614,7 +616,7 @@ export default function EBooksManager() {
                           </td>
                           <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s", maxWidth: 260 }}>
                             {book.href ? (
-                              <a href={book.href} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: BRAND, marginBottom: 3, lineHeight: 1.4, textDecoration: "none" }}>
+                              <a href={withBase(book.href)} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: BRAND, marginBottom: 3, lineHeight: 1.4, textDecoration: "none" }}>
                                 <ExternalIcon />
                                 {book.title}
                               </a>

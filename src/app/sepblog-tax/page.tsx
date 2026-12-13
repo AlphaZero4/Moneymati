@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -7,18 +8,18 @@ import Footer from "@/components/footer";
 import { useRouter } from "next/navigation";
 
 const relatedArticles = [
-  { tag: "READ MORE", image: "/blog-family.svg", title: "Family's Financial Goals" },
-  { tag: "READ MORE", image: "/blog-blackswan.svg", title: "How to deal with losses during black swan events?" },
-  { tag: "READ MORE", image: "/blog-ulips.svg", title: "Problem with ULIPs" },
+  { tag: "READ MORE", image: withBase("/blog-family.svg"), title: "Family's Financial Goals" },
+  { tag: "READ MORE", image: withBase("/blog-blackswan.svg"), title: "How to deal with losses during black swan events?" },
+  { tag: "READ MORE", image: withBase("/blog-ulips.svg"), title: "Problem with ULIPs" },
 ];
 
 function Breadcrumb() {
   const router = useRouter();
   return (
     <nav className="breadcrumb anim-breadcrumb" style={{ marginBottom: "20px", display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-      <a href="/" onClick={e => { e.preventDefault(); router.push("/"); }}>Home</a><span>&gt;</span>
-      <a href="/Blog" onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Blog</a><span>&gt;</span>
-      <a href="/blog/business" onClick={e => { e.preventDefault(); router.push("/blog/business"); }}>Business</a><span>&gt;</span>
+      <a href={withBase("/")} onClick={e => { e.preventDefault(); router.push("/"); }}>Home</a><span>&gt;</span>
+      <a href={withBase("/Blog")} onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Blog</a><span>&gt;</span>
+      <a href={withBase("/Blog")} onClick={e => { e.preventDefault(); router.push("/Blog"); }}>Business</a><span>&gt;</span>
       <span style={{ color: "#555", fontWeight: 400 }}>Deal with losses During Black Swan Events</span>
     </nav>
   );
@@ -157,7 +158,7 @@ export default function BlackSwanEvents() {
               style={{ borderRadius: "16px", overflow: "hidden", width: "100%", position: "relative", aspectRatio: "16/7", backgroundColor: "#111" }}
             >
               <img
-                src="/blog-blackswan.svg"
+                src={withBase("/blog-blackswan.svg")}
                 alt="How to deal with losses during black swan events"
                 style={{ position: "absolute", top: "50%", left: "50%", width: "120%", height: "120%", transform: "translate(-50%, -50%)", objectFit: "cover", objectPosition: "center", display: "block" }}
               />

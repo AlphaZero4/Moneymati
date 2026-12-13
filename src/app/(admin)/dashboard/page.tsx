@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import React, { useEffect, useMemo, useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -94,7 +96,7 @@ export default function Dashboard() {
     if (leads.length === 0 && !leadsLoading) {
       setLeadsLoading(true);
       setLeadsError(null);
-      fetch("/api/admin/leads")
+      apiFetch("/api/admin/leads")
         .then((r) => r.json())
         .then((data) => setLeads(data.items ?? []))
         .catch(() => setLeadsError("Failed to load leads."))
@@ -106,9 +108,9 @@ export default function Dashboard() {
     (async () => {
       try {
         const [summaryRes, apptRes, analyticsRes] = await Promise.all([
-          fetch("/api/admin/summary").then((r) => r.json()),
-          fetch("/api/admin/appointments?take=8").then((r) => r.json()),
-          fetch(`/api/admin/analytics/page?days=${analyticsRange}`).then((r) => r.json()),
+          apiFetch("/api/admin/summary").then((r) => r.json()),
+          apiFetch("/api/admin/appointments?take=8").then((r) => r.json()),
+          apiFetch(`/api/admin/analytics/page?days=${analyticsRange}`).then((r) => r.json()),
         ]);
         const fallbackMetrics = {
           users: 0,
@@ -239,7 +241,7 @@ export default function Dashboard() {
   const markStatus = (id: string, next: string) => {
     setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status: next } : a)));
     setActionNote(`Appointment marked as ${next}.`);
-    fetch("/api/admin/appointments", {
+    apiFetch("/api/admin/appointments", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, status: next }),
@@ -262,7 +264,7 @@ export default function Dashboard() {
         : prev
     );
     setActionNote("Appointment removed.");
-    fetch("/api/admin/appointments", {
+    apiFetch("/api/admin/appointments", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
@@ -601,7 +603,7 @@ export default function Dashboard() {
                 <h3 style={{ margin: "0 0 8px", fontFamily: "'DM Serif Display', serif", fontSize: "18px", color: "#ffffff" }}>Blog Manager</h3>
                 <p style={{ margin: "0 0 20px", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 400, lineHeight: "20px", color: "rgba(17,212,98,0.8)", maxWidth: "260px" }}>Review pending posts, draft new insights, and manage financial news categories.</p>
                 <div className="blog-btn-row" style={{ display: "flex", gap: "10px" }}>
-                  <button onClick={() => window.location.href = '/blog'} style={{ width: "auto", minWidth: "153px", height: "42px", whiteSpace: "nowrap", borderRadius: "8px", background: "#ffffff", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 700, color: "#0B4634", cursor: "pointer", padding: "10px 20px", boxShadow: "0 4px 6px -4px rgba(0,0,0,0.1), 0 10px 15px -3px rgba(0,0,0,0.1)" }}>Create New Post</button>
+                  <button onClick={() => window.location.href = withBase("/blog")} style={{ width: "auto", minWidth: "153px", height: "42px", whiteSpace: "nowrap", borderRadius: "8px", background: "#ffffff", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 700, color: "#0B4634", cursor: "pointer", padding: "10px 20px", boxShadow: "0 4px 6px -4px rgba(0,0,0,0.1), 0 10px 15px -3px rgba(0,0,0,0.1)" }}>Create New Post</button>
                   <button style={{ width: "153.52px", height: "42px", borderRadius: "8px", background: "rgba(17,212,98,0.2)", border: "1px solid rgba(255,255,255,0.2)", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 700, color: "#ffffff", cursor: "pointer", padding: "10px 20px", boxShadow: "0 4px 6px -4px rgba(0,0,0,0.1), 0 10px 15px -3px rgba(0,0,0,0.1)" }}>Manage Archive</button>
                 </div>
               </div>

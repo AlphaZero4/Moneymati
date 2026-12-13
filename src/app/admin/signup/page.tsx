@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { Inter } from "@/lib/google-fonts";
 import { useRouter } from "next/navigation";
@@ -18,7 +20,7 @@ export default function AdminSignupPage() {
 
   const clearSession = async () => {
     try {
-      await fetch("/api/logout", { method: "POST" });
+      await apiFetch("/api/logout", { method: "POST" });
     } catch {
       // ignore best-effort logout
     }
@@ -105,7 +107,7 @@ export default function AdminSignupPage() {
             </h1>
           </div>
           <img
-            src="/best new moneymati logo.svg"
+            src={withBase("/best new moneymati logo.svg")}
             alt="MoneyMati"
             width={86}
             height={50}
@@ -237,7 +239,7 @@ export default function AdminSignupPage() {
           <p style={{ margin: "8px 0 0", color: "#94a3b8", fontSize: 13 }}>
             Already have access?{" "}
             <a
-              href="/admin/signin"
+              href={withBase("/admin/signin")}
               style={{ color: "#34d399", fontWeight: 700, textDecoration: "none" }}
             >
               Sign in

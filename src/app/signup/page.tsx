@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -278,7 +279,7 @@ export default function SignupPage() {
 
         {/* Logo */}
         <div style={{ marginBottom: 28 }}>
-          <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ width: 120, height: 80 }} />
+          <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 120, height: 80 }} />
         </div>
 
         {/* Card */}
@@ -398,17 +399,17 @@ export default function SignupPage() {
           {/* Social buttons */}
           <div style={{ display: "flex", gap: 24, marginBottom: 22, justifyContent: "center", alignItems: "center" }}>
             <button className="social-btn" onClick={() => handleOAuth("google")}>
-              <img src="/google.svg" alt="Google" style={{ width: 84, height: 26 }} />
+              <img src={withBase("/google.svg")} alt="Google" style={{ width: 84, height: 26 }} />
             </button>
             <button className="social-btn" onClick={() => handleOAuth("linkedin")}>
-              <img src="/linkedin.svg" alt="LinkedIn" style={{ width: 84, height: 26 }} />
+              <img src={withBase("/linkedin.svg")} alt="LinkedIn" style={{ width: 84, height: 26 }} />
             </button>
           </div>
 
           {/* Login link */}
           <p style={{ textAlign: "center", fontSize: 13, color: "#888" }}>
             Already have an account?{" "}
-            <a href="/signin" style={{ color: "#1DB954", fontWeight: 600, textDecoration: "none" }}>Log In</a>
+            <a href={withBase("/signin")} style={{ color: "#1DB954", fontWeight: 600, textDecoration: "none" }}>Log In</a>
           </p>
         </div>
 

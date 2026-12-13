@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // src/app/e-book/[id]/page.tsx
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -25,7 +26,7 @@ export default async function SepEBookPage({ params }: PageProps) {
           <div style={{ textAlign: "center" }}>
             <p style={{ fontSize: 48, margin: "0 0 16px" }}>📚</p>
             <h2 style={{ color: "#064E3B", marginBottom: 8 }}>E-Book not found</h2>
-            <a href="/e-book" style={{ color: "#064E3B", fontWeight: 600 }}>← Back to E-Books</a>
+            <a href={withBase("/e-book")} style={{ color: "#064E3B", fontWeight: 600 }}>← Back to E-Books</a>
           </div>
         </div>
         <Footer />

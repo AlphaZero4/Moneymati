@@ -1,5 +1,6 @@
 // Enable client-side interactivity for buttons/scroll behavior
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Playfair_Display, Dancing_Script, Inter } from "@/lib/google-fonts";
 import Image from "next/image";
@@ -20,7 +21,7 @@ export default function HeroSection() {
           align-items: center;
           justify-content: center;
           gap: 64px;
-          background-image: url('/Section (5).svg');
+          background-image: url(withBase("/Section (5).svg"));
           background-size: cover;
           background-position: center;
           min-height: 600px;
@@ -30,7 +31,7 @@ export default function HeroSection() {
         .hero-bg-overlay {
           position: absolute;
           inset: 0;
-          background-image: url('/bg-image.png');
+          background-image: url(withBase("/bg-image.png"));
           background-size: cover;
           background-position: center;
           opacity: 0.9;
@@ -260,7 +261,7 @@ export default function HeroSection() {
           {/* Main image card */}
           <div className="hero-image-card">
             <Image
-              src="/hero.svg"
+              src={withBase("/hero.svg")}
               alt="Expert Webinar"
               fill
               className="object-cover scale-110"

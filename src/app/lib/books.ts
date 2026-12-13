@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 // app/lib/books.ts
 //"use client";
 // app/lib/books.ts
@@ -29,9 +30,9 @@ export const BOOKS: BookMeta[] = [
     categoryColor: "#EC5B13",
     date: "Oct 24, 2023 · By Admin",
     readTime: "8 min read",
-    pdf: "/ebook1.pdf",
-    cover: "/e-bookchapter.svg",
-    cardImage: "/i1.svg",
+    pdf: withBase("/ebook1.pdf"),
+    cover: withBase("/e-bookchapter.svg"),
+    cardImage: withBase("/i1.svg"),
     ctaLabel: "Read Guide",
     ctaIcon: "read",
     features: [
@@ -50,9 +51,9 @@ export const BOOKS: BookMeta[] = [
     categoryColor: "#EC5B13",
     date: "Oct 20, 2023 · By Admin",
     readTime: "6 min read",
-    pdf: "/ebook2.pdf",
-    cover: "/e-book.svg",
-    cardImage: "/i2 (2).svg",
+    pdf: withBase("/ebook2.pdf"),
+    cover: withBase("/e-book.svg"),
+    cardImage: withBase("/i2 (2).svg"),
     ctaLabel: "Download PDF",
     ctaIcon: "download",
     features: [
@@ -71,9 +72,9 @@ export const BOOKS: BookMeta[] = [
     categoryColor: "#EC5B13",
     date: "Oct 15, 2023 · By Admin",
     readTime: "7 min read",
-    pdf: "/ebook3.pdf",
-    cover: "/e-bookchapter.svg",
-    cardImage: "/i3 (2).svg",
+    pdf: withBase("/ebook3.pdf"),
+    cover: withBase("/e-bookchapter.svg"),
+    cardImage: withBase("/i3 (2).svg"),
     ctaLabel: "Download PDF",
     ctaIcon: "download",
     features: [
@@ -92,9 +93,9 @@ export const BOOKS: BookMeta[] = [
     categoryColor: "#EC5B13",
     date: "Oct 12, 2023 · By Admin",
     readTime: "9 min read",
-    pdf: "/ebook.pdf",
-    cover: "/e-bookchapter.svg",
-    cardImage: "/i4 (2).svg",
+    pdf: withBase("/ebook.pdf"),
+    cover: withBase("/e-bookchapter.svg"),
+    cardImage: withBase("/i4 (2).svg"),
     ctaLabel: "Read Online",
     ctaIcon: "read",
     features: [

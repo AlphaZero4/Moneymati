@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -82,7 +83,7 @@ export default function MoneyMatiHero() {
       >
         {/* Background */}
         <Image
-          src="/hero-bg.svg"
+          src={withBase("/hero-bg.svg")}
           alt=""
           fill
           priority
@@ -91,7 +92,7 @@ export default function MoneyMatiHero() {
 
         {/* Vector line 1 */}
         <Image
-          src="/vector1.svg"
+          src={withBase("/vector1.svg")}
           alt=""
           fill
           style={{ objectFit: "cover", zIndex: 1, pointerEvents: "none" }}
@@ -99,7 +100,7 @@ export default function MoneyMatiHero() {
 
         {/* Vector line 2 */}
         <Image
-          src="/vector12.svg"
+          src={withBase("/vector12.svg")}
           alt=""
           fill
           style={{ objectFit: "cover", zIndex: 1, pointerEvents: "none" }}

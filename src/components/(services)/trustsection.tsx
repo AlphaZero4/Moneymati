@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
 
@@ -53,7 +54,7 @@ export default function TrustSection() {
         style={{
           position: "relative",
           overflow: "hidden",
-          backgroundImage: "url('/Rectangle.svg')",
+          backgroundImage: `url('${withBase("/Rectangle.svg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",

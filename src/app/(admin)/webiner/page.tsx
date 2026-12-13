@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import { useEffect, useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -363,7 +364,7 @@ export default function WebinarManager() {
 
   const fetchStats = async () => {
     try {
-      const res = await fetch("/api/admin/webinars/stats");
+      const res = await apiFetch("/api/admin/webinars/stats");
       if (!res.ok) throw new Error(`Failed to load webinar stats (HTTP ${res.status})`);
       const data = await res.json();
       setLiveCountApi(data.live ?? null);
@@ -377,7 +378,7 @@ export default function WebinarManager() {
 
   const fetchWebinars = async () => {
     try {
-      const res = await fetch("/api/admin/webinars");
+      const res = await apiFetch("/api/admin/webinars");
       if (res.ok) {
         const data = await res.json();
         const items = (data.items ?? []) as ApiWebinar[];
@@ -413,7 +414,7 @@ export default function WebinarManager() {
   const confirmDelete = async () => {
     if (!deleteTarget) return;
     try {
-      await fetch(`/api/admin/webinars/${deleteTarget.id}`, { method: "DELETE" });
+      await apiFetch(`/api/admin/webinars/${deleteTarget.id}`, { method: "DELETE" });
     } catch (error) {
       console.error("Failed to delete webinar", error);
     }
@@ -424,7 +425,7 @@ export default function WebinarManager() {
 
   const handleEditSave = async (updated: Webinar) => {
     try {
-      const res = await fetch(`/api/admin/webinars/${updated.id}`, {
+      const res = await apiFetch(`/api/admin/webinars/${updated.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -461,7 +462,7 @@ export default function WebinarManager() {
       link: newLink,
     };
     try {
-      const res = await fetch("/api/admin/webinars", {
+      const res = await apiFetch("/api/admin/webinars", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -106,7 +107,7 @@ export default function AboutHero() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: "url('/Perspective Grid.svg')",
+          backgroundImage: `url('${withBase("/Perspective Grid.svg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -116,7 +117,7 @@ export default function AboutHero() {
 
       {/* Vector2 */}
       <img
-        src="/Vector2.svg"
+        src={withBase("/Vector2.svg")}
         alt=""
         aria-hidden="true"
         className="absolute pointer-events-none"
@@ -133,7 +134,7 @@ export default function AboutHero() {
 
       {/* Vector3 */}
       <img
-        src="/Vector3.svg"
+        src={withBase("/Vector3.svg")}
         alt=""
         aria-hidden="true"
         className="absolute pointer-events-none"
@@ -201,7 +202,7 @@ export default function AboutHero() {
 
           <div data-animate>
             <button
-              onClick={() => { window.location.href = "/services"; }}
+              onClick={() => { window.location.href = withBase("/services"); }}
               className="px-7 py-3 rounded-full font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
                 backgroundColor: "#d4a82a",
@@ -221,7 +222,7 @@ export default function AboutHero() {
         <div className="about-hero-image" data-animate>
           <div className="about-hero-image-inner">
             <img
-              src="/about-hero.svg"
+              src={withBase("/about-hero.svg")}
               alt="Empowering women through financial knowledge"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />

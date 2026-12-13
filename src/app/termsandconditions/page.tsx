@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -160,12 +161,12 @@ const tocItems = [
 ];
 
 export default function TermsAndConditions() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const elements = ref.current?.querySelectorAll("[data-animate]");
     elements?.forEach((el, i) => {
-      const htmlEl = el;
+      const htmlEl = el as HTMLElement;
       htmlEl.style.opacity = "0";
       htmlEl.style.transform = "translateY(24px)";
       htmlEl.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
@@ -176,7 +177,7 @@ export default function TermsAndConditions() {
     });
 
     const sectionIds = tocItems.map((item) => item.href.replace("#", ""));
-    const dropdown = document.getElementById("pp-toc-dropdown");
+    const dropdown = document.getElementById("pp-toc-dropdown") as HTMLSelectElement | null;
 
     // IntersectionObserver for accurate scroll spy (desktop TOC + mobile dropdown)
     const visibilityMap = new Map();
@@ -617,7 +618,7 @@ export default function TermsAndConditions() {
 
       {/* ── HERO ── */}
       <section className="pp-hero">
-        <img src="/2.svg" alt="" className="pp-hero-bg" />
+        <img src={withBase("/2.svg")} alt="" className="pp-hero-bg" />
         <div className="pp-hero-overlay" />
         <div className="pp-hero-content" data-animate>
           <h1 className="pp-hero-title">Terms and Conditions</h1>
@@ -651,7 +652,7 @@ export default function TermsAndConditions() {
             <ol className="pp-toc-list">
               {tocItems.map((item, i) => (
                 <li key={item.href}>
-                  <a href={item.href}>
+                  <a href={withBase(item.href)}>
                     <span className="pp-toc-num">{i + 1}.</span>
                     {item.label}
                   </a>

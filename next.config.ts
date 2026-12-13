@@ -10,8 +10,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 
-  // Inherited from the original project; see Documentation/README.md (known issues).
-  typescript: { ignoreBuildErrors: true },
+  // Lint runs as its own (non-blocking) CI step; type errors fail the build.
   eslint: { ignoreDuringBuilds: true },
 
   webpack: (config) => {

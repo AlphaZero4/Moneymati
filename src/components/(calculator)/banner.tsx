@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { Inter } from "@/lib/google-fonts";
@@ -60,7 +61,7 @@ export default function FinancialCTABanner() {
       >
         {/* BG graph image */}
         <Image
-          src="/graph.svg"
+          src={withBase("/graph.svg")}
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center", zIndex: 0 }}
@@ -68,7 +69,7 @@ export default function FinancialCTABanner() {
 
         {/* Overlay */}
         <Image
-          src="/overlay.svg"
+          src={withBase("/overlay.svg")}
           alt=""
           fill
           style={{ objectFit: "cover", objectPosition: "center", zIndex: 1 }}

@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useMemo, useState } from "react";
 import { SOCIAL_POSTS } from "@/data/socialPosts";
@@ -105,7 +107,7 @@ export default function FinancialCommunity() {
     const load = async () => {
       setLoading(true);
       try {
-        const res = await fetch("/api/social/latest");
+        const res = await apiFetch("/api/social/latest");
         if (!res.ok) throw new Error("Failed to load feed");
         const data = await res.json();
         if (cancelled) return;
@@ -236,7 +238,7 @@ export default function FinancialCommunity() {
           {socialLinks.map((s) => (
             <a
               key={s.name}
-              href={s.href}
+              href={withBase(s.href)}
               title={s.name}
               target="_blank"
               rel="noopener noreferrer"
@@ -352,7 +354,7 @@ export default function FinancialCommunity() {
                   />
                   {post.permalink && (
                     <a
-                      href={post.permalink}
+                      href={withBase(post.permalink)}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -407,7 +409,7 @@ export default function FinancialCommunity() {
                     </span>
                     {post.permalink ? (
                       <a
-                        href={post.permalink}
+                        href={withBase(post.permalink)}
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{

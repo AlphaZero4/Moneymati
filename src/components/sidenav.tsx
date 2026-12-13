@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import React from "react";
 import { useRouter, usePathname } from "next/navigation";
@@ -80,7 +82,7 @@ export default function SideNav() {
         }}
       >
         <img
-          src="/best new moneymati logo.svg"
+          src={withBase("/best new moneymati logo.svg")}
           alt="MoneyMati logo"
           style={{ width: "36px", height: "36px", flexShrink: 0 }}
         />
@@ -238,7 +240,7 @@ export default function SideNav() {
           className="nav-item"
           onClick={async () => {
             try {
-              await fetch("/api/logout", { method: "POST" });
+              await apiFetch("/api/logout", { method: "POST" });
             } catch (e) {
               console.warn("Logout failed, redirecting anyway", e);
             } finally {

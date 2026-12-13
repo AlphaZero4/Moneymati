@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import Image from "next/image";
 import { Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -37,7 +39,7 @@ type Webinar = {
 const webinars: Webinar[] = [
   {
     tag: "LIVE WORKSHOP",
-    image: "/s1.svg",
+    image: withBase("/s1.svg"),
     imageFallbackBg: "#111827",
     imageFallbackText: "MASTERING\nYOUR\nPORTFOLIO",
     date: "APR 24, 2026",
@@ -45,14 +47,14 @@ const webinars: Webinar[] = [
     title: "Mastering Your Portfolio",
     description:
       "Expert strategies for diversifying assets and optimizing long-term returns in a volatile market.",
-    avatar: "/o1.svg",
+    avatar: withBase("/o1.svg"),
     speaker: "Sarah",
     role: "CFA, SENIOR WEALTH ADVISOR",
     href: "#",
   },
   {
     tag: "INTERACTIVE WEBINAR",
-    image: "/s2.svg",
+    image: withBase("/s2.svg"),
     imageFallbackBg: "#1e3a5f",
     imageFallbackText: "",
     date: "MAY 05, 2026",
@@ -60,14 +62,14 @@ const webinars: Webinar[] = [
     title: "Financial Independence for Women",
     description:
       "Navigating unique financial challenges and building a roadmap to early retirement and freedom.",
-    avatar: "/o2.svg",
+    avatar: withBase("/o2.svg"),
     speaker: "Sarah",
     role: "RETIREMENT STRATEGIST",
     href: "#",
   },
   {
     tag: "EXPERT SESSION",
-    image: "/s3.svg",
+    image: withBase("/s3.svg"),
     imageFallbackBg: "#0f1a12",
     imageFallbackText: "TAX\nOPTIMIZATION",
     date: "JUN 18, 2026",
@@ -75,7 +77,7 @@ const webinars: Webinar[] = [
     title: "Tax Optimization 101",
     description:
       "Learn how to legally minimize your tax liability and keep more of your hard-earned wealth.",
-    avatar: "/o3.svg",
+    avatar: withBase("/o3.svg"),
     speaker: "Sarah",
     role: "TAX SPECIALIST & CPA",
     href: "#",
@@ -113,20 +115,20 @@ export default function UpcomingWebinars() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/webinars");
+        const res = await apiFetch("/api/webinars");
         const data = await res.json().catch(() => ({}));
         if (cancelled) return;
         const items = Array.isArray(data?.items) ? data.items : [];
         const mapped: Webinar[] = items.map((w: any, idx: number) => ({
           tag: (w.status ?? "WEBINAR").toString().toUpperCase(),
-          image: "/s1.svg",
+          image: withBase("/s1.svg"),
           imageFallbackBg: "#1e293b",
           imageFallbackText: "",
           date: new Date(w.scheduledAt ?? w.createdAt ?? Date.now()).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }),
           time: new Date(w.scheduledAt ?? Date.now()).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }),
           title: w.title ?? `Webinar ${idx + 1}`,
           description: w.description ?? "Join us for an expert-led finance session.",
-          avatar: "/o1.svg",
+          avatar: withBase("/o1.svg"),
           speaker: w.host ?? "MoneyMati Expert",
           role: "GUEST SPEAKER",
           href: w.link ?? "#",

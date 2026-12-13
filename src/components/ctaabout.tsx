@@ -1,4 +1,6 @@
 ﻿"use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { createPortal } from "react-dom";
 import { useEffect, useState } from "react";
@@ -75,7 +77,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     }
     setErrors({});
     try {
-      const res = await fetch("/api/appointments", {
+      const res = await apiFetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, phone, datetime }),
@@ -321,7 +323,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           flexShrink: 0,
         }}
       >
-        <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ width: 68, height: 68, borderRadius: 8 }} />
+        <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 68, height: 68, borderRadius: 8 }} />
         <h3 style={{ margin: 0, fontSize: 18, color: "#fff", fontWeight: 900, letterSpacing: 0.6 }}>MONEYMATI</h3>
         <p style={{ marginTop: 6, color: "#cfe9d5", lineHeight: 1.5, fontSize: 13 }}>
           Secure your financial future with a personalized premium consultation.
@@ -385,7 +387,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         {/* Mobile header row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ width: 34, height: 34, borderRadius: 6 }} />
+            <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 34, height: 34, borderRadius: 6 }} />
             <span style={{ fontWeight: 900, fontSize: 14, color: "#0b2f24", letterSpacing: 0.4 }}>MONEYMATI</span>
           </div>
           {closeButton}

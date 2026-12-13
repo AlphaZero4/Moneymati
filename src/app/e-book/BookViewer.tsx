@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -737,7 +738,7 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
           justifyContent: isMobile ? "center" : undefined,
         }}>
           <a
-            href={pdfFile}
+            href={withBase(pdfFile)}
             download
             style={{
               background: "#ffffff",

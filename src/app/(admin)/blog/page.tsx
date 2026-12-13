@@ -1,4 +1,5 @@
 "use client";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState } from "react";
 import SideNav from "@/components/sidenav";
@@ -44,7 +45,7 @@ export default function NewBlogPost() {
     setErrorMsg("");
     setIsSaving(true);
     try {
-      const res = await fetch("/api/blog", {
+      const res = await apiFetch("/api/blog", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

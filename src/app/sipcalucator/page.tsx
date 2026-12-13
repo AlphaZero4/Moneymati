@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState, useRef, useEffect } from "react";
 import { Inter } from "@/lib/google-fonts";
@@ -211,14 +212,14 @@ export default function SIPCalculatorPage() {
 
       <div style={{ position: "relative" }}>
         <div className="anim-hero hero-section" style={{ position:"relative", minHeight:"320px", padding:"80px 48px 120px", backgroundColor:"#0d2818" }}>
-          <img src="/financial-planning.svg" alt="" style={{ position:"absolute",top:0,left:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center",display:"block",zIndex:0 }} />
+          <img src={withBase("/financial-planning.svg")} alt="" style={{ position:"absolute",top:0,left:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center",display:"block",zIndex:0 }} />
           <div style={{ position:"absolute",inset:0,backgroundColor:"rgba(4,40,28,0.25)",zIndex:1 }} />
           <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(14,61,39,0.4) 0%,rgba(26,92,58,0.2) 100%)",zIndex:1 }} />
           <div className="anim-hero-text" style={{ position:"relative",zIndex:2,maxWidth:"1200px",margin:"0 auto" }}>
             <div style={{ fontSize:13,color:"#11D462",marginBottom:12 }}>
-              <a href="/" style={{ color:"#11D462",textDecoration:"none" }}>Home</a>
+              <a href={withBase("/")} style={{ color:"#11D462",textDecoration:"none" }}>Home</a>
               <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
-              <a href="/calucator" style={{ color:"#11D462",textDecoration:"none" }}>Calculator</a>
+              <a href={withBase("/calucator")} style={{ color:"#11D462",textDecoration:"none" }}>Calculator</a>
               <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
               <span style={{ color:"#11D462",fontWeight:600 }}>SIP Calculator</span>
             </div>

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/base-path";
 import { TrendingUp, BookOpen, Users, Target } from "lucide-react";
 
 const features = [
@@ -85,7 +86,7 @@ export default function AboutSection() {
         <div className="video-card-wrapper">
           <div className="video-card">
             <video
-              src="/INTRO.mp4"
+              src={withBase("/INTRO.mp4")}
               autoPlay
               muted
               loop

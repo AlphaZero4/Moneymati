@@ -1,4 +1,6 @@
 "use client";
+import { apiFetch } from "@/lib/api";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -61,7 +63,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     }
     setErrors({});
     try {
-      const res = await fetch("/api/appointments", {
+      const res = await apiFetch("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fullName, email, phone, datetime }),
@@ -173,7 +175,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             flexShrink: 0,
           }}
         >
-          <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ width: 68, height: 68, borderRadius: 8 }} />
+          <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 68, height: 68, borderRadius: 8 }} />
           <h3 style={{ margin: 0, fontSize: 18, color: "#fff", fontWeight: 900, letterSpacing: 0.6 }}>MONEYMATI</h3>
           <p style={{ marginTop: 6, color: "#cfe9d5", lineHeight: 1.5, fontSize: 13 }}>
             Secure your financial future with a personalized premium consultation.
@@ -207,7 +209,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             className="booking-mobile-topbar"
             style={{ display: "none", alignItems: "center", gap: 10, marginBottom: 20 }}
           >
-            <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ width: 36, height: 36, borderRadius: 6 }} />
+            <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 36, height: 36, borderRadius: 6 }} />
             <span style={{ fontWeight: 900, fontSize: 15, color: "#0b2f24", letterSpacing: 0.5 }}>MONEYMATI</span>
           </div>
 
@@ -448,14 +450,14 @@ export default function HeroSection() {
         ref={heroRef}
         className={`relative overflow-hidden ${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
         style={{
-          backgroundImage: "url('/Rectangle 5.svg')",
+          backgroundImage: `url('${withBase("/Rectangle 5.svg")}')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           fontFamily: "var(--font-dm-sans), sans-serif",
         }}
       >
-        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: "url('/Perspective Grid.svg')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", opacity: 0.4 }} />
+        <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: `url('${withBase("/Perspective Grid.svg")}')`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", opacity: 0.4 }} />
         <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style={{ background: "linear-gradient(to top, rgba(20,50,35,0.6), transparent)" }} />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-8 flex flex-col lg:flex-row items-center gap-10" style={{ minHeight: "600px" }}>
@@ -541,9 +543,9 @@ export default function HeroSection() {
 
           {/* RIGHT: Image Card */}
           <div data-animate className="hero-mobile-image-section flex-1 flex justify-center lg:justify-end items-center relative" style={{ minHeight: "560px", paddingBottom: "0" }}>
-            <img src="/Financial chart.svg" alt="Financial chart" className="absolute hero-mobile-chart-img" style={{ bottom: "-60px", left: "-10px", width: "65%", zIndex: 1, borderRadius: "12px" }} />
+            <img src={withBase("/Financial chart.svg")} alt="Financial chart" className="absolute hero-mobile-chart-img" style={{ bottom: "-60px", left: "-10px", width: "65%", zIndex: 1, borderRadius: "12px" }} />
             <div className="absolute rounded-3xl overflow-hidden hero-mobile-advisor-img" style={{ top: "0", right: "0", width: "75%", height: "85%", boxShadow: "0 30px 80px rgba(0,0,0,0.5)", zIndex: 2 }}>
-              <img src="/Financial advisor.svg" alt="Financial advisor" className="w-full h-full object-cover" />
+              <img src={withBase("/Financial advisor.svg")} alt="Financial advisor" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>

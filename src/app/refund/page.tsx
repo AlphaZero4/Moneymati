@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useEffect, useRef } from "react";
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
@@ -452,7 +453,7 @@ export default function RefundPolicy() {
 
       {/* ── HERO ── */}
       <section className="rp-hero">
-        <img src="/Header.svg" alt="" className="rp-hero-bg" />
+        <img src={withBase("/Header.svg")} alt="" className="rp-hero-bg" />
         <div className="rp-hero-overlay" />
         <div className="rp-hero-content" data-animate>
           <h1 className="rp-hero-title">Return &amp; Refund Policy</h1>
@@ -484,7 +485,7 @@ export default function RefundPolicy() {
           <ol className="rp-toc-list">
             {tocItems.map((item, i) => (
               <li key={item.href}>
-                <a href={item.href}>{i + 1}. {item.label}</a>
+                <a href={withBase(item.href)}>{i + 1}. {item.label}</a>
               </li>
             ))}
           </ol>

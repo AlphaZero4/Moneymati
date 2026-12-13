@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 import Header from "@/components/header";
@@ -171,7 +172,7 @@ export default function FAQSection() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "url('/Gradient.svg')",
+            backgroundImage: `url('${withBase("/Gradient.svg")}')`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}

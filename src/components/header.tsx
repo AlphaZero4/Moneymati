@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
@@ -26,6 +27,8 @@ const companyDropdown = [
   { label: "Teams",   href: "/hometeams" },
 ];
 
+// Login/Sign Up stay hidden until accounts exist (Phase 2): set NEXT_PUBLIC_ENABLE_ACCOUNTS=true.
+const ACCOUNTS_ENABLED = process.env.NEXT_PUBLIC_ENABLE_ACCOUNTS === "true";
 const loginHref  = "/signin";
 const signupHref = "/signup";
 
@@ -156,7 +159,7 @@ export default function Header() {
   };
 
   const handleLogout = async () => {
-    try { await authClient.signOut(); window.location.href = "/"; }
+    try { await authClient.signOut(); window.location.href = withBase("/"); }
     finally { setUserMenuOpen(false); }
   };
 
@@ -236,7 +239,7 @@ export default function Header() {
 
             {/* Drawer header */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 20px", borderBottom: "1px solid rgba(201,168,76,0.2)", flexShrink: 0 }}>
-              <img src="/best new moneymati logo.svg" alt="MoneyMati" style={{ height: 36, width: 36 }} />
+              <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ height: 36, width: 36 }} />
               <button type="button" aria-label="Close menu" onClick={() => setMobileMenuOpen(false)}
                 style={{ background: "rgba(255,255,255,0.08)", border: "none", borderRadius: "50%", width: 34, height: 34, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#fff" }}>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
@@ -290,7 +293,7 @@ export default function Header() {
                     Logout
                   </button>
                 </div>
-              ) : (
+              ) : ACCOUNTS_ENABLED ? (
                 <div style={{ display: "flex", gap: "10px" }}>
                   <Link href={loginHref} onClick={handleNavClick}
                     style={{ flex: 1, fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 600, fontSize: "14px", color: "#1B3226", backgroundColor: "#c9a84c", borderRadius: "9999px", padding: "11px 14px", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -301,7 +304,7 @@ export default function Header() {
                     Sign Up
                   </Link>
                 </div>
-              )}
+              ) : null}
             </div>
           </div>
         </>
@@ -318,7 +321,7 @@ export default function Header() {
       >
         {/* Logo */}
         <div style={{ display: "flex", alignItems: "center" }}>
-          <img src="/best new moneymati logo.svg" alt="Money Mati" className="h-10 w-10" />
+          <img src={withBase("/best new moneymati logo.svg")} alt="Money Mati" className="h-10 w-10" />
         </div>
 
         {/* Desktop nav */}
@@ -370,7 +373,7 @@ export default function Header() {
               </div>
               <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)", display: "inline-block", transition: "transform 0.2s", transform: userMenuOpen ? "rotate(180deg)" : "rotate(0deg)" }}>▾</span>
             </button>
-          ) : (
+          ) : ACCOUNTS_ENABLED ? (
             <>
               <Link href={loginHref}
                 style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 500, fontSize: "14px", color: "#1B3226", backgroundColor: "#c9a84c", borderRadius: "9999px", padding: "8px 20px", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px", transition: "background 0.2s" }}
@@ -389,7 +392,7 @@ export default function Header() {
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11.375 6.5H1.89587" stroke="white" strokeWidth="1.58333" strokeLinecap="round" strokeLinejoin="round"/><path d="M5.41667 2.70833L1.625 6.5L5.41667 10.2917" stroke="white" strokeWidth="1.58333" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </Link>
             </>
-          )}
+          ) : null}
         </div>
 
         {/* Mobile: avatar (if logged in) + hamburger */}

@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { Dancing_Script, Playfair_Display, DM_Sans } from "@/lib/google-fonts";
 
@@ -132,7 +133,7 @@ export default function CommunitySection() {
             }}
           >
             <img
-              src="/about1.svg"
+              src={withBase("/about1.svg")}
               alt="Community of women"
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />

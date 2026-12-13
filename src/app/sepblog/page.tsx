@@ -1,4 +1,5 @@
 "use client";
+import { withBase } from "@/lib/base-path";
 
 import { useState } from "react";
 import Header from "@/components/header";
@@ -153,8 +154,8 @@ export default function NPSArticlePage() {
       <div style={{ background: "#f5f3ee", padding: "40px 0 0" }}>
         <div className="page-container">
           <div className="breadcrumb anim-breadcrumb" style={{ marginBottom: 20 }}>
-            <a href="/">Home</a><span>&gt;</span>
-            <a href="/Blog">Blog</a><span>&gt;</span>
+            <a href={withBase("/")}>Home</a><span>&gt;</span>
+            <a href={withBase("/Blog")}>Blog</a><span>&gt;</span>
             <a href="#">Business</a><span>&gt;</span>
             <span style={{ color: "#555", fontWeight: 400 }}>NPS Game Changer: 100% Equity Allocation Revolutionizes India's Retirement Planning</span>
           </div>
@@ -188,7 +189,7 @@ export default function NPSArticlePage() {
         <div className="page-container">
           <div className="anim-hero-img" style={{ borderRadius: 16, overflow: "hidden", height: 380, position: "relative" }}>
             <img
-              src="/bg-image.svg"
+              src={withBase("/bg-image.svg")}
               alt="NPS Hero"
               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
@@ -330,7 +331,7 @@ export default function NPSArticlePage() {
             <div className="related-grid">
               <div className="related-card anim-rel-card-1">
                 <div style={{ height: 160, overflow: "hidden" }}>
-                  <img src="/Card 1.svg" alt="Family's Financial Goals" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  <img src={withBase("/Card 1.svg")} alt="Family's Financial Goals" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: "16px 16px 20px" }}>
                   <h3 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: 15, color: "#111", marginBottom: 10, lineHeight: 1.4 }}>Family's Financial Goals</h3>
@@ -340,7 +341,7 @@ export default function NPSArticlePage() {
 
               <div className="related-card anim-rel-card-2">
                 <div style={{ height: 160, overflow: "hidden" }}>
-                  <img src="/Card 2.svg" alt="Money Matters" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  <img src={withBase("/Card 2.svg")} alt="Money Matters" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: "16px 16px 20px" }}>
                   <a href="#" className="read-more-link" style={{ display: "block", marginBottom: 6 }}>READ MORE</a>
@@ -350,7 +351,7 @@ export default function NPSArticlePage() {
 
               <div className="related-card anim-rel-card-3">
                 <div style={{ height: 160, overflow: "hidden" }}>
-                  <img src="/Card 3.svg" alt="Black Swan Events" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  <img src={withBase("/Card 3.svg")} alt="Black Swan Events" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
                 <div style={{ padding: "16px 16px 20px" }}>
                   <a href="#" className="read-more-link" style={{ display: "block", marginBottom: 6 }}>READ MORE</a>
