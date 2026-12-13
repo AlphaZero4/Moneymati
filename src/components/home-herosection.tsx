@@ -94,7 +94,7 @@ export default function MeetTheTeamHero() {
         {/* Description */}
         <p style={{
           fontFamily: "var(--font-inter), sans-serif", fontWeight: 400,
-          fontSize: 20, lineHeight: "28px", color: "rgba(6,78,59,0.70)",
+          fontSize: 20, lineHeight: "28px", color: "var(--mm-muted, rgba(6,78,59,0.70))",
           maxWidth: 480, margin: "0 0 36px",
         }}>
           Our team is dedicated to helping women gain financial confidence

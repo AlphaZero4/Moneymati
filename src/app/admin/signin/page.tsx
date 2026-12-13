@@ -204,7 +204,7 @@ export default function AdminSigninPage() {
               padding: "14px 16px",
               borderRadius: 12,
               border: "none",
-              background: loading ? "#16a34a90" : "linear-gradient(135deg,#16a34a,#22c55e)",
+              background: loading ? "#16a34a90" : "linear-gradient(135deg,var(--mm-brand-hover, #16a34a),var(--mm-brand, #22c55e))",
               color: "var(--mm-ink, #0b1224)",
               fontWeight: 700,
               fontSize: 15,

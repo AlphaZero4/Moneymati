@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { THEMES, THEME_STORAGE_KEY, DEFAULT_THEME, isThemeId, type ThemeId } from "@/theme/themes";
 
 const EVENT = "mm-themechange";
@@ -62,18 +63,21 @@ function applyTheme(next: ThemeId, origin?: { x: number; y: number }) {
     .catch(() => {});
 }
 
-/** Palette button + menu that switches between the site themes. */
-export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "right" }) {
+/** Palette button + menu (portalled to <body> so page sections can never cover it). */
+export default function ThemeSwitcher() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => DEFAULT_THEME);
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, right: 0 });
   const rootRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
 
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+      const t = e.target as Node;
+      if (!rootRef.current?.contains(t) && !menuRef.current?.contains(t)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -81,12 +85,17 @@ export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "r
         buttonRef.current?.focus();
       }
     };
+    const close = () => setOpen(false);
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
-    rootRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, { passive: true });
+    menuRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close);
     };
   }, [open]);
 
@@ -118,7 +127,11 @@ export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "r
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          const r = buttonRef.current?.getBoundingClientRect();
+          if (r) setPos({ top: r.bottom + 8, right: Math.max(8, window.innerWidth - r.right) });
+          setOpen((o) => !o);
+        }}
         title="Theme"
         style={{
           width: 38,
@@ -136,21 +149,22 @@ export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "r
         <PaletteIcon />
       </button>
 
-      {open && (
+      {open && createPortal(
         <div
+          ref={menuRef}
           id={menuId}
           role="menu"
           aria-label="Colour theme"
           onKeyDown={onMenuKey}
           style={{
-            position: "absolute",
-            top: "calc(100% + 8px)",
-            [align]: 0,
-            zIndex: 1000,
+            position: "fixed",
+            top: pos.top,
+            right: pos.right,
+            zIndex: 10000,
             minWidth: 190,
             padding: 6,
             borderRadius: 12,
-            background: "#FFFFFF",
+            background: "var(--mm-surface, #FFFFFF)",
             boxShadow: "0 12px 32px rgba(0,0,0,0.22)",
             border: "1px solid rgba(0,0,0,0.08)",
           }}
@@ -173,7 +187,7 @@ export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "r
                   border: "none",
                   borderRadius: 8,
                   background: active ? "rgba(17,212,98,0.12)" : "transparent",
-                  color: "#0D1F0D",
+                  color: "var(--mm-ink, #0D1F0D)",
                   fontFamily: "var(--font-dm-sans), 'DM Sans', sans-serif",
                   fontSize: 14,
                   fontWeight: active ? 700 : 500,
@@ -197,7 +211,8 @@ export default function ThemeSwitcher({ align = "right" }: { align?: "left" | "r
               </button>
             );
           })}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

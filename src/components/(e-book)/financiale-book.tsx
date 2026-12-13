@@ -113,8 +113,8 @@ function Sidebar({ categories }: { categories: { label: string; count: number }[
           {categories.map((cat, idx) => (
             <div key={cat.label} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "10px", backgroundColor: idx === 0 ? "var(--mm-surface-tint, #f0fdf4)" : "transparent", cursor: "pointer" }}>
               <span style={{ flexShrink: 0 }}>{categoryIcon(cat.label)}</span>
-              <span style={{ flex: 1, fontFamily: "var(--font-inter), sans-serif", fontSize: "14px", fontWeight: idx === 0 ? 700 : 500, color: idx === 0 ? "var(--mm-ink, #1e293b)" : "#475569" }}>{cat.label}</span>
-              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: idx === 0 ? "var(--mm-brand-strong, #047857)" : "#94a3b8", minWidth: "24px", textAlign: "right" }}>{String(cat.count).padStart(2, "0")}</span>
+              <span style={{ flex: 1, fontFamily: "var(--font-inter), sans-serif", fontSize: "14px", fontWeight: idx === 0 ? 700 : 500, color: idx === 0 ? "var(--mm-ink, #1e293b)" : "var(--mm-text, #475569)" }}>{cat.label}</span>
+              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: idx === 0 ? "var(--mm-brand-strong, #047857)" : "var(--mm-muted, #94a3b8)", minWidth: "24px", textAlign: "right" }}>{String(cat.count).padStart(2, "0")}</span>
             </div>
           ))}
         </div>

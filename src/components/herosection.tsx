@@ -493,7 +493,7 @@ export default function HeroSection() {
                   height: "64px",
                   borderRadius: "9999px",
                   backgroundColor: "#FFB600",
-                  color: "var(--mm-ink, #1a3a2a)",
+                  color: "#1a3a2a",
                   fontFamily: "var(--font-dm-sans), sans-serif",
                   fontWeight: 600,
                   fontSize: "14px",

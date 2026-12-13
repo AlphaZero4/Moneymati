@@ -321,7 +321,7 @@ function EditWebinarPage({ webinar, onCancel, onSave }: { webinar: Webinar; onCa
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={(e) => { e.preventDefault(); setDragOver(false); }}
-            style={{ borderColor: dragOver ? BRAND : "#d1d5db", background: dragOver ? BRAND_LIGHT : "#f9fafb" }}>
+            style={{ borderColor: dragOver ? BRAND : "var(--mm-border, #d1d5db)", background: dragOver ? BRAND_LIGHT : "var(--mm-surface-alt, #f9fafb)" }}>
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style={{ margin: "0 auto 8px", display: "block" }}>
               <path d="M14 19V9M14 9L10 13M14 9L18 13" stroke={dragOver ? BRAND : "#9ca3af"} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M5 21c0 1 .8 1.8 1.8 1.8h14.4C22.2 22.8 23 22 23 21" stroke={dragOver ? BRAND : "#9ca3af"} strokeWidth="1.4" strokeLinecap="round" />

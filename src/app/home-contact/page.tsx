@@ -211,7 +211,7 @@ export default function ContactSection() {
               <span className="contact-title-script" style={{ fontFamily: "var(--font-dancing), cursive", fontWeight: 700, color: "#D4AF37", fontSize: 52 }}>Have Questions?</span>
             </h2>
 
-            <p className="anim-subtitle" style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: 15, lineHeight: "24px", color: "rgba(6,78,59,0.70)", maxWidth: 480, margin: "0 auto" }}>
+            <p className="anim-subtitle" style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: 15, lineHeight: "24px", color: "var(--mm-muted, rgba(6,78,59,0.70))", maxWidth: 480, margin: "0 auto" }}>
               Our team is here to help you understand your financial options and guide you toward smarter money decisions.
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function ContactSection() {
                     {item.icon}
                   </div>
                   <div>
-                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(6,78,59,0.5)", margin: "0 0 2px" }}>{item.label}</p>
+                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--mm-muted, rgba(6,78,59,0.5))", margin: "0 0 2px" }}>{item.label}</p>
                     <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 14, color: "var(--mm-ink, #0d2818)", margin: 0 }}>{item.value}</p>
                   </div>
                 </div>
@@ -256,7 +256,7 @@ export default function ContactSection() {
 
               {/* ── Connect With Us – real linked icons ── */}
               <div style={{ marginTop: 32 }}>
-                <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(6,78,59,0.5)", margin: "0 0 12px" }}>Connect With Us</p>
+                <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--mm-muted, rgba(6,78,59,0.5))", margin: "0 0 12px" }}>Connect With Us</p>
                 <div style={{ display: "flex", gap: 12 }}>
                   {socialLinks.map((s) => (
                     <a
@@ -298,7 +298,7 @@ export default function ContactSection() {
                   name="subject" value={form.subject} onChange={handleChange}
                   style={{
                     ...inputStyle,
-                    color: form.subject ? "var(--mm-ink, #333)" : "#aaa",
+                    color: form.subject ? "var(--mm-ink, #333)" : "var(--mm-muted, #aaa)",
                     appearance: "none",
                     backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23999' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E\")",
                     backgroundRepeat: "no-repeat",
@@ -379,7 +379,7 @@ export default function ContactSection() {
                     </svg>
                   </div>
                   <div>
-                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(6,78,59,0.5)", margin: 0 }}>CONSULTATION DETAILS</p>
+                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--mm-muted, rgba(6,78,59,0.5))", margin: 0 }}>CONSULTATION DETAILS</p>
                     <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 16, lineHeight: "24px", color: "var(--mm-ink, #0F172A)", margin: 0 }}>Your expert guidance is ready</p>
                   </div>
                 </div>

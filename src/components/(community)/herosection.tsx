@@ -226,7 +226,7 @@ export default function CommunityHero() {
                 fontWeight: 600,
                 letterSpacing: "0.8px",
                 textTransform: "uppercase",
-                color: "rgba(0,0,0,0.45)",
+                color: "var(--mm-muted, rgba(0,0,0,0.45))",
                 marginBottom: "6px",
               }}
             >

@@ -265,7 +265,7 @@ export default function FAQSection() {
                   <div
                     className="faq-icon-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200"
                     style={{
-                      backgroundColor: openIdx === idx ? "var(--mm-deep, #0F172A)" : "#E6F4F1",
+                      backgroundColor: openIdx === idx ? "var(--mm-deep, #0F172A)" : "var(--mm-surface-tint, #E6F4F1)",
                     }}
                   >
                     <svg

@@ -556,7 +556,7 @@ export default function CTASection() {
           height: 54px;
           border-radius: 9999px;
           background-color: #C6A553;
-          color: var(--mm-ink, #1B3226);
+          color: #1B3226;
           font-size: 16px;
           font-weight: 600;
           border: none;

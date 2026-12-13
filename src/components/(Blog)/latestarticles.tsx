@@ -289,7 +289,7 @@ const WeeklyDigest: React.FC = () => {
     status?.type === "success" ? "rgba(22,163,74,0.12)" : status?.type === "info" ? "rgba(37,99,235,0.12)" : "rgba(239,68,68,0.12)";
 
   return (
-    <div style={{ backgroundColor: "rgba(240, 247, 244, 0.75)", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "14px" }}>
+    <div style={{ backgroundColor: "var(--mm-surface-alt, rgba(240, 247, 244, 0.75))", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "14px" }}>
       <div style={{ width: "44px", height: "44px", borderRadius: "10px", backgroundColor: "var(--mm-deep, #004D40)", display: "flex", alignItems: "center", justifyContent: "center" }}>
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -305,9 +305,9 @@ const WeeklyDigest: React.FC = () => {
         placeholder="Your full name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        style={{ width: "100%", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "rgba(255,255,255,0.8)", fontSize: "14px", color: "var(--mm-ink, #1a1a1a)", outline: "none", boxSizing: "border-box", fontFamily: "var(--font-dm-sans), sans-serif" }}
+        style={{ width: "100%", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "var(--mm-surface-alt, rgba(255,255,255,0.8))", fontSize: "14px", color: "var(--mm-ink, #1a1a1a)", outline: "none", boxSizing: "border-box", fontFamily: "var(--font-dm-sans), sans-serif" }}
       />
-      <input type="email" placeholder="Your email address" value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: "100%", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "rgba(255,255,255,0.8)", fontSize: "14px", color: "var(--mm-ink, #1a1a1a)", outline: "none", boxSizing: "border-box", fontFamily: "var(--font-dm-sans), sans-serif" }} />
+      <input type="email" placeholder="Your email address" value={email} onChange={(e) => setEmail(e.target.value)} style={{ width: "100%", padding: "12px 16px", borderRadius: "8px", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "var(--mm-surface-alt, rgba(255,255,255,0.8))", fontSize: "14px", color: "var(--mm-ink, #1a1a1a)", outline: "none", boxSizing: "border-box", fontFamily: "var(--font-dm-sans), sans-serif" }} />
       <button
         style={{ width: "100%", padding: "14px", borderRadius: "40px", backgroundColor: "var(--mm-deep, #004D40)", border: "none", cursor: loading ? "wait" : "pointer", fontSize: "15px", fontWeight: 700, color: "#ffffff", letterSpacing: "0.2px", fontFamily: "var(--font-dm-sans), sans-serif", opacity: loading ? 0.7 : 1 }}
         onClick={handleSubscribe}
@@ -348,7 +348,7 @@ const Pagination: React.FC<{ current: number; total: number; onChange: (p: numbe
   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", paddingTop: "8px" }}>
     <button onClick={() => onChange(Math.max(1, current - 1))} style={{ width: "36px", height: "36px", borderRadius: "50%", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "var(--mm-surface, #fff)", cursor: "pointer", fontSize: "16px", color: "var(--mm-text, #475569)", display: "flex", alignItems: "center", justifyContent: "center" }}>‹</button>
     {Array.from({ length: total }, (_, i) => i + 1).map((p) => (
-      <button key={p} onClick={() => onChange(p)} style={{ width: "36px", height: "36px", borderRadius: "50%", border: current === p ? "none" : "1px solid #e2e8f0", backgroundColor: current === p ? "var(--mm-deep, #004D40)" : "#fff", cursor: "pointer", fontSize: "14px", fontWeight: 600, color: current === p ? "#fff" : "#475569", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-dm-sans), sans-serif" }}>{p}</button>
+      <button key={p} onClick={() => onChange(p)} style={{ width: "36px", height: "36px", borderRadius: "50%", border: current === p ? "none" : "1px solid var(--mm-border, #e2e8f0)", backgroundColor: current === p ? "var(--mm-deep, #004D40)" : "var(--mm-surface, #fff)", cursor: "pointer", fontSize: "14px", fontWeight: 600, color: current === p ? "#fff" : "var(--mm-text, #475569)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-dm-sans), sans-serif" }}>{p}</button>
     ))}
     <button onClick={() => onChange(Math.min(total, current + 1))} style={{ width: "36px", height: "36px", borderRadius: "50%", border: "1px solid var(--mm-border, #e2e8f0)", backgroundColor: "var(--mm-surface, #fff)", cursor: "pointer", fontSize: "16px", color: "var(--mm-text, #475569)", display: "flex", alignItems: "center", justifyContent: "center" }}>›</button>
   </div>

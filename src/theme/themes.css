@@ -40,7 +40,7 @@
   --mm-brand: #85ced1;
   --mm-brand-hover: #6cc0c4;
   --mm-brand-strong: #1c7479;
-  --mm-brand-text: #45b3b8;
+  --mm-brand-text: #2e9ea3;
   --mm-deep: #0c3b40;
   --mm-font-heading: "Outfit", "DM Sans", sans-serif;
   --mm-font-body: "Nunito Sans", "Inter", sans-serif;
@@ -59,6 +59,15 @@
 :root[data-theme="aqua"] body :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--mm-font-heading) !important;
   letter-spacing: -0.01em;
+}
+
+/* Decorative dark-green background art: keep its pattern, recolour it deep teal. */
+:root[data-theme="aqua"] :is(
+  [style*="Rectangle 5.svg"], [style*="Rectangle 3.svg"], [style*="Rectangle.svg"],
+  [style*="ctabg.svg"], [style*="Gradient.svg"], .hero-section
+) {
+  background-color: var(--mm-deep) !important;
+  background-blend-mode: luminosity;
 }
 
 /* A few Tailwind utility colours are used directly; map them in the dark theme. */

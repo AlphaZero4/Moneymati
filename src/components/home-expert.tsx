@@ -87,7 +87,7 @@ export default function TeamExperts() {
             fontFamily: "var(--font-inter), sans-serif",
             fontWeight: 400,
             fontSize: 14,
-            color: "rgba(6,78,59,0.70)",
+            color: "var(--mm-muted, rgba(6,78,59,0.70))",
             margin: 0,
             maxWidth: 340,
             lineHeight: 1.6,

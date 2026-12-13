@@ -57,6 +57,7 @@
     "#E5E7EB": "--mm-track",
     "#E6F4EC": "--mm-surface-tint",
     "#E6F4EE": "--mm-surface-tint",
+    "#E6F4F1": "--mm-surface-tint",
     "#E6F7F0": "--mm-surface-tint",
     "#E6F9EF": "--mm-surface-tint",
     "#E8E4DE": "--mm-track",
@@ -108,6 +109,7 @@
     "#F9FAFB": "--mm-surface-alt",
     "#FAFAFA": "--mm-surface-alt",
     "#FAFCFA": "--mm-surface-tint",
+    "#FDFBF7": "--mm-surface",
     "#FFFFFF": "--mm-surface"
   },
   "border": {

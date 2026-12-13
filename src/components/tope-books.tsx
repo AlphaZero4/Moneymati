@@ -134,7 +134,7 @@ export default function TopEbooks() {
           right: 10px;
           width: 32px;
           height: 32px;
-          background: rgba(255,255,255,0.9);
+          background: var(--mm-surface-alt, rgba(255,255,255,0.9));
           border: none;
           border-radius: 50%;
           display: flex;

@@ -360,7 +360,7 @@ function UpdateCredentialsModal({ isOpen, onClose }: { isOpen: boolean; onClose:
                 { ok: hasUpperAndNumber, label: "One uppercase letter and one number" },
                 { ok: confirmMatch, label: "Passwords match" },
               ].map(({ ok, label }) => (
-                <li key={label} style={{ display: "flex", gap: 12, alignItems: "center", color: ok ? "var(--mm-ink, #2d3748)" : "#718096", fontSize: 13 }}>
+                <li key={label} style={{ display: "flex", gap: 12, alignItems: "center", color: ok ? "var(--mm-ink, #2d3748)" : "var(--mm-muted, #718096)", fontSize: 13 }}>
                   <span style={{ width: 18, height: 18, borderRadius: 18, display: "inline-flex", alignItems: "center", justifyContent: "center", background: ok ? "var(--mm-surface-tint, #ecfdf3)" : "transparent", color: ok ? "var(--mm-brand-text, #0EAF50)" : "#cbd5e1", border: ok ? "none" : "2px solid #e6eaf0" }}>{ok ? <CheckCircle2 size={14} /> : <Circle size={12} />}</span>
                   <span>{label}</span>
                 </li>

@@ -259,7 +259,7 @@ export default function CommunitySpotlight() {
                       style={{
                         fontSize: "14px",
                         fontWeight: a.muted ? 400 : 500,
-                        color: a.muted ? "var(--mm-muted, #94a3b8)" : "#1a1a1a",
+                        color: a.muted ? "var(--mm-muted, #94a3b8)" : "var(--mm-ink, #1a1a1a)",
                         fontFamily: "var(--font-dm-sans), sans-serif",
                       }}
                     >

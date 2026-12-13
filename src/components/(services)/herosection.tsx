@@ -21,7 +21,7 @@ export default function HeroSection() {
           align-items: center;
           justify-content: center;
           gap: 64px;
-          background-image: url(withBase("/Section (5).svg"));
+          background-image: url('${withBase("/Section (5).svg")}');
           background-size: cover;
           background-position: center;
           min-height: 600px;
@@ -31,7 +31,7 @@ export default function HeroSection() {
         .hero-bg-overlay {
           position: absolute;
           inset: 0;
-          background-image: url(withBase("/bg-image.png"));
+          background-image: url('${withBase("/bg-image.png")}');
           background-size: cover;
           background-position: center;
           opacity: 0.9;
@@ -77,7 +77,7 @@ export default function HeroSection() {
           border-radius: 92px;
           padding: 12px 20px;
           background-color: #FFB600;
-          color: var(--mm-ink, #004D40);
+          color: #004D40;
           font-size: 14px;
           font-weight: 700;
           white-space: nowrap;

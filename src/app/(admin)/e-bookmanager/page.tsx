@@ -262,7 +262,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
   const dropZoneStyle = (active: boolean): React.CSSProperties => ({
     border: `1.5px dashed ${active ? BRAND : "#d1d5db"}`,
     borderRadius: 12,
-    background: active ? BRAND_LIGHT : "#f9fafb",
+    background: active ? BRAND_LIGHT : "var(--mm-surface-alt, #f9fafb)",
     padding: "28px 16px",
     textAlign: "center",
     cursor: "pointer",
@@ -384,7 +384,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                   <rect x="9" y="9" width="14" height="14" rx="3" stroke={BRAND} strokeWidth="1.4" />
                   <circle cx="13" cy="13" r="1.5" fill={BRAND} />
                 </svg>
-                <p style={{ fontSize: 12.5, color: imageName ? "var(--mm-ink, #111827)" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
+                <p style={{ fontSize: 12.5, color: imageName ? "var(--mm-ink, #111827)" : "var(--mm-muted, #6b7280)", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
                   {imageName ?? <><span style={{ color: BRAND }}>PNG, JPG</span> up to 10MB</>}
                 </p>
                 <input ref={imageInputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => setImageName(e.target.files?.[0]?.name ?? null)} />
@@ -409,7 +409,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                   <path d="M17 10v5h5" stroke={BRAND} strokeWidth="1.4" strokeLinejoin="round" />
                   <path d="M13 19h6M13 17h3" stroke={BRAND} strokeWidth="1.2" strokeLinecap="round" />
                 </svg>
-                <p style={{ fontSize: 12.5, color: pdfName ? "var(--mm-ink, #111827)" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
+                <p style={{ fontSize: 12.5, color: pdfName ? "var(--mm-ink, #111827)" : "var(--mm-muted, #6b7280)", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
                   {pdfName ?? <><span style={{ color: BRAND }}>PDF file</span> up to 50MB</>}
                 </p>
                 <input ref={pdfInputRef} type="file" accept=".pdf" style={{ display: "none" }} onChange={(e) => setPdfName(e.target.files?.[0]?.name ?? null)} />

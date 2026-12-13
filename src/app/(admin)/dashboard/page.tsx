@@ -702,8 +702,8 @@ export default function Dashboard() {
                               <span style={{
                                 fontSize: "11px",
                                 fontWeight: 700,
-                                color: isSubscriber ? "var(--mm-brand-strong, #166534)" : "#0f4d2e",
-                                background: isSubscriber ? "var(--mm-surface-tint, #dcfce7)" : "#e6f4ee",
+                                color: isSubscriber ? "var(--mm-brand-strong, #166534)" : "var(--mm-ink, #0f4d2e)",
+                                background: isSubscriber ? "var(--mm-surface-tint, #dcfce7)" : "var(--mm-surface-tint, #e6f4ee)",
                                 padding: "6px 10px",
                                 borderRadius: "999px",
                                 textTransform: "capitalize",

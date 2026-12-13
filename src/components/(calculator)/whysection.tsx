@@ -170,7 +170,7 @@ export default function WhyMoneyMati() {
                     fontWeight: 400,
                     fontSize: "13.5px",
                     lineHeight: "21px",
-                    color: "rgba(14,61,39,0.55)",
+                    color: "var(--mm-muted, rgba(14,61,39,0.55))",
                   }}
                 >
                   {feature.description}

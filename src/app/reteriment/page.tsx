@@ -602,7 +602,7 @@ export default function RetirementCalculatorPage() {
                 ),
               },
             ].map((item) => (
-              <div key={item.title} className={item.cls} style={{ background: "#FDFBF7", borderRadius: 24, padding: "28px 24px", border: "1px solid rgba(6,40,23,0.05)" }}>
+              <div key={item.title} className={item.cls} style={{ background: "var(--mm-surface, #FDFBF7)", borderRadius: 24, padding: "28px 24px", border: "1px solid rgba(6,40,23,0.05)" }}>
                 <div style={{ width: 44, height: 44, background: "var(--mm-surface, #ffffff)", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 16 }}>{item.icon}</div>
                 <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--mm-ink, #0d1f0d)", marginBottom: 10 }}>{item.title}</h3>
                 <p style={{ fontSize: 13, color: "var(--mm-muted, #666)", lineHeight: 1.7, margin: 0 }}>{item.desc}</p>

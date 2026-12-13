@@ -130,7 +130,7 @@ export default function WebinarCategories() {
           width: 56px;
           height: 56px;
           border-radius: 12px;
-          background-color: #FDFBF7;
+          background-color: var(--mm-surface, #FDFBF7);
           display: flex;
           align-items: center;
           justify-content: center;

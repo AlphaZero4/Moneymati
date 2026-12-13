@@ -59,8 +59,12 @@ function check(file, attr, value) {
 
 for (const file of walk(out)) {
   const html = fs.readFileSync(file, "utf8");
+  // A withBase() call that ended up inside CSS/HTML text instead of being evaluated.
+  if (html.includes("withBase(")) broken.push(`${path.relative(out, file)} -> unevaluated withBase( in markup`);
   for (const m of html.matchAll(/\b(href|src|srcset|poster|data)="([^"]+)"/g)) check(file, m[1], m[2]);
-  for (const m of html.matchAll(/url\((?:&quot;|&#x27;|'|")?(\/[^)"'&]+)/g)) check(file, "url", m[1]);
+  // url('/a (1).svg') quoted (may contain parentheses), or url(/a.svg) unquoted
+  for (const m of html.matchAll(/url\((?:&quot;|&#x27;|'|")(\/.+?)(?:&quot;|&#x27;|'|")\)/g)) check(file, "url", m[1]);
+  for (const m of html.matchAll(/url\((\/[^)"'&\s]+)\)/g)) check(file, "url", m[1]);
 }
 
 if (broken.length) {
