@@ -40,6 +40,7 @@ Set these under repo *Settings*, then *Secrets and variables*, then *Actions*, t
 | `NEXT_PUBLIC_DEFAULT_THEME` | `classic` | `classic`, `dark` or `aqua` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `support@moneymati.com` | Where form submissions are emailed when no endpoint is set |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | none | JSON POST endpoint for forms (Apps Script, Web3Forms, Formspree) |
+| `NEXT_PUBLIC_FORM_ACCESS_KEY` | none | Web3Forms public access key (only when using Web3Forms) |
 | `NEXT_PUBLIC_ENABLE_ACCOUNTS` | `false` | Shows Login and Sign Up (Phase 2, once auth exists) |
 
 Every `NEXT_PUBLIC_*` value ends up in the public JavaScript. **Never put secrets in them.**

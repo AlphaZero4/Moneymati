@@ -7,6 +7,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
  */
 export function withBase(path: string): string {
   if (!path || !path.startsWith("/") || path.startsWith("//")) return path;
-  if (BASE && (path === BASE || path.startsWith(`${BASE}/`))) return path;
+  const pathname = path.split(/[?#]/)[0];
+  if (BASE && (pathname === BASE || pathname.startsWith(`${BASE}/`))) return path;
   return `${BASE}${path}`;
 }

@@ -15,6 +15,10 @@
 import { SOCIAL_POSTS } from "@/data/socialPosts";
 
 const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+// Web3Forms identifies the form by a public access key (safe to expose by design).
+const FORM_ACCESS_KEY = process.env.NEXT_PUBLIC_FORM_ACCESS_KEY ?? "";
+// Apps Script web apps only accept "simple" CORS requests, so they get text/plain; others get JSON.
+const IS_APPS_SCRIPT = /^https:\/\/script\.google(usercontent)?\.com\//.test(FORM_ENDPOINT);
 const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@moneymati.com";
 
 /** Lead-type submissions the static site can forward. */
@@ -45,11 +49,18 @@ async function submitForm(kind: string, data: Record<string, unknown>): Promise<
 
   if (FORM_ENDPOINT) {
     try {
-      // text/plain keeps this a "simple" CORS request, which Apps Script web apps require.
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8", Accept: "application/json" },
-        body: JSON.stringify({ kind, submittedAt, ...data }),
+        headers: {
+          "Content-Type": IS_APPS_SCRIPT ? "text/plain;charset=utf-8" : "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...(FORM_ACCESS_KEY ? { access_key: FORM_ACCESS_KEY, subject: `Moneymati website: ${kind}` } : {}),
+          kind,
+          submittedAt,
+          ...data,
+        }),
       });
       if (!res.ok) return json({ error: "Could not send your request. Please try again." }, 502);
     } catch {
