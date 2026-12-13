@@ -1,5 +1,6 @@
 "use client";
 import { withBase } from "@/lib/base-path";
+import { apiFetch } from "@/lib/api";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -28,6 +29,16 @@ function Breadcrumb() {
 export default function MutualFundsMidas() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const subscribe = async () => {
+    if (!email.trim()) return;
+    const res = await apiFetch("/api/subscribers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim() }),
+    });
+    if (res.ok) setSubscribed(true);
+    else alert("Could not subscribe right now. Please try again.");
+  };
 
   return (
     <>
@@ -251,8 +262,8 @@ export default function MutualFundsMidas() {
                 </div>
               ) : (
                 <div className="newsletter-row">
-                  <input className="newsletter-input" type="email" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === "Enter" && email && setSubscribed(true)} />
-                  <button className="join-btn" onClick={() => email && setSubscribed(true)}>Join Newsletter</button>
+                  <input className="newsletter-input" type="email" placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === "Enter" && subscribe()} />
+                  <button className="join-btn" onClick={() => subscribe()}>Join Newsletter</button>
                 </div>
               )}
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, color: "var(--mm-muted, #888)" }}>

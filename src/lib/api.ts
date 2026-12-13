@@ -26,6 +26,7 @@ const FORM_ROUTES: Record<string, string> = {
   "/api/appointments": "Appointment request",
   "/api/personalize": "Personalised plan / newsletter sign-up",
   "/api/subscribers": "Newsletter subscription",
+  "/api/contact": "Contact message",
 };
 
 const json = (body: unknown, status = 200) =>

@@ -1,5 +1,6 @@
 "use client";
 import { withBase } from "@/lib/base-path";
+import { apiFetch } from "@/lib/api";
 
 import { useState } from "react";
 import { Playfair_Display, Dancing_Script, Inter } from "@/lib/google-fonts";
@@ -66,12 +67,18 @@ export default function ContactSection() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!form.firstName || !form.lastName || !form.email || !form.subject || !form.message) {
       alert("Please fill in all fields before submitting.");
       return;
     }
-    setSubmitted(true);
+    const res = await apiFetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    if (res.ok) setSubmitted(true);
+    else alert("Could not send your message. Please try again or email us.");
   };
 
   const inputStyle = {
