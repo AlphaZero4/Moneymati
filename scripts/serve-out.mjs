@@ -3,6 +3,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { pipeline } from "node:stream";
 
 const out = path.resolve("out");
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/Moneymati").replace(/\/$/, "");
@@ -16,8 +17,9 @@ const TYPES = {
 };
 
 function resolveFile(urlPath) {
-  const file = path.join(out, urlPath);
-  if (!file.startsWith(out)) return null; // path traversal
+  const file = path.resolve(out, `.${urlPath}`);
+  const rel = path.relative(out, file);
+  if (rel.startsWith("..") || path.isAbsolute(rel)) return null; // outside out/
   for (const f of [file, path.join(file, "index.html"), `${file}.html`]) {
     if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
   }
@@ -43,6 +45,6 @@ http
     const status = file ? 200 : 404;
     const target = file ?? path.join(out, "404.html");
     res.writeHead(status, { "Content-Type": TYPES[path.extname(target)] ?? "application/octet-stream" });
-    fs.createReadStream(target).pipe(res);
+    pipeline(fs.createReadStream(target), res, () => {}); // destroys the stream if the client disconnects
   })
   .listen(port, () => console.log(`Serving out/ at http://localhost:${port}${base}/`));
