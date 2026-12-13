@@ -13,7 +13,7 @@ const stats = [
 export default function ImpactSection() {
   return (
     <section
-      className="relative w-full bg-[#1a3a2a] py-16 px-8 flex flex-col items-center overflow-hidden"
+      className="relative w-full bg-[var(--mm-deep,#1a3a2a)] py-16 px-8 flex flex-col items-center overflow-hidden"
       style={{ minHeight: "280px" }}
     >
       <style>{`
@@ -70,12 +70,12 @@ export default function ImpactSection() {
         {stats.map(({ value, label }) => (
           <div
             key={label}
-            className="bg-[#ECFDF5] rounded-xl px-6 py-5 flex flex-col gap-2 justify-center items-center text-center"
+            className="bg-[var(--mm-surface-tint,#ECFDF5)] rounded-xl px-6 py-5 flex flex-col gap-2 justify-center items-center text-center"
           >
-            <span className="text-2xl font-extrabold text-[#1a3a2a]">
+            <span className="text-2xl font-extrabold text-[var(--mm-ink,#1a3a2a)]">
               {value}
             </span>
-            <span className="text-[9px] text-[#1a3a2a] tracking-widest font-semibold uppercase">
+            <span className="text-[9px] text-[var(--mm-ink,#1a3a2a)] tracking-widest font-semibold uppercase">
               {label}
             </span>
           </div>

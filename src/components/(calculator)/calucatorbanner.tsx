@@ -14,7 +14,7 @@ export default function SIPCalculatorBanner() {
     <section
       className={inter.className}
       style={{
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         padding: "0 48px 48px",
       }}
     >
@@ -60,14 +60,14 @@ export default function SIPCalculatorBanner() {
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
           minHeight: "240px",
-          backgroundColor: "#0e3d27",
+          backgroundColor: "var(--mm-deep, #0e3d27)",
         }}
       >
         {/* Left — content */}
         <div
           className="sip-content-panel"
           style={{
-            backgroundColor: "#0e3d27",
+            backgroundColor: "var(--mm-deep, #0e3d27)",
             padding: "40px 44px",
             display: "flex",
             flexDirection: "column",
@@ -92,7 +92,7 @@ export default function SIPCalculatorBanner() {
                 style={{
                   padding: "4px 14px",
                   borderRadius: "9999px",
-                  backgroundColor: "#11D462",
+                  backgroundColor: "var(--mm-brand, #11D462)",
                   fontSize: "11px",
                   fontWeight: 700,
                   letterSpacing: "0.8px",
@@ -146,7 +146,7 @@ export default function SIPCalculatorBanner() {
                 style={{
                   padding: "17px 32px",
                   borderRadius: "16px",
-                  backgroundColor: "#004D40",
+                  backgroundColor: "var(--mm-deep, #004D40)",
                   border: "1px solid #FFFFFF",
                   cursor: "pointer",
                   fontFamily: "var(--font-inter), sans-serif",

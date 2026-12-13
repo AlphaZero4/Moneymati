@@ -105,9 +105,9 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     padding: "14px 12px 14px 68px",
     borderRadius: 9999,
     border: "none",
-    background: "#f6faf6",
+    background: "var(--mm-surface-tint, #f6faf6)",
     width: "100%",
-    color: "#374151",
+    color: "var(--mm-ink, #374151)",
     lineHeight: "20px",
     fontSize: 14,
     boxSizing: "border-box" as const,
@@ -122,11 +122,11 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     width: 44,
     height: 44,
     borderRadius: 9999,
-    background: "#f1f6f3",
+    background: "var(--mm-surface-tint, #f1f6f3)",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    color: "#6b7280",
+    color: "var(--mm-muted, #6b7280)",
     flexShrink: 0,
   };
 
@@ -136,7 +136,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     fontWeight: 800,
     textTransform: "uppercase",
     letterSpacing: "0.6px",
-    color: "#6b7280",
+    color: "var(--mm-muted, #6b7280)",
     marginBottom: 4,
   };
 
@@ -158,7 +158,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           overflow: "hidden",
           display: "flex",
           boxShadow: "0 30px 80px rgba(0,0,0,0.6)",
-          background: "#fff",
+          background: "var(--mm-surface, #fff)",
         }}
       >
         {/* LEFT PANEL — hidden on mobile via CSS */}
@@ -166,7 +166,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           className="booking-left-panel"
           style={{
             width: 300,
-            background: "#102218",
+            background: "var(--mm-deep, #102218)",
             color: "#fff",
             padding: 32,
             display: "flex",
@@ -188,7 +188,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
               { icon: "✓", text: "No commitment required" },
             ].map((item) => (
               <div key={item.text} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 20, height: 20, borderRadius: 9999, background: "rgba(14,175,80,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#0EAF50", fontWeight: 900, flexShrink: 0 }}>
+                <div style={{ width: 20, height: 20, borderRadius: 9999, background: "rgba(14,175,80,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "var(--mm-brand-text, #0EAF50)", fontWeight: 900, flexShrink: 0 }}>
                   {item.icon}
                 </div>
                 <span style={{ fontSize: 13, color: "#cfe9d5" }}>{item.text}</span>
@@ -196,13 +196,13 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             ))}
           </div>
           <div style={{ flex: 1 }} />
-          <div style={{ opacity: 0.06, height: 80, width: 80, borderRadius: 9999, background: "#0b281f" }} />
+          <div style={{ opacity: 0.06, height: 80, width: 80, borderRadius: 9999, background: "var(--mm-deep, #0b281f)" }} />
         </div>
 
         {/* RIGHT PANEL */}
         <div
           className="booking-right-panel"
-          style={{ flex: 1, padding: 36, position: "relative", background: "#fff", overflowY: "auto", maxHeight: "90vh" }}
+          style={{ flex: 1, padding: 36, position: "relative", background: "var(--mm-surface, #fff)", overflowY: "auto", maxHeight: "90vh" }}
         >
           {/* Mobile top bar — hidden on desktop via CSS */}
           <div
@@ -210,18 +210,18 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             style={{ display: "none", alignItems: "center", gap: 10, marginBottom: 20 }}
           >
             <img src={withBase("/best new moneymati logo.svg")} alt="MoneyMati" style={{ width: 36, height: 36, borderRadius: 6 }} />
-            <span style={{ fontWeight: 900, fontSize: 15, color: "#0b2f24", letterSpacing: 0.5 }}>MONEYMATI</span>
+            <span style={{ fontWeight: 900, fontSize: 15, color: "var(--mm-ink, #0b2f24)", letterSpacing: 0.5 }}>MONEYMATI</span>
           </div>
 
           <button
             onClick={onClose}
             aria-label="Close"
-            style={{ position: "absolute", right: 18, top: 18, background: "transparent", border: "none", cursor: "pointer", fontSize: 20, color: "#475569", lineHeight: 1 }}
+            style={{ position: "absolute", right: 18, top: 18, background: "transparent", border: "none", cursor: "pointer", fontSize: 20, color: "var(--mm-text, #475569)", lineHeight: 1 }}
           >✕</button>
 
           <p style={{ margin: 0, color: "#a0533a", fontSize: 12, fontWeight: 700, letterSpacing: 1.2 }}>APPOINTMENT REQUEST</p>
-          <h2 className="booking-title" style={{ margin: "8px 0 4px", fontSize: 28, color: "#0b2f24", lineHeight: 1.1 }}>Book Consultation</h2>
-          <p style={{ margin: "0 0 16px", color: "#6b7280", fontSize: 14 }}>Fill the form and we'll reach out to confirm your appointment.</p>
+          <h2 className="booking-title" style={{ margin: "8px 0 4px", fontSize: 28, color: "var(--mm-ink, #0b2f24)", lineHeight: 1.1 }}>Book Consultation</h2>
+          <p style={{ margin: "0 0 16px", color: "var(--mm-muted, #6b7280)", fontSize: 14 }}>Fill the form and we'll reach out to confirm your appointment.</p>
 
           {/* Mobile benefit pills — hidden on desktop via CSS */}
           <div
@@ -229,7 +229,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             style={{ display: "none", flexWrap: "wrap" as const, gap: 8, marginBottom: 16 }}
           >
             {["Free 30-min session", "Senior advisor", "No commitment"].map((t) => (
-              <span key={t} style={{ background: "#f0faf4", color: "#0b3a2f", fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 9999, border: "1px solid #c6e8d1" }}>{t}</span>
+              <span key={t} style={{ background: "var(--mm-surface-tint, #f0faf4)", color: "var(--mm-ink, #0b3a2f)", fontSize: 11, fontWeight: 700, padding: "5px 12px", borderRadius: 9999, border: "1px solid var(--mm-border, #c6e8d1)" }}>{t}</span>
             ))}
           </div>
 
@@ -277,18 +277,18 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             </div>
             <button
               type="submit"
-              style={{ marginTop: 8, background: "#0b3a2f", color: "#fff", padding: "14px 22px", borderRadius: 9999, border: "none", fontWeight: 800, cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, transition: "opacity 0.2s" }}
+              style={{ marginTop: 8, background: "var(--mm-deep, #0b3a2f)", color: "#fff", padding: "14px 22px", borderRadius: 9999, border: "none", fontWeight: 800, cursor: "pointer", fontSize: 16, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, transition: "opacity 0.2s" }}
               onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")}
               onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
             >
               <span>Book Now</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l6 7-6 7" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </button>
-            <p style={{ fontSize: 12, color: "#94a3b8", marginTop: 4, textAlign: "center" }}>
+            <p style={{ fontSize: 12, color: "var(--mm-muted, #94a3b8)", marginTop: 4, textAlign: "center" }}>
               By booking, you agree to our{" "}
-              <span style={{ color: "#0EAF50", fontWeight: 700, cursor: "pointer" }}>Terms of Service</span>{" "}
+              <span style={{ color: "var(--mm-brand-text, #0EAF50)", fontWeight: 700, cursor: "pointer" }}>Terms of Service</span>{" "}
               and{" "}
-              <span style={{ color: "#0EAF50", fontWeight: 700, cursor: "pointer" }}>Privacy Policy</span>.
+              <span style={{ color: "var(--mm-brand-text, #0EAF50)", fontWeight: 700, cursor: "pointer" }}>Privacy Policy</span>.
             </p>
           </form>
         </div>
@@ -297,35 +297,35 @@ function BookingModal({ onClose }: { onClose: () => void }) {
   );
 
   const successModal = (
-    <div style={{ width: "100%", maxWidth: 480, borderRadius: 24, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 30px 80px rgba(0,0,0,0.5)", background: "#fff", padding: 32 }}>
+    <div style={{ width: "100%", maxWidth: 480, borderRadius: 24, overflow: "hidden", display: "flex", flexDirection: "column", boxShadow: "0 30px 80px rgba(0,0,0,0.5)", background: "var(--mm-surface, #fff)", padding: 32 }}>
       <div style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}>
-        <div style={{ width: 72, height: 72, borderRadius: 9999, background: "#dff6e6", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 72, height: 72, borderRadius: 9999, background: "var(--mm-surface-tint, #dff6e6)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width={32} height={32} viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="#0EAF50" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </div>
       </div>
-      <h2 style={{ margin: "0 0 8px", fontSize: 26, color: "#0b2f24", textAlign: "center", fontWeight: 900 }}>Consultation Booked!</h2>
-      <p style={{ textAlign: "center", color: "#42506b", margin: "0 0 20px", fontSize: 14, lineHeight: 1.6 }}>
+      <h2 style={{ margin: "0 0 8px", fontSize: 26, color: "var(--mm-ink, #0b2f24)", textAlign: "center", fontWeight: 900 }}>Consultation Booked!</h2>
+      <p style={{ textAlign: "center", color: "var(--mm-text, #42506b)", margin: "0 0 20px", fontSize: 14, lineHeight: 1.6 }}>
         Your session with our senior advisor has been confirmed. A calendar invitation has been sent to{" "}
-        <strong style={{ color: "#0b2f24" }}>{bookedDetails?.email}</strong>.
+        <strong style={{ color: "var(--mm-ink, #0b2f24)" }}>{bookedDetails?.email}</strong>.
       </p>
-      <div style={{ width: "100%", background: "#f6faf6", borderRadius: 16, padding: 16, display: "flex", gap: 14, alignItems: "flex-start", marginBottom: 20 }}>
-        <div style={{ width: 48, height: 48, borderRadius: 10, background: "#e0f0e7", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <div style={{ width: "100%", background: "var(--mm-surface-tint, #f6faf6)", borderRadius: 16, padding: 16, display: "flex", gap: 14, alignItems: "flex-start", marginBottom: 20 }}>
+        <div style={{ width: 48, height: 48, borderRadius: 10, background: "var(--mm-track, #e0f0e7)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <svg width={22} height={22} viewBox="0 0 24 24" fill="none"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" stroke="#0b3a2f" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
         </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Scheduled For</div>
-          <div style={{ fontWeight: 800, color: "#0b2f24", marginTop: 4, fontSize: 14, lineHeight: 1.4 }}>{bookedDetails?.datetime ? formatDatetime(bookedDetails.datetime) : "—"}</div>
+          <div style={{ fontSize: 10, color: "var(--mm-muted, #94a3b8)", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Scheduled For</div>
+          <div style={{ fontWeight: 800, color: "var(--mm-ink, #0b2f24)", marginTop: 4, fontSize: 14, lineHeight: 1.4 }}>{bookedDetails?.datetime ? formatDatetime(bookedDetails.datetime) : "—"}</div>
           <div style={{ height: 12 }} />
-          <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Client Name</div>
-          <div style={{ fontWeight: 800, color: "#0b2f24", marginTop: 4, fontSize: 14 }}>{bookedDetails?.fullName}</div>
+          <div style={{ fontSize: 10, color: "var(--mm-muted, #94a3b8)", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Client Name</div>
+          <div style={{ fontWeight: 800, color: "var(--mm-ink, #0b2f24)", marginTop: 4, fontSize: 14 }}>{bookedDetails?.fullName}</div>
           <div style={{ height: 12 }} />
-          <div style={{ fontSize: 10, color: "#94a3b8", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Advisor</div>
-          <div style={{ fontWeight: 800, color: "#0b2f24", marginTop: 4, fontSize: 14 }}>Wealth Management Executive</div>
+          <div style={{ fontSize: 10, color: "var(--mm-muted, #94a3b8)", fontWeight: 800, letterSpacing: 0.8, textTransform: "uppercase" }}>Advisor</div>
+          <div style={{ fontWeight: 800, color: "var(--mm-ink, #0b2f24)", marginTop: 4, fontSize: 14 }}>Wealth Management Executive</div>
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <button onClick={() => { onClose(); router.push("/"); }} style={{ background: "#0b2f24", color: "#fff", padding: "14px 22px", borderRadius: 9999, border: "none", fontWeight: 800, cursor: "pointer", fontSize: 15, transition: "opacity 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}>Back to Homepage</button>
-        <button onClick={() => { if (!bookedDetails?.datetime) return; const start = new Date(bookedDetails.datetime); const end = new Date(start.getTime() + 30 * 60 * 1000); const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=MoneyMati+Consultation&dates=${fmt(start)}/${fmt(end)}&details=Your+MoneyMati+wealth+consultation`; window.open(url, "_blank"); }} style={{ background: "transparent", border: "1.5px solid #cfe9d5", color: "#0b2f24", padding: "13px 18px", borderRadius: 9999, fontWeight: 700, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        <button onClick={() => { onClose(); router.push("/"); }} style={{ background: "var(--mm-deep, #0b2f24)", color: "#fff", padding: "14px 22px", borderRadius: 9999, border: "none", fontWeight: 800, cursor: "pointer", fontSize: 15, transition: "opacity 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.85")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}>Back to Homepage</button>
+        <button onClick={() => { if (!bookedDetails?.datetime) return; const start = new Date(bookedDetails.datetime); const end = new Date(start.getTime() + 30 * 60 * 1000); const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=MoneyMati+Consultation&dates=${fmt(start)}/${fmt(end)}&details=Your+MoneyMati+wealth+consultation`; window.open(url, "_blank"); }} style={{ background: "transparent", border: "1.5px solid var(--mm-border, #cfe9d5)", color: "var(--mm-ink, #0b2f24)", padding: "13px 18px", borderRadius: 9999, fontWeight: 700, cursor: "pointer", fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M8 7V3M16 7V3M3 11h18M5 21h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z" stroke="#0b2f24" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
           Add to Google Calendar
         </button>
@@ -493,7 +493,7 @@ export default function HeroSection() {
                   height: "64px",
                   borderRadius: "9999px",
                   backgroundColor: "#FFB600",
-                  color: "#1a3a2a",
+                  color: "var(--mm-ink, #1a3a2a)",
                   fontFamily: "var(--font-dm-sans), sans-serif",
                   fontWeight: 600,
                   fontSize: "14px",
@@ -535,7 +535,7 @@ export default function HeroSection() {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-bold" style={{ color: "#ffffff", fontSize: "1.4rem", fontFamily: "var(--font-playfair), serif" }}>{stat.value}</p>
-                  <p style={{ color: "#8aad8a", fontSize: "0.75rem", fontFamily: "var(--font-dm-sans), sans-serif" }}>{stat.label}</p>
+                  <p style={{ color: "var(--mm-muted, #8aad8a)", fontSize: "0.75rem", fontFamily: "var(--font-dm-sans), sans-serif" }}>{stat.label}</p>
                 </div>
               ))}
             </div>

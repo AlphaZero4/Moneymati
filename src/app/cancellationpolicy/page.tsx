@@ -53,7 +53,7 @@ export default function CancellationPolicy() {
     <div
       ref={ref}
       className={`cancellation-page-root ${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
-      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "#f5f5f0" }}
+      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "var(--mm-surface-alt, #f5f5f0)" }}
     >
       <style>{`
         /* ── HERO ── */
@@ -150,7 +150,7 @@ export default function CancellationPolicy() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #1a7a4a;
+          color: var(--mm-brand-strong, #1a7a4a);
           padding-bottom: 10px;
           margin-bottom: 16px;
           display: block;
@@ -160,17 +160,17 @@ export default function CancellationPolicy() {
           display: flex;
           gap: 8px;
           font-size: 0.82rem;
-          color: #9aab9a;
+          color: var(--mm-muted, #9aab9a);
           text-decoration: none;
           padding: 6px 8px;
           border-radius: 7px;
           transition: color 0.2s;
           line-height: 1.4;
         }
-        .pp-toc-list a:hover { color: #1a7a4a; }
-        .pp-toc-list a.active { color: #1a7a4a; font-weight: 700; }
-        .pp-toc-list a.active .pp-toc-num { color: #1a7a4a; }
-        .pp-toc-num { font-weight: 600; color: #9aab9a; font-size: 0.78rem; flex-shrink: 0; transition: color 0.2s; }
+        .pp-toc-list a:hover { color: var(--mm-brand-strong, #1a7a4a); }
+        .pp-toc-list a.active { color: var(--mm-brand-strong, #1a7a4a); font-weight: 700; }
+        .pp-toc-list a.active .pp-toc-num { color: var(--mm-brand-strong, #1a7a4a); }
+        .pp-toc-num { font-weight: 600; color: var(--mm-muted, #9aab9a); font-size: 0.78rem; flex-shrink: 0; transition: color 0.2s; }
 
         /* ── MAIN CONTENT ── */
         .pp-main { flex: 1; min-width: 0; }
@@ -182,14 +182,14 @@ export default function CancellationPolicy() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #1a7a4a;
-          border: 1.5px solid #1a7a4a;
+          color: var(--mm-brand-strong, #1a7a4a);
+          border: 1.5px solid var(--mm-brand, #1a7a4a);
           border-radius: 9999px;
           padding: 4px 16px;
           background: rgba(14, 175, 80, 0.10);
         }
         .pp-card {
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
           border-radius: 16px;
           overflow: hidden;
           margin-bottom: 20px;
@@ -200,7 +200,7 @@ export default function CancellationPolicy() {
         .pp-icon {
           width: 34px; height: 34px;
           border-radius: 50%;
-          background: #1a7a4a;
+          background: var(--mm-brand-strong, #1a7a4a);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -215,13 +215,13 @@ export default function CancellationPolicy() {
           font-family: var(--font-playfair), serif;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #122B1F;
+          color: var(--mm-ink, #122B1F);
         }
-        .pp-body { font-size: 0.875rem; color: #4a5568; line-height: 1.75; margin: 0; }
+        .pp-body { font-size: 0.875rem; color: var(--mm-text, #4a5568); line-height: 1.75; margin: 0; }
 
         /* ── CONTACT ── */
         .pp-contact {
-          background: #122B1F;
+          background: var(--mm-deep, #122B1F);
           padding: 40px 36px;
           color: #fff;
           margin: 0 20px 0;
@@ -250,7 +250,7 @@ export default function CancellationPolicy() {
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #4ade80;
+          color: var(--mm-brand-text, #4ade80);
           margin-bottom: 2px;
         }
         .pp-contact-item-label svg { width: 13px; height: 13px; stroke: #4ade80; }
@@ -261,7 +261,7 @@ export default function CancellationPolicy() {
         .pp-footer-note {
           text-align: center;
           font-size: 0.75rem;
-          color: #9aabb8;
+          color: var(--mm-muted, #9aabb8);
           padding: 24px 28px;
           line-height: 1.6;
         }

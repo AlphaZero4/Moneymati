@@ -18,7 +18,7 @@ export default function CommunitySection() {
     <section
       className={`${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#f5f3ee",
+        backgroundColor: "var(--mm-surface-alt, #f5f3ee)",
         padding: "80px 24px",
         fontFamily: "var(--font-dm-sans), sans-serif",
       }}
@@ -47,7 +47,7 @@ export default function CommunitySection() {
                 fontFamily: "var(--font-playfair), serif",
                 fontWeight: 800,
                 fontSize: "36px",
-                color: "#1a3a2a",
+                color: "var(--mm-ink, #1a3a2a)",
                 display: "inline",
               }}
             >
@@ -59,7 +59,7 @@ export default function CommunitySection() {
                 fontFamily: "var(--font-playfair), serif",
                 fontWeight: 600,
                 fontSize: "36px",
-                color: "#1a3a2a",
+                color: "var(--mm-ink, #1a3a2a)",
                 display: "inline",
               }}
             >
@@ -74,7 +74,7 @@ export default function CommunitySection() {
               fontWeight: 400,
               fontSize: "16px",
               lineHeight: "26px",
-              color: "#4a5a4a",
+              color: "var(--mm-text, #4a5a4a)",
               marginBottom: "28px",
             }}
           >
@@ -94,7 +94,7 @@ export default function CommunitySection() {
                     width: "32px",
                     height: "32px",
                     borderRadius: "50%",
-                    backgroundColor: "#10B981",
+                    backgroundColor: "var(--mm-brand, #10B981)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -111,7 +111,7 @@ export default function CommunitySection() {
                     fontWeight: 700,
                     fontSize: "14px",
                     lineHeight: "20px",
-                    color: "#064E3B",
+                    color: "var(--mm-ink, #064E3B)",
                   }}
                 >
                   {feature}

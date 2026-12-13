@@ -165,7 +165,7 @@ export default function FAQSection() {
       <div
         className="faq-hero anim-hero w-full flex flex-col items-center justify-center text-center px-6 py-16 md:py-20 relative overflow-hidden"
         style={{
-          background: "linear-gradient(135deg, #004D40 5%, #064E3B)",
+          background: "linear-gradient(135deg, var(--mm-deep, #004D40) 5%, var(--mm-deep, #064E3B))",
           minHeight: "410px",
         }}
       >
@@ -212,7 +212,7 @@ export default function FAQSection() {
       {/* FAQ Section */}
       <div
         className="faq-section w-full py-16"
-        style={{ background: "#F0F4F0" }}
+        style={{ background: "var(--mm-surface-tint, #F0F4F0)" }}
       >
         <div className="faq-section-inner" style={{ maxWidth: "684px", margin: "0 auto", padding: "0 16px" }}>
 
@@ -227,7 +227,7 @@ export default function FAQSection() {
                 lineHeight: "36px",
                 letterSpacing: "0px",
                 textAlign: "center",
-                color: "#0F172A",
+                color: "var(--mm-ink, #0F172A)",
               }}
             >
               Empowering your journey to investing success<br />
@@ -257,7 +257,7 @@ export default function FAQSection() {
                       fontSize: "15px",
                       lineHeight: "24px",
                       letterSpacing: "0px",
-                      color: "#1E293B",
+                      color: "var(--mm-ink, #1E293B)",
                     }}
                   >
                     {faq.question}
@@ -265,7 +265,7 @@ export default function FAQSection() {
                   <div
                     className="faq-icon-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors duration-200"
                     style={{
-                      backgroundColor: openIdx === idx ? "#0F172A" : "#E6F4F1",
+                      backgroundColor: openIdx === idx ? "var(--mm-deep, #0F172A)" : "#E6F4F1",
                     }}
                   >
                     <svg
@@ -304,7 +304,7 @@ export default function FAQSection() {
       {/* Still Have Questions Banner */}
       <div
         className="faq-banner anim-banner w-full py-14 px-6 text-center"
-        style={{ background: "#E8F0E8" }}
+        style={{ background: "var(--mm-surface-tint, #E8F0E8)" }}
       >
         <h2
           className="faq-banner-title mb-3"
@@ -314,7 +314,7 @@ export default function FAQSection() {
             fontSize: "36px",
             lineHeight: "40px",
             letterSpacing: "0px",
-            color: "#0F172A",
+            color: "var(--mm-ink, #0F172A)",
           }}
         >
           Still have questions?
@@ -335,11 +335,11 @@ export default function FAQSection() {
               borderRadius: "59px",
               paddingLeft: "19.59px",
               paddingRight: "19.6px",
-              backgroundColor: "#064E3B",
+              backgroundColor: "var(--mm-deep, #064E3B)",
               fontFamily: "'Inter', sans-serif",
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#053d2e")}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#064E3B")}
+            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #053d2e)")}
+            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #064E3B)")}
           >
             Join Our Community
           </button>

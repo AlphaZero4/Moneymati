@@ -68,7 +68,7 @@ export default function AdminSigninPage() {
       className={inter.className}
       style={{
         minHeight: "100vh",
-        background: "radial-gradient(circle at 20% 20%, #0b7b3e1a, #f6fffa)",
+        background: "radial-gradient(circle at 20% 20%, #0b7b3e1a, var(--mm-surface-tint, #f6fffa))",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -79,7 +79,7 @@ export default function AdminSigninPage() {
         style={{
           width: "100%",
           maxWidth: 480,
-          background: "#0f172a",
+          background: "var(--mm-deep, #0f172a)",
           color: "#f8fafc",
           borderRadius: 20,
           boxShadow: "0 24px 80px rgba(0,0,0,0.25)",
@@ -97,7 +97,7 @@ export default function AdminSigninPage() {
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 12, color: "#94a3b8" }}>
+            <p style={{ margin: 0, fontSize: 12, color: "var(--mm-muted, #94a3b8)" }}>
               MoneyMati Admin
             </p>
             <h1 style={{ margin: "4px 0 0", fontSize: 22, fontWeight: 700 }}>
@@ -141,7 +141,7 @@ export default function AdminSigninPage() {
                 width: "100%",
                 borderRadius: 12,
                 border: "1px solid rgba(255,255,255,0.12)",
-                background: "#0b1224",
+                background: "var(--mm-deep, #0b1224)",
                 color: "#e2e8f0",
                 padding: "12px 14px",
                 fontSize: 14,
@@ -159,7 +159,7 @@ export default function AdminSigninPage() {
                 alignItems: "center",
                 borderRadius: 12,
                 border: "1px solid rgba(255,255,255,0.12)",
-                background: "#0b1224",
+                background: "var(--mm-deep, #0b1224)",
                 padding: "4px 10px 4px 14px",
               }}
             >
@@ -185,7 +185,7 @@ export default function AdminSigninPage() {
                 style={{
                   border: "none",
                   background: "transparent",
-                  color: "#94a3b8",
+                  color: "var(--mm-muted, #94a3b8)",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -205,7 +205,7 @@ export default function AdminSigninPage() {
               borderRadius: 12,
               border: "none",
               background: loading ? "#16a34a90" : "linear-gradient(135deg,#16a34a,#22c55e)",
-              color: "#0b1224",
+              color: "var(--mm-ink, #0b1224)",
               fontWeight: 700,
               fontSize: 15,
               cursor: loading ? "not-allowed" : "pointer",
@@ -215,11 +215,11 @@ export default function AdminSigninPage() {
             {loading ? "Signing in..." : "Enter Admin"}
           </button>
 
-          <p style={{ margin: "6px 0 0", color: "#94a3b8", fontSize: 13 }}>
+          <p style={{ margin: "6px 0 0", color: "var(--mm-muted, #94a3b8)", fontSize: 13 }}>
             Need an account?{" "}
             <a
               href={withBase("/admin/signup")}
-              style={{ color: "#34d399", fontWeight: 700, textDecoration: "none" }}
+              style={{ color: "var(--mm-brand-text, #34d399)", fontWeight: 700, textDecoration: "none" }}
             >
               Request admin access
             </a>

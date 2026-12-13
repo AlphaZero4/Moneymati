@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      # Inherited lint debt; reported but not blocking yet (see Documentation/README.md).
+      - name: Lint (report only)
+        run: npm run lint
+        continue-on-error: true
+
+      - name: Theme contrast
+        run: npm run check:contrast
+
+      - name: Build
+        run: npm run build
+
+      - name: Internal links
+        run: npm run check:links

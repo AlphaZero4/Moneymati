@@ -30,7 +30,7 @@ export default function AboutHero() {
       ref={ref}
       className={`${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable} relative overflow-hidden`}
       style={{
-        backgroundColor: "#122B1F",
+        backgroundColor: "var(--mm-deep, #122B1F)",
         fontFamily: "var(--font-dm-sans), sans-serif",
         minHeight: "480px",
       }}
@@ -206,7 +206,7 @@ export default function AboutHero() {
               className="px-7 py-3 rounded-full font-semibold text-sm transition-all duration-200 hover:scale-105 active:scale-95"
               style={{
                 backgroundColor: "#d4a82a",
-                color: "#1a3a2a",
+                color: "var(--mm-ink, #1a3a2a)",
                 fontFamily: "var(--font-dm-sans), sans-serif",
                 border: "none",
                 cursor: "pointer",

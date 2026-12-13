@@ -77,7 +77,7 @@ export default function HeroSection() {
           border-radius: 92px;
           padding: 12px 20px;
           background-color: #FFB600;
-          color: #004D40;
+          color: var(--mm-ink, #004D40);
           font-size: 14px;
           font-weight: 700;
           white-space: nowrap;
@@ -124,7 +124,7 @@ export default function HeroSection() {
           gap: 12px;
           bottom: 30px;
           left: -10px;
-          background-color: #ffffff;
+          background-color: var(--mm-surface, #ffffff);
           border-radius: 16px;
           padding: 16px 20px;
           width: 262.59px;
@@ -218,9 +218,9 @@ export default function HeroSection() {
           <h1 className={`${playfair.className} hero-heading`}>
             Learn Finance
             <br />
-            Through <span style={{ color: "#10B981" }}>Expert&#8209;</span>
+            Through <span style={{ color: "var(--mm-brand-text, #10B981)" }}>Expert&#8209;</span>
             <br />
-            <span style={{ color: "#10B981" }}>Led </span>
+            <span style={{ color: "var(--mm-brand-text, #10B981)" }}>Led </span>
             <span
               className={dancing.className}
               style={{
@@ -278,13 +278,13 @@ export default function HeroSection() {
             <div className="flex flex-col">
               <span
                 className={inter.className}
-                style={{ fontSize: "12px", lineHeight: "18px", color: "#94A3B8", fontWeight: 400 }}
+                style={{ fontSize: "12px", lineHeight: "18px", color: "var(--mm-muted, #94A3B8)", fontWeight: 400 }}
               >
                 Join over
               </span>
               <span
                 className={inter.className}
-                style={{ fontSize: "20px", lineHeight: "28px", color: "#004D40", fontWeight: 700 }}
+                style={{ fontSize: "20px", lineHeight: "28px", color: "var(--mm-ink, #004D40)", fontWeight: 700 }}
               >
                 5,000+ Women's
               </span>

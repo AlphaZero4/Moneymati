@@ -88,7 +88,7 @@ const DiagonalLine = ({ top, opacity }: { top: string; opacity: number }) => (
 const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => (
   <div
     style={{
-      backgroundColor: "#ffffff",
+      backgroundColor: "var(--mm-surface, #ffffff)",
       borderRadius: "16px",
       padding: "20px 24px",
       display: "flex",
@@ -133,7 +133,7 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
             width: "10px",
             height: "10px",
             borderRadius: "50%",
-            backgroundColor: "#11D462",
+            backgroundColor: "var(--mm-brand, #11D462)",
             border: "2px solid #fff",
           }}
         />
@@ -163,7 +163,7 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
         <span
           style={{
             fontSize: "13px",
-            color: "#94a3b8",
+            color: "var(--mm-muted, #94a3b8)",
             fontFamily: "var(--font-dm-sans), sans-serif",
             fontWeight: 400,
           }}
@@ -178,7 +178,7 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
           margin: "0 0 8px",
           fontSize: "20px",
           fontWeight: 700,
-          color: "#0F172A",
+          color: "var(--mm-ink, #0F172A)",
           fontFamily: "var(--font-inter), Inter, sans-serif",
           lineHeight: "28px",
           letterSpacing: "0px",
@@ -187,14 +187,14 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
         {discussion.title}
       </h3>
 
-      <div style={{ display: "inline-flex", alignItems: "center", gap: "4px", backgroundColor: "#f1f5f9", borderRadius: "9999px", padding: "4px 10px" }}>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: "4px", backgroundColor: "var(--mm-surface-alt, #f1f5f9)", borderRadius: "9999px", padding: "4px 10px" }}>
         <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1.16667 9.33333C0.845833 9.33333 0.571181 9.2191 0.342708 8.99063C0.114236 8.76215 0 8.4875 0 8.16667V1.16667C0 0.845833 0.114236 0.571181 0.342708 0.342708C0.571181 0.114236 0.845833 0 1.16667 0H4.66667L5.83333 1.16667H10.5C10.8208 1.16667 11.0955 1.2809 11.324 1.50937C11.5524 1.73785 11.6667 2.0125 11.6667 2.33333V8.16667C11.6667 8.4875 11.5524 8.76215 11.324 8.99063C11.0955 9.2191 10.8208 9.33333 10.5 9.33333H1.16667ZM1.16667 8.16667H10.5V2.33333H5.35208L4.18542 1.16667H1.16667V8.16667ZM1.16667 8.16667V1.16667V2.33333V8.16667Z" fill="#64748B"/>
         </svg>
         <span
           style={{
             fontSize: "12px",
-            color: "#64748b",
+            color: "var(--mm-muted, #64748b)",
             fontFamily: "var(--font-dm-sans), sans-serif",
             fontWeight: 400,
           }}
@@ -207,19 +207,19 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
     {/* Stats */}
     <div style={{ display: "flex", alignItems: "center", gap: "32px", flexShrink: 0 }}>
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: "18px", fontWeight: 700, color: "#1a1a1a", fontFamily: "var(--font-dm-sans), sans-serif", lineHeight: 1 }}>
+        <div style={{ fontSize: "18px", fontWeight: 700, color: "var(--mm-ink, #1a1a1a)", fontFamily: "var(--font-dm-sans), sans-serif", lineHeight: 1 }}>
           {discussion.replies}
         </div>
-        <div style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginTop: "4px" }}>
+        <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginTop: "4px" }}>
           Replies
         </div>
       </div>
 
       <div style={{ textAlign: "center" }}>
-        <div style={{ fontSize: "18px", fontWeight: 700, color: "#1a1a1a", fontFamily: "var(--font-dm-sans), sans-serif", lineHeight: 1 }}>
+        <div style={{ fontSize: "18px", fontWeight: 700, color: "var(--mm-ink, #1a1a1a)", fontFamily: "var(--font-dm-sans), sans-serif", lineHeight: 1 }}>
           {discussion.views}
         </div>
-        <div style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginTop: "4px" }}>
+        <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginTop: "4px" }}>
           Views
         </div>
       </div>
@@ -227,11 +227,11 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
       <div style={{ minWidth: "80px", textAlign: "left" }}>
         {discussion.lastPostUser ? (
           <>
-            <div style={{ fontSize: "11px", color: "#94a3b8", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: "6px" }}>
+            <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)", fontFamily: "var(--font-dm-sans), sans-serif", letterSpacing: "0.5px", textTransform: "uppercase", marginBottom: "6px" }}>
               Last Post
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-              <div style={{ width: "24px", height: "24px", borderRadius: "50%", backgroundColor: "#e2e8f0", overflow: "hidden", position: "relative", flexShrink: 0 }}>
+              <div style={{ width: "24px", height: "24px", borderRadius: "50%", backgroundColor: "var(--mm-track, #e2e8f0)", overflow: "hidden", position: "relative", flexShrink: 0 }}>
                 <Image
                   src={discussion.lastPostAvatar || ""}
                   alt={discussion.lastPostUser}
@@ -240,13 +240,13 @@ const DiscussionRow: React.FC<{ discussion: Discussion }> = ({ discussion }) => 
                   onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                 />
               </div>
-              <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a1a1a", fontFamily: "var(--font-dm-sans), sans-serif" }}>
+              <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--mm-ink, #1a1a1a)", fontFamily: "var(--font-dm-sans), sans-serif" }}>
                 {discussion.lastPostUser}
               </span>
             </div>
           </>
         ) : (
-          <span style={{ fontSize: "12px", color: "#94a3b8", fontFamily: "var(--font-dm-sans), sans-serif", fontStyle: "italic" }}>
+          <span style={{ fontSize: "12px", color: "var(--mm-muted, #94a3b8)", fontFamily: "var(--font-dm-sans), sans-serif", fontStyle: "italic" }}>
             No replies yet.
           </span>
         )}
@@ -263,7 +263,7 @@ export default function RecentDiscussions() {
     <section
       className={`${playfair.variable} ${dmSans.variable} ${inter.className}`}
       style={{
-        backgroundColor: "#F8F6F1",
+        backgroundColor: "var(--mm-surface-alt, #F8F6F1)",
         padding: "60px 48px 48px",
         position: "relative",
         overflow: "hidden",
@@ -285,7 +285,7 @@ export default function RecentDiscussions() {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "var(--mm-surface, #FFFFFF)",
               borderRadius: "24px",
               height: "64px",
               paddingTop: "21.5px",
@@ -310,7 +310,7 @@ export default function RecentDiscussions() {
                 border: "none",
                 outline: "none",
                 fontSize: "14px",
-                color: "#1a1a1a",
+                color: "var(--mm-ink, #1a1a1a)",
                 backgroundColor: "transparent",
                 fontFamily: "var(--font-dm-sans), sans-serif",
               }}
@@ -323,7 +323,7 @@ export default function RecentDiscussions() {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "var(--mm-surface, #FFFFFF)",
               borderRadius: "24px",
               paddingLeft: "20px",
               paddingRight: "20px",
@@ -341,7 +341,7 @@ export default function RecentDiscussions() {
                 border: "none",
                 outline: "none",
                 fontSize: "14px",
-                color: "#1a1a1a",
+                color: "var(--mm-ink, #1a1a1a)",
                 backgroundColor: "transparent",
                 fontFamily: "var(--font-dm-sans), sans-serif",
                 fontWeight: 500,
@@ -364,7 +364,7 @@ export default function RecentDiscussions() {
               padding: "0 24px",
               height: "64px",
               borderRadius: "9999px",
-              backgroundColor: "#004D40",
+              backgroundColor: "var(--mm-deep, #004D40)",
               border: "none",
               cursor: "pointer",
               fontSize: "14px",
@@ -393,7 +393,7 @@ export default function RecentDiscussions() {
               margin: 0,
               fontSize: "20px",
               fontWeight: 700,
-              color: "#1a1a1a",
+              color: "var(--mm-ink, #1a1a1a)",
               fontFamily: "var(--font-dm-sans), sans-serif",
             }}
           >

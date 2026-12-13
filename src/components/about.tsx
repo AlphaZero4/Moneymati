@@ -10,7 +10,7 @@ const features = [
 
 export default function AboutSection() {
   return (
-    <section className="w-full bg-[#F8F6F1] py-24 px-8 flex items-center justify-center">
+    <section className="w-full bg-[var(--mm-surface-alt,#F8F6F1)] py-24 px-8 flex items-center justify-center">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:wght@600&display=swap');
 
@@ -20,7 +20,7 @@ export default function AboutSection() {
           font-size: 21px;
           line-height: 26px;
           letter-spacing: 0%;
-          color: #000000;
+          color: var(--mm-ink, #000000);
           margin: 0;
         }
 
@@ -35,7 +35,7 @@ export default function AboutSection() {
         }
 
         .video-card {
-          background: #1a3a2a;
+          background: var(--mm-deep, #1a3a2a);
           border-radius: 16px;
           padding: 11px;
           overflow: hidden;
@@ -128,9 +128,9 @@ export default function AboutSection() {
             {features.map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="flex items-center gap-3 bg-[#EBE7E0] rounded-xl px-4 py-3 shadow-sm"
+                className="flex items-center gap-3 bg-[var(--mm-track,#EBE7E0)] rounded-xl px-4 py-3 shadow-sm"
               >
-                <div className="bg-[#1a3a2a] p-2 rounded-lg">
+                <div className="bg-[var(--mm-deep,#1a3a2a)] p-2 rounded-lg">
                   <Icon className="text-white w-4 h-4" />
                 </div>
                 <span className="text-sm font-medium text-gray-700">{label}</span>

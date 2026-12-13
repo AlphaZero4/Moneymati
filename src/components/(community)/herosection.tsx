@@ -31,7 +31,7 @@ export default function CommunityHero() {
         justifyContent: "flex-start",
         padding: "40px 48px 60px",
         boxSizing: "border-box",
-        backgroundColor: "#0d2818",
+        backgroundColor: "var(--mm-deep, #0d2818)",
       }}
     >
       {/* Golden blur decoration - top right */}
@@ -209,7 +209,7 @@ export default function CommunityHero() {
               minWidth: 0,
               height: "80px",
               borderRadius: "16px",
-              backgroundColor: "#ffffff",
+              backgroundColor: "var(--mm-surface, #ffffff)",
               boxShadow: "0 8px 32px rgba(0,0,0,0.10)",
               display: "flex",
               flexDirection: "column",
@@ -239,7 +239,7 @@ export default function CommunityHero() {
                     width: "8px",
                     height: "8px",
                     borderRadius: "50%",
-                    backgroundColor: "#11D462",
+                    backgroundColor: "var(--mm-brand, #11D462)",
                     flexShrink: 0,
                   }}
                 />
@@ -249,7 +249,7 @@ export default function CommunityHero() {
                   fontFamily: "var(--font-inter), sans-serif",
                   fontSize: stat.isName ? "18px" : "28px",
                   fontWeight: stat.isName ? 600 : 700,
-                  color: "#004D40",
+                  color: "var(--mm-ink, #004D40)",
                   lineHeight: 1,
                 }}
               >

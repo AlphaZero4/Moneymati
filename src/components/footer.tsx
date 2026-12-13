@@ -86,7 +86,7 @@ export default function Footer() {
   return (
     <footer
       className={`${playfairDisplay.variable} ${dmSans.variable}`}
-      style={{ backgroundColor: "#214533", fontFamily: "var(--font-dm-sans), sans-serif", color: "#c8d8c8" }}
+      style={{ backgroundColor: "var(--mm-deep, #214533)", fontFamily: "var(--font-dm-sans), sans-serif", color: "#c8d8c8" }}
     >
       <style>{`
         .mm-footer-inner,
@@ -196,19 +196,19 @@ export default function Footer() {
           border-radius: 100px;
           border: none;
           outline: none;
-          background: #fff;
+          background: var(--mm-surface, #fff);
           font-size: 0.85rem;
-          color: #333;
+          color: var(--mm-ink, #333);
           font-family: var(--font-dm-sans), sans-serif;
         }
-        .mm-digest-input::placeholder { color: #aaa; }
+        .mm-digest-input::placeholder { color: var(--mm-muted, #aaa); }
 
         .mm-digest-btn {
           width: 100%;
           padding: 13px 16px;
           border-radius: 100px;
           border: none;
-          background: #0d2818;
+          background: var(--mm-deep, #0d2818);
           color: #fff;
           font-size: 0.9rem;
           font-weight: 600;
@@ -216,9 +216,9 @@ export default function Footer() {
           font-family: var(--font-dm-sans), sans-serif;
           transition: background 0.2s, transform 0.1s;
         }
-        .mm-digest-btn:hover  { background: #0a1f12; }
+        .mm-digest-btn:hover  { background: var(--mm-deep, #0a1f12); }
         .mm-digest-btn:active { transform: scale(0.98); }
-        .mm-digest-btn.subscribed { background: #1a6636; }
+        .mm-digest-btn.subscribed { background: var(--mm-brand-strong, #1a6636); }
 
         /* ── DESKTOP layout (768px+) ── */
         @media (min-width: 768px) {
@@ -315,7 +315,7 @@ export default function Footer() {
 
           {/* ── 1. Brand ── */}
           <div className="mm-brand-col">
-            <a href={withBase("/")} style={{ display: "block", width: 100, height: 100, overflow: "hidden", backgroundColor: "#fff", flexShrink: 0 }}>
+            <a href={withBase("/")} style={{ display: "block", width: 100, height: 100, overflow: "hidden", backgroundColor: "var(--mm-surface, #fff)", flexShrink: 0 }}>
               <img
                 src={withBase("/best new moneymati logo.svg")}
                 alt="MoneyMati"
@@ -487,7 +487,7 @@ export default function Footer() {
               </p>
             )}
 
-            <p style={{ fontSize: "0.72rem", color: "#7a9a7a", margin: 0, textAlign: "center" }}>
+            <p style={{ fontSize: "0.72rem", color: "var(--mm-muted, #7a9a7a)", margin: 0, textAlign: "center" }}>
               We respect your privacy. Unsubscribe at any time.
             </p>
           </div>
@@ -498,8 +498,8 @@ export default function Footer() {
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)" }} />
 
       <div className="mm-footer-bar">
-        <p style={{ fontSize: "0.8rem", color: "#7a9a7a", margin: 0 }}>© 2026 MoneyMati. All rights reserved.</p>
-        <p style={{ fontSize: "0.8rem", color: "#7a9a7a", margin: 0 }}>
+        <p style={{ fontSize: "0.8rem", color: "var(--mm-muted, #7a9a7a)", margin: 0 }}>© 2026 MoneyMati. All rights reserved.</p>
+        <p style={{ fontSize: "0.8rem", color: "var(--mm-muted, #7a9a7a)", margin: 0 }}>
           Brought to you by <span style={{ fontWeight: 700, color: "#a8c4a8" }}>Zipnom</span>
         </p>
       </div>

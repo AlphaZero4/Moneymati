@@ -84,7 +84,7 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
     >
       <div
         style={{
-          background: "#fff",
+          background: "var(--mm-surface, #fff)",
           borderRadius: "20px",
           width: "100%",
           maxWidth: "760px",
@@ -124,17 +124,17 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
 
             {/* Check icon */}
             <div style={{ width: "72px", height: "72px", borderRadius: "50%", background: "rgba(17,128,58,0.12)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "20px" }}>
-              <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "#11803a", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: "52px", height: "52px", borderRadius: "50%", background: "var(--mm-brand-strong, #11803a)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M5 12l5 5L19 7" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
             </div>
 
-            <h2 style={{ fontSize: "20px", fontWeight: 800, color: "#0d1f0d", marginBottom: "12px", lineHeight: 1.3 }}>
+            <h2 style={{ fontSize: "20px", fontWeight: 800, color: "var(--mm-ink, #0d1f0d)", marginBottom: "12px", lineHeight: 1.3 }}>
               Welcome to the<br />MoneyMati Community!
             </h2>
-            <p style={{ fontSize: "13px", color: "#666", lineHeight: 1.7, marginBottom: "28px" }}>
+            <p style={{ fontSize: "13px", color: "var(--mm-muted, #666)", lineHeight: 1.7, marginBottom: "28px" }}>
               Thank you for subscribing to our newsletter. You've just taken a key step toward financial confidence.
               We'll send expert insights and market updates directly to your inbox.
             </p>
@@ -144,7 +144,7 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
             </button>
 
             {/* Bottom icons */}
-            <div style={{ display: "flex", justifyContent: "space-around", width: "100%", marginTop: "28px", paddingTop: "20px", borderTop: "0.5px solid #eee" }}>
+            <div style={{ display: "flex", justifyContent: "space-around", width: "100%", marginTop: "28px", paddingTop: "20px", borderTop: "0.5px solid var(--mm-border, #eee)" }}>
               {[
                 { label: "TRENDS", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 17l4-4 4 4 4-6 4-4" stroke="#11803a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /><circle cx="19" cy="7" r="1.5" fill="#11803a" /></svg> },
                 { label: "SECURITY", icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7L12 3z" stroke="#11803a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" stroke="#11803a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg> },
@@ -152,7 +152,7 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
               ].map(({ label, icon }) => (
                 <div key={label} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
                   {icon}
-                  <span style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.8px", color: "#11803a" }}>{label}</span>
+                  <span style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.8px", color: "var(--mm-brand-strong, #11803a)" }}>{label}</span>
                 </div>
               ))}
             </div>
@@ -163,10 +163,10 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
             {/* Close */}
             <button onClick={onClose} style={closeBtnStyle}>✕</button>
 
-            <h2 style={{ fontSize: "22px", fontWeight: 800, color: "#0d1f0d", marginBottom: "6px" }}>
+            <h2 style={{ fontSize: "22px", fontWeight: 800, color: "var(--mm-ink, #0d1f0d)", marginBottom: "6px" }}>
               Personalize Your Financial Journey
             </h2>
-            <p style={{ fontSize: "13px", color: "#888", marginBottom: "24px", lineHeight: 1.5 }}>
+            <p style={{ fontSize: "13px", color: "var(--mm-muted, #888)", marginBottom: "24px", lineHeight: 1.5 }}>
               Tell us a bit about yourself to get tailored insights and webinar recommendations.
             </p>
 
@@ -208,9 +208,9 @@ export default function PersonalizeModal({ onClose, onSuccess }: { onClose?: () 
               </p>
             ) : null}
 
-            <p style={{ textAlign: "center", fontSize: "10px", color: "#aaa", marginTop: "12px", letterSpacing: "0.3px", textTransform: "uppercase" }}>
+            <p style={{ textAlign: "center", fontSize: "10px", color: "var(--mm-muted, #aaa)", marginTop: "12px", letterSpacing: "0.3px", textTransform: "uppercase" }}>
               By clicking get started, you agree to our{" "}
-              <a href={withBase("/privacy-policy")} style={{ color: "#11803a", textDecoration: "none" }}>Privacy Policy</a>
+              <a href={withBase("/privacy-policy")} style={{ color: "var(--mm-brand-strong, #11803a)", textDecoration: "none" }}>Privacy Policy</a>
             </p>
           </div>
         )}
@@ -227,7 +227,7 @@ const closeBtnStyle: React.CSSProperties = {
   border: "none",
   cursor: "pointer",
   fontSize: "18px",
-  color: "#888",
+  color: "var(--mm-muted, #888)",
   lineHeight: 1,
   padding: "4px",
 };
@@ -238,27 +238,27 @@ const labelStyle: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: "0.6px",
   textTransform: "uppercase",
-  color: "#888",
+  color: "var(--mm-muted, #888)",
   marginBottom: "6px",
 };
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
   height: "42px",
-  border: "1px solid #e5e5e5",
+  border: "1px solid var(--mm-border, #e5e5e5)",
   borderRadius: "999px",
   padding: "0 16px",
   fontSize: "13.5px",
-  color: "#0d1f0d",
+  color: "var(--mm-ink, #0d1f0d)",
   outline: "none",
   fontFamily: "'Inter', sans-serif",
-  background: "#fff",
+  background: "var(--mm-surface, #fff)",
 };
 
 const submitBtnStyle: React.CSSProperties = {
   width: "100%",
   height: "48px",
-  background: "#11803a",
+  background: "var(--mm-brand-strong, #11803a)",
   color: "#fff",
   border: "none",
   borderRadius: "999px",

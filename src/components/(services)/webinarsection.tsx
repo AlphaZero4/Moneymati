@@ -69,7 +69,7 @@ export default function WebinarCategories() {
     <>
       <style>{`
         .wc-section {
-          background-color: #FFFFFF;
+          background-color: var(--mm-surface, #FFFFFF);
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -89,7 +89,7 @@ export default function WebinarCategories() {
           font-weight: 700;
           font-size: 30px;
           line-height: 36px;
-          color: #004D40;
+          color: var(--mm-ink, #004D40);
           text-align: center;
           margin-bottom: 12px;
         }
@@ -98,7 +98,7 @@ export default function WebinarCategories() {
           width: 80px;
           height: 4px;
           border-radius: 9999px;
-          background: #11D462;
+          background: var(--mm-brand, #11D462);
         }
 
         .wc-grid {
@@ -110,8 +110,8 @@ export default function WebinarCategories() {
         }
 
         .wc-card {
-          background-color: #FFFFFF;
-          border: 1px solid #E5E7EB;
+          background-color: var(--mm-surface, #FFFFFF);
+          border: 1px solid var(--mm-border, #E5E7EB);
           border-radius: 12px;
           padding: 33px;
           display: flex;
@@ -141,7 +141,7 @@ export default function WebinarCategories() {
           font-weight: 700;
           font-size: 20px;
           line-height: 28px;
-          color: #004D40;
+          color: var(--mm-ink, #004D40);
           margin-bottom: 8px;
         }
 
@@ -149,7 +149,7 @@ export default function WebinarCategories() {
           font-weight: 400;
           font-size: 14px;
           line-height: 22.75px;
-          color: #475569;
+          color: var(--mm-text, #475569);
           margin: 0;
         }
 
@@ -162,13 +162,13 @@ export default function WebinarCategories() {
         @media (max-width: 768px) {
           .wc-mobile-wrapper {
             display: block;
-            background-color: #FFFFFF;
+            background-color: var(--mm-surface, #FFFFFF);
             padding: 16px;
           }
 
           .wc-section {
             padding: 32px 16px;
-            border: 1.5px dashed #CBD5E1;
+            border: 1.5px dashed var(--mm-border, #CBD5E1);
             border-radius: 8px;
             box-sizing: border-box;
             margin: 0;
@@ -190,7 +190,7 @@ export default function WebinarCategories() {
 
           .wc-card {
             border: none;
-            border-bottom: 1.5px dashed #CBD5E1;
+            border-bottom: 1.5px dashed var(--mm-border, #CBD5E1);
             border-radius: 0;
             padding: 24px 8px;
             gap: 12px;

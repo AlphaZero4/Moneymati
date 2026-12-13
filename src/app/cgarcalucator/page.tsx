@@ -127,7 +127,7 @@ export default function CAGRCalculatorPage() {
   ];
 
   return (
-    <div className={inter.className} style={{ backgroundColor: "#f5f0e8", minHeight: "100vh", fontFamily: "var(--font-inter), sans-serif" }}>
+    <div className={inter.className} style={{ backgroundColor: "var(--mm-surface-alt, #f5f0e8)", minHeight: "100vh", fontFamily: "var(--font-inter), sans-serif" }}>
       <style>{`
         @keyframes rippleAnim  { to { transform: scale(4); opacity: 0; } }
         @keyframes spin        { to { transform: rotate(360deg); } }
@@ -160,22 +160,22 @@ export default function CAGRCalculatorPage() {
         .anim-calc-card-3  { animation: cardIn     0.5s ease 0.54s both; }
 
         .cagr-field { display:flex; flex-direction:column; gap:8px; }
-        .cagr-field label { font-size:13px; font-weight:600; color:#333; }
-        .cagr-input-wrap { display:flex; align-items:center; background:#f0ede8; border-radius:12px; padding:14px 16px; gap:8px; transition:background 0.2s, box-shadow 0.2s; }
-        .cagr-input-wrap:focus-within { background:#e8e4de; box-shadow:0 0 0 2px rgba(13,61,32,0.15); }
-        .cagr-input-wrap .pfx { font-size:15px; color:#555; font-weight:500; }
-        .cagr-input-wrap .sfx { font-size:14px; color:#888; font-weight:500; margin-left:auto; }
-        .cagr-input-wrap input { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:#222; width:100%; font-family:var(--font-inter),sans-serif; }
-        .cagr-input-wrap input:disabled { color:#555; }
-        .cagr-select-wrap { display:flex; align-items:center; background:#f0ede8; border-radius:12px; padding:14px 16px; gap:8px; position:relative; transition:background 0.2s; }
-        .cagr-select-wrap select { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:#222; width:100%; font-family:var(--font-inter),sans-serif; appearance:none; cursor:pointer; }
-        .cagr-select-wrap .chevron { pointer-events:none; color:#888; flex-shrink:0; }
+        .cagr-field label { font-size:13px; font-weight:600; color:var(--mm-ink, #333); }
+        .cagr-input-wrap { display:flex; align-items:center; background:var(--mm-track, #f0ede8); border-radius:12px; padding:14px 16px; gap:8px; transition:background 0.2s, box-shadow 0.2s; }
+        .cagr-input-wrap:focus-within { background:var(--mm-track, #e8e4de); box-shadow:0 0 0 2px rgba(13,61,32,0.15); }
+        .cagr-input-wrap .pfx { font-size:15px; color:var(--mm-text, #555); font-weight:500; }
+        .cagr-input-wrap .sfx { font-size:14px; color:var(--mm-muted, #888); font-weight:500; margin-left:auto; }
+        .cagr-input-wrap input { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:var(--mm-ink, #222); width:100%; font-family:var(--font-inter),sans-serif; }
+        .cagr-input-wrap input:disabled { color:var(--mm-text, #555); }
+        .cagr-select-wrap { display:flex; align-items:center; background:var(--mm-track, #f0ede8); border-radius:12px; padding:14px 16px; gap:8px; position:relative; transition:background 0.2s; }
+        .cagr-select-wrap select { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:var(--mm-ink, #222); width:100%; font-family:var(--font-inter),sans-serif; appearance:none; cursor:pointer; }
+        .cagr-select-wrap .chevron { pointer-events:none; color:var(--mm-muted, #888); flex-shrink:0; }
 
-        .submit-btn { width:100%; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px; font-family:var(--font-inter),sans-serif; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.3s, transform 0.1s, box-shadow 0.3s; background:#0d3d20; color:#ffffff; }
-        .submit-btn:hover:not(:disabled) { background:#0a2e18; transform:translateY(-1px); box-shadow:0 6px 20px rgba(13,61,32,0.35); }
+        .submit-btn { width:100%; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px; font-family:var(--font-inter),sans-serif; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.3s, transform 0.1s, box-shadow 0.3s; background:var(--mm-deep, #0d3d20); color:#ffffff; }
+        .submit-btn:hover:not(:disabled) { background:var(--mm-deep, #0a2e18); transform:translateY(-1px); box-shadow:0 6px 20px rgba(13,61,32,0.35); }
         .submit-btn:active:not(:disabled) { transform:scale(0.98) translateY(0); }
-        .submit-btn.btn-loading { background:#0d3d20; pointer-events:none; }
-        .submit-btn.btn-done   { background:#11803a; animation:btnPulse 0.75s ease; }
+        .submit-btn.btn-loading { background:var(--mm-deep, #0d3d20); pointer-events:none; }
+        .submit-btn.btn-done   { background:var(--mm-brand-strong, #11803a); animation:btnPulse 0.75s ease; }
 
         .btn-spinner { width:18px; height:18px; border:2.5px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.65s linear infinite; flex-shrink:0; }
         .btn-check { width:20px; height:20px; stroke:#fff; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
@@ -187,7 +187,7 @@ export default function CAGRCalculatorPage() {
         .result-value-2 { animation-delay:0.13s; }
 
         .section-divider { border:none; border-top:1.5px solid rgba(6,40,23,0.07); margin:28px 0; }
-        .section-label { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#0d3d20; margin-bottom:20px; }
+        .section-label { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--mm-ink, #0d3d20); margin-bottom:20px; }
         .field-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
         .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
         .calc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
@@ -216,20 +216,20 @@ export default function CAGRCalculatorPage() {
       <Header />
 
       {/* Hero */}
-      <div className="anim-hero hero-section" style={{ position:"relative", minHeight:"320px", padding:"80px 48px 120px", backgroundColor:"#0d2818" }}>
+      <div className="anim-hero hero-section" style={{ position:"relative", minHeight:"320px", padding:"80px 48px 120px", backgroundColor:"var(--mm-deep, #0d2818)" }}>
         <img src={withBase("/financial-planning.svg")} alt="" style={{ position:"absolute",top:0,left:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center",display:"block",zIndex:0 }} />
         <div style={{ position:"absolute",inset:0,backgroundColor:"rgba(4,40,28,0.25)",zIndex:1 }} />
         <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(14,61,39,0.4) 0%,rgba(26,92,58,0.2) 100%)",zIndex:1 }} />
         <div className="anim-hero-text" style={{ position:"relative",zIndex:2,maxWidth:"1200px",margin:"0 auto" }}>
-          <div style={{ fontSize:13,color:"#11D462",marginBottom:12 }}>
-            <a href={withBase("/")} style={{ color:"#11D462",textDecoration:"none" }}>Home</a>
+          <div style={{ fontSize:13,color:"var(--mm-brand-text, #11D462)",marginBottom:12 }}>
+            <a href={withBase("/")} style={{ color:"var(--mm-brand-text, #11D462)",textDecoration:"none" }}>Home</a>
             <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
-            <a href={withBase("/calucator")} style={{ color:"#11D462",textDecoration:"none" }}>Calculator</a>
+            <a href={withBase("/calucator")} style={{ color:"var(--mm-brand-text, #11D462)",textDecoration:"none" }}>Calculator</a>
             <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
-            <span style={{ color:"#11D462",fontWeight:600 }}>CAGR Calculator</span>
+            <span style={{ color:"var(--mm-brand-text, #11D462)",fontWeight:600 }}>CAGR Calculator</span>
           </div>
           <h1 className="hero-title" style={{ margin:0,fontSize:"clamp(30px,4.5vw,54px)",color:"#ffffff",fontWeight:800,lineHeight:1.1 }}>
-            CAGR <span style={{ color:"#11D462",fontStyle:"italic" }}>Calculator</span>
+            CAGR <span style={{ color:"var(--mm-brand-text, #11D462)",fontStyle:"italic" }}>Calculator</span>
           </h1>
           <p style={{ color:"rgba(255,255,255,0.7)",fontSize:15,lineHeight:1.7,maxWidth:500,marginTop:16 }}>
             Measure your investment performance over time. Understand how your money grows annually with compounded returns.
@@ -238,26 +238,26 @@ export default function CAGRCalculatorPage() {
       </div>
 
       {/* Overlapping card */}
-      <div className="overlap-card-wrap" style={{ backgroundColor:"#f5f0e8",padding:"0 24px" }}>
+      <div className="overlap-card-wrap" style={{ backgroundColor:"var(--mm-surface-alt, #f5f0e8)",padding:"0 24px" }}>
         <div style={{ maxWidth:"680px",margin:"-80px auto 0",position:"relative",zIndex:10 }}>
-          <div className="anim-overlap-card overlap-card" style={{ background:"#ffffff",borderRadius:20,padding:"40px",textAlign:"center",boxShadow:"0 8px 40px rgba(0,0,0,0.12)" }}>
-            <span style={{ fontSize:11,fontWeight:700,letterSpacing:"0.8px",textTransform:"uppercase",color:"#11D462" }}>INVESTMENT ANALYSIS</span>
-            <h2 style={{ fontSize:28,fontWeight:800,color:"#0d1f0d",margin:"12px 0 12px" }}>Analyze Your Investment Growth With CAGR</h2>
-            <p style={{ fontSize:14,color:"#666",lineHeight:1.7,maxWidth:440,margin:"0 auto" }}>
+          <div className="anim-overlap-card overlap-card" style={{ background:"var(--mm-surface, #ffffff)",borderRadius:20,padding:"40px",textAlign:"center",boxShadow:"0 8px 40px rgba(0,0,0,0.12)" }}>
+            <span style={{ fontSize:11,fontWeight:700,letterSpacing:"0.8px",textTransform:"uppercase",color:"var(--mm-brand-text, #11D462)" }}>INVESTMENT ANALYSIS</span>
+            <h2 style={{ fontSize:28,fontWeight:800,color:"var(--mm-ink, #0d1f0d)",margin:"12px 0 12px" }}>Analyze Your Investment Growth With CAGR</h2>
+            <p style={{ fontSize:14,color:"var(--mm-muted, #666)",lineHeight:1.7,maxWidth:440,margin:"0 auto" }}>
               Compound Annual Growth Rate (CAGR) helps you understand the average annual return on your investments over a period of time.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="spacer" style={{ height:"48px",backgroundColor:"#f5f0e8" }} />
+      <div className="spacer" style={{ height:"48px",backgroundColor:"var(--mm-surface-alt, #f5f0e8)" }} />
 
       {/* Main Content */}
-      <div className="main-content" style={{ maxWidth:"1200px",margin:"0 auto",padding:"0 48px 48px",backgroundColor:"#f5f0e8",position:"relative",zIndex:1 }}>
+      <div className="main-content" style={{ maxWidth:"1200px",margin:"0 auto",padding:"0 48px 48px",backgroundColor:"var(--mm-surface-alt, #f5f0e8)",position:"relative",zIndex:1 }}>
 
         {/* Calculator Form */}
         <div className="anim-calculator" style={{ marginBottom:32 }}>
-          <div className="calc-form-card" style={{ background:"#ffffff",borderRadius:20,padding:"36px 40px",boxShadow:"0 2px 16px rgba(0,0,0,0.07)",maxWidth:720,margin:"0 auto" }}>
+          <div className="calc-form-card" style={{ background:"var(--mm-surface, #ffffff)",borderRadius:20,padding:"36px 40px",boxShadow:"0 2px 16px rgba(0,0,0,0.07)",maxWidth:720,margin:"0 auto" }}>
 
             <div className="section-label">LUMPSUM CAGR CALCULATOR</div>
 
@@ -354,7 +354,7 @@ export default function CAGRCalculatorPage() {
               <div className="cagr-field">
                 <label>CAGR</label>
                 <div className="cagr-input-wrap">
-                  <input type="text" value={submitted ? fmt(ulipCAGR) : "12"} disabled style={{ color:"#0d3d20",fontWeight:700 }} />
+                  <input type="text" value={submitted ? fmt(ulipCAGR) : "12"} disabled style={{ color:"var(--mm-ink, #0d3d20)",fontWeight:700 }} />
                 </div>
               </div>
             </div>
@@ -378,7 +378,7 @@ export default function CAGRCalculatorPage() {
             {/* Graph Overlay during loading */}
             {loading && (
               <div style={{
-                marginTop:16, background:"#0b2e17", borderRadius:12,
+                marginTop:16, background:"var(--mm-deep, #0b2e17)", borderRadius:12,
                 padding:"14px 16px 12px", border:"1px solid rgba(17,212,98,0.12)",
                 position:"relative", overflow:"hidden", animation:"graphIn 0.35s ease both"
               }}>
@@ -392,11 +392,11 @@ export default function CAGRCalculatorPage() {
                 {/* Ticker row */}
                 <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-                    <div style={{ width:6, height:6, background:"#11D462", borderRadius:"50%", animation:"pulseDot 1s ease-in-out infinite" }} />
+                    <div style={{ width:6, height:6, background:"var(--mm-brand, #11D462)", borderRadius:"50%", animation:"pulseDot 1s ease-in-out infinite" }} />
                     <span style={{ fontSize:9, fontWeight:700, letterSpacing:"0.7px", textTransform:"uppercase", color:"rgba(255,255,255,0.35)" }}>CAGR Projection</span>
                   </div>
                   <div style={{ display:"flex", alignItems:"baseline", gap:5 }}>
-                    <span style={{ fontSize:13, fontWeight:800, color:"#11D462", fontVariantNumeric:"tabular-nums", animation:"tickerBlink 1.2s ease-in-out infinite" }}>
+                    <span style={{ fontSize:13, fontWeight:800, color:"var(--mm-brand-text, #11D462)", fontVariantNumeric:"tabular-nums", animation:"tickerBlink 1.2s ease-in-out infinite" }}>
                       {(lsCAGR * graphProgress / 100).toFixed(2)}%
                     </span>
                     <span style={{ fontSize:9, fontWeight:700, color:"rgba(255,255,255,0.3)" }}>↑ {graphProgress}%</span>
@@ -450,7 +450,7 @@ export default function CAGRCalculatorPage() {
                     ))}
                   </div>
                   <div style={{ flex:1, height:2, background:"rgba(255,255,255,0.07)", borderRadius:99, overflow:"hidden" }}>
-                    <div style={{ height:"100%", width:`${graphProgress}%`, borderRadius:99, background:"linear-gradient(90deg,#11D462,#34d399)", transition:"width 0.06s linear" }} />
+                    <div style={{ height:"100%", width:`${graphProgress}%`, borderRadius:99, background:"linear-gradient(90deg,var(--mm-brand, #11D462),var(--mm-brand, #34d399))", transition:"width 0.06s linear" }} />
                   </div>
                 </div>
               </div>
@@ -458,15 +458,15 @@ export default function CAGRCalculatorPage() {
 
             {/* Animated Result */}
             {submitted && (
-              <div className="result-card" style={{ marginTop:24, padding:"20px", background:"#f0faf4", borderRadius:12, border:"1px solid #c3e6d0" }}>
+              <div className="result-card" style={{ marginTop:24, padding:"20px", background:"var(--mm-surface-tint, #f0faf4)", borderRadius:12, border:"1px solid var(--mm-border, #c3e6d0)" }}>
                 <div className="result-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16, textAlign:"center" }}>
                   <div>
-                    <div style={{ fontSize:12, color:"#666", marginBottom:4 }}>Lumpsum CAGR</div>
-                    <div className="result-value result-value-1" style={{ fontSize:16, fontWeight:800, color:"#11D462" }}>{fmt(lsCAGR)}%</div>
+                    <div style={{ fontSize:12, color:"var(--mm-muted, #666)", marginBottom:4 }}>Lumpsum CAGR</div>
+                    <div className="result-value result-value-1" style={{ fontSize:16, fontWeight:800, color:"var(--mm-brand-text, #11D462)" }}>{fmt(lsCAGR)}%</div>
                   </div>
                   <div>
-                    <div style={{ fontSize:12, color:"#666", marginBottom:4 }}>ULIP CAGR</div>
-                    <div className="result-value result-value-2" style={{ fontSize:16, fontWeight:800, color:"#11D462" }}>{fmt(ulipCAGR)}%</div>
+                    <div style={{ fontSize:12, color:"var(--mm-muted, #666)", marginBottom:4 }}>ULIP CAGR</div>
+                    <div className="result-value result-value-2" style={{ fontSize:16, fontWeight:800, color:"var(--mm-brand-text, #11D462)" }}>{fmt(ulipCAGR)}%</div>
                   </div>
                 </div>
               </div>
@@ -475,9 +475,9 @@ export default function CAGRCalculatorPage() {
         </div>
 
         {/* Why Use CAGR Calculator? */}
-        <div className="anim-why-section why-section" style={{ marginBottom:32, background:"#ffffff", borderRadius:20, padding:"40px", boxShadow:"0 2px 12px rgba(0,0,0,0.06)" }}>
-          <h2 style={{ fontSize:28, fontWeight:800, color:"#0d1f0d", textAlign:"center", marginBottom:8 }}>Why Use CAGR Calculator?</h2>
-          <div style={{ width:40, height:3, background:"#11D462", borderRadius:2, margin:"0 auto 32px" }} />
+        <div className="anim-why-section why-section" style={{ marginBottom:32, background:"var(--mm-surface, #ffffff)", borderRadius:20, padding:"40px", boxShadow:"0 2px 12px rgba(0,0,0,0.06)" }}>
+          <h2 style={{ fontSize:28, fontWeight:800, color:"var(--mm-ink, #0d1f0d)", textAlign:"center", marginBottom:8 }}>Why Use CAGR Calculator?</h2>
+          <div style={{ width:40, height:3, background:"var(--mm-brand, #11D462)", borderRadius:2, margin:"0 auto 32px" }} />
           <div className="why-grid">
             {[
               { cls:"anim-why-card-0", title:"What is CAGR?", desc:"CAGR (Compound Annual Growth Rate) shows the average yearly growth of your investment over a period of time, assuming returns are compounded.", icon:(<svg width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M3.75 25V19.625C2.5625 18.5417 1.64062 17.276 0.984375 15.8281C0.328125 14.3802 0 12.8542 0 11.25C0 8.125 1.09375 5.46875 3.28125 3.28125C5.46875 1.09375 8.125 0 11.25 0C13.8542 0 16.1615 0.765625 18.1719 2.29688C20.1823 3.82812 21.4896 5.82292 22.0938 8.28125L23.7188 14.6875C23.8229 15.0833 23.75 15.4427 23.5 15.7656C23.25 16.0885 22.9167 16.25 22.5 16.25H20V20C20 20.6875 19.7552 21.276 19.2656 21.7656C18.776 22.2552 18.1875 22.5 17.5 22.5H15V25H12.5V20H17.5V13.75H20.875L19.6875 8.90625C19.2083 7.01042 18.1875 5.46875 16.625 4.28125C15.0625 3.09375 13.2708 2.5 11.25 2.5C8.83333 2.5 6.77083 3.34375 5.0625 5.03125C3.35417 6.71875 2.5 8.77083 2.5 11.1875C2.5 12.4375 2.75521 13.625 3.26562 14.75C3.77604 15.875 4.5 16.875 5.4375 17.75L6.25 18.5V25H3.75ZM10 16.25H12.5L12.6875 14.6875C12.8542 14.625 13.0052 14.5521 13.1406 14.4688C13.276 14.3854 13.3958 14.2917 13.5 14.1875L14.9375 14.8125L16.1875 12.6875L14.9375 11.75C14.9792 11.5833 15 11.4167 15 11.25C15 11.0833 14.9792 10.9167 14.9375 10.75L16.1875 9.8125L14.9375 7.6875L13.5 8.3125C13.3958 8.20833 13.276 8.11458 13.1406 8.03125C13.0052 7.94792 12.8542 7.875 12.6875 7.8125L12.5 6.25H10L9.8125 7.8125C9.64583 7.875 9.49479 7.94792 9.35938 8.03125C9.22396 8.11458 9.10417 8.20833 9 8.3125L7.5625 7.6875L6.3125 9.8125L7.5625 10.75C7.52083 10.9167 7.5 11.0833 7.5 11.25C7.5 11.4167 7.52083 11.5833 7.5625 11.75L6.3125 12.6875L7.5625 14.8125L9 14.1875C9.10417 14.2917 9.22396 14.3854 9.35938 14.4688C9.49479 14.5521 9.64583 14.625 9.8125 14.6875L10 16.25ZM11.25 13.125C10.7292 13.125 10.2865 12.9427 9.92188 12.5781C9.55729 12.2135 9.375 11.7708 9.375 11.25C9.375 10.7292 9.55729 10.2865 9.92188 9.92188C10.2865 9.55729 10.7292 9.375 11.25 9.375C11.7708 9.375 12.2135 9.55729 12.5781 9.92188C12.9427 10.2865 13.125 10.7292 13.125 11.25C13.125 11.7708 12.9427 12.2135 12.5781 12.5781C12.2135 12.9427 11.7708 13.125 11.25 13.125Z" fill="#11D462"/></svg>) },
@@ -485,9 +485,9 @@ export default function CAGRCalculatorPage() {
               { cls:"anim-why-card-2", title:"The Benefits", desc:"CAGR simplifies complex returns into a single percentage, making it easier to understand growth and make better financial decisions.", icon:(<svg width="28" height="24" viewBox="0 0 28 24" fill="none"><path d="M9.375 8.75L8 5.75L5 4.375L8 3L9.375 0L10.75 3L13.75 4.375L10.75 5.75L9.375 8.75ZM17.5 12.5L16.3125 9.9375L13.75 8.75L16.3125 7.5625L17.5 5L18.6875 7.5625L21.25 8.75L18.6875 9.9375L17.5 12.5ZM3.75 15L2.5625 12.4375L0 11.25L2.5625 10.0625L3.75 7.5L4.9375 10.0625L7.5 11.25L4.9375 12.4375L3.75 15ZM4.375 23.125L2.5 21.25L11.875 11.875L16.875 16.875L25.75 6.90625L27.5 8.65625L16.875 20.625L11.875 15.625L4.375 23.125Z" fill="#11D462"/></svg>) },
             ].map((item) => (
               <div key={item.title} className={item.cls} style={{ background:"#FDFBF7",borderRadius:24,padding:"28px 24px",border:"1px solid rgba(6,40,23,0.05)" }}>
-                <div style={{ width:44,height:44,background:"#ffffff",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16 }}>{item.icon}</div>
-                <h3 style={{ fontSize:16,fontWeight:700,color:"#0d1f0d",marginBottom:10 }}>{item.title}</h3>
-                <p style={{ fontSize:13,color:"#666",lineHeight:1.7,margin:0 }}>{item.desc}</p>
+                <div style={{ width:44,height:44,background:"var(--mm-surface, #ffffff)",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16 }}>{item.icon}</div>
+                <h3 style={{ fontSize:16,fontWeight:700,color:"var(--mm-ink, #0d1f0d)",marginBottom:10 }}>{item.title}</h3>
+                <p style={{ fontSize:13,color:"var(--mm-muted, #666)",lineHeight:1.7,margin:0 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -500,15 +500,15 @@ export default function CAGRCalculatorPage() {
               <rect x="3" y="3" width="18" height="18" rx="3" stroke="#11D462" strokeWidth="2"/>
               <path d="M8 12h8M12 8v8" stroke="#11D462" strokeWidth="2" strokeLinecap="round"/>
             </svg>
-            <h3 style={{ fontSize:18,fontWeight:800,color:"#0d1f0d",margin:0 }}>Other Powerful Calculators</h3>
+            <h3 style={{ fontSize:18,fontWeight:800,color:"var(--mm-ink, #0d1f0d)",margin:0 }}>Other Powerful Calculators</h3>
           </div>
           <div className="calc-grid">
             {calcCards.map((item) => (
               <a key={item.title} href={withBase(item.href)} className={`calc-card-link ${item.cls}`}>
-                <div style={{ background:"#ffffff",borderRadius:14,padding:"20px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",transition:"box-shadow 0.2s, transform 0.2s" }}>
-                  <div style={{ width:40,height:40,background:"#f0faf4",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:12 }}>{item.icon}</div>
-                  <p style={{ fontSize:14,fontWeight:700,color:"#0d1f0d",margin:"0 0 6px" }}>{item.title}</p>
-                  <p style={{ fontSize:12,color:"#888",margin:0 }}>{item.desc}</p>
+                <div style={{ background:"var(--mm-surface, #ffffff)",borderRadius:14,padding:"20px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",transition:"box-shadow 0.2s, transform 0.2s" }}>
+                  <div style={{ width:40,height:40,background:"var(--mm-surface-tint, #f0faf4)",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:12 }}>{item.icon}</div>
+                  <p style={{ fontSize:14,fontWeight:700,color:"var(--mm-ink, #0d1f0d)",margin:"0 0 6px" }}>{item.title}</p>
+                  <p style={{ fontSize:12,color:"var(--mm-muted, #888)",margin:0 }}>{item.desc}</p>
                 </div>
               </a>
             ))}

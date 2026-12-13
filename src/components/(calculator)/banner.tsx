@@ -12,7 +12,7 @@ export default function FinancialCTABanner() {
     <section
       className={inter.className}
       style={{
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         padding: "0 48px 48px",
       }}
     >
@@ -128,7 +128,7 @@ export default function FinancialCTABanner() {
               marginTop: "8px",
               padding: "16px 40px",
               borderRadius: "9999px",
-              backgroundColor: "#11D462",
+              backgroundColor: "var(--mm-brand, #11D462)",
               border: "none",
               cursor: "pointer",
               fontFamily: "var(--font-inter), sans-serif",

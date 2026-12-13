@@ -97,9 +97,9 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     padding: "14px 12px 14px 68px",
     borderRadius: 9999,
     border: "none",
-    background: "#f6faf6",
+    background: "var(--mm-surface-tint, #f6faf6)",
     width: "100%",
-    color: "#374151",
+    color: "var(--mm-ink, #374151)",
     lineHeight: "20px",
     fontSize: 14,
     boxSizing: "border-box" as const,
@@ -114,11 +114,11 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     width: 44,
     height: 44,
     borderRadius: 9999,
-    background: "#f1f6f3",
+    background: "var(--mm-surface-tint, #f1f6f3)",
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    color: "#6b7280",
+    color: "var(--mm-muted, #6b7280)",
     flexShrink: 0,
   };
 
@@ -128,7 +128,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
     fontWeight: 800,
     textTransform: "uppercase",
     letterSpacing: "0.6px",
-    color: "#6b7280",
+    color: "var(--mm-muted, #6b7280)",
     marginBottom: 4,
   };
 
@@ -149,7 +149,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         display: "flex",
         flexDirection: isMobile ? "column" : "row",
         boxShadow: isMobile ? "none" : "0 30px 80px rgba(0,0,0,0.6)",
-        background: "#fff",
+        background: "var(--mm-surface, #fff)",
       }}
     >
       {/* LEFT PANEL — hidden on mobile */}
@@ -157,7 +157,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         <div
           style={{
             width: 300,
-            background: "#102218",
+            background: "var(--mm-deep, #102218)",
             color: "#fff",
             padding: 32,
             display: "flex",
@@ -221,7 +221,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
                     alignItems: "center",
                     justifyContent: "center",
                     fontSize: 11,
-                    color: "#0EAF50",
+                    color: "var(--mm-brand-text, #0EAF50)",
                     fontWeight: 900,
                     flexShrink: 0,
                   }}
@@ -239,7 +239,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
               height: 80,
               width: 80,
               borderRadius: 9999,
-              background: "#0b281f",
+              background: "var(--mm-deep, #0b281f)",
             }}
           />
         </div>
@@ -251,7 +251,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           flex: 1,
           padding: isMobile ? "28px 20px 32px" : 36,
           position: "relative",
-          background: "#fff",
+          background: "var(--mm-surface, #fff)",
           overflowY: "auto",
           maxHeight: isMobile ? "unset" : "90vh",
         }}
@@ -272,7 +272,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
               style={{ width: 36, height: 36, borderRadius: 6 }}
             />
             <span
-              style={{ fontWeight: 900, fontSize: 15, color: "#0b2f24", letterSpacing: 0.4 }}
+              style={{ fontWeight: 900, fontSize: 15, color: "var(--mm-ink, #0b2f24)", letterSpacing: 0.4 }}
             >
               MONEYMATI
             </span>
@@ -286,11 +286,11 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             position: "absolute",
             right: 18,
             top: 18,
-            background: "#f1f5f9",
+            background: "var(--mm-surface-alt, #f1f5f9)",
             border: "none",
             cursor: "pointer",
             fontSize: 14,
-            color: "#475569",
+            color: "var(--mm-text, #475569)",
             lineHeight: 1,
             width: 32,
             height: 32,
@@ -319,7 +319,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           style={{
             margin: "8px 0 4px",
             fontSize: isMobile ? 22 : 28,
-            color: "#0b2f24",
+            color: "var(--mm-ink, #0b2f24)",
             lineHeight: 1.1,
           }}
         >
@@ -328,7 +328,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         <p
           style={{
             margin: "0 0 20px",
-            color: "#6b7280",
+            color: "var(--mm-muted, #6b7280)",
             fontSize: 14,
             lineHeight: 1.5,
           }}
@@ -475,7 +475,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             type="submit"
             style={{
               marginTop: 8,
-              background: "#0b3a2f",
+              background: "var(--mm-deep, #0b3a2f)",
               color: "#fff",
               padding: "14px 22px",
               borderRadius: 9999,
@@ -508,7 +508,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <p
             style={{
               fontSize: 12,
-              color: "#94a3b8",
+              color: "var(--mm-muted, #94a3b8)",
               marginTop: 4,
               textAlign: "center",
               lineHeight: 1.6,
@@ -517,7 +517,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             By booking, you agree to our{" "}
             <span
               style={{
-                color: "#0EAF50",
+                color: "var(--mm-brand-text, #0EAF50)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -527,7 +527,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             and{" "}
             <span
               style={{
-                color: "#0EAF50",
+                color: "var(--mm-brand-text, #0EAF50)",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -551,7 +551,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         display: "flex",
         flexDirection: "column",
         boxShadow: "0 30px 80px rgba(0,0,0,0.5)",
-        background: "#fff",
+        background: "var(--mm-surface, #fff)",
         padding: isMobile ? "28px 20px" : 32,
       }}
     >
@@ -568,7 +568,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             width: 72,
             height: 72,
             borderRadius: 9999,
-            background: "#dff6e6",
+            background: "var(--mm-surface-tint, #dff6e6)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -590,7 +590,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
         style={{
           margin: "0 0 8px",
           fontSize: isMobile ? 22 : 26,
-          color: "#0b2f24",
+          color: "var(--mm-ink, #0b2f24)",
           textAlign: "center",
           fontWeight: 900,
         }}
@@ -600,20 +600,20 @@ function BookingModal({ onClose }: { onClose: () => void }) {
       <p
         style={{
           textAlign: "center",
-          color: "#42506b",
+          color: "var(--mm-text, #42506b)",
           margin: "0 0 20px",
           fontSize: 14,
           lineHeight: 1.6,
         }}
       >
         Your session has been confirmed. A calendar invite has been sent to{" "}
-        <strong style={{ color: "#0b2f24" }}>{bookedDetails?.email}</strong>.
+        <strong style={{ color: "var(--mm-ink, #0b2f24)" }}>{bookedDetails?.email}</strong>.
       </p>
 
       {/* Booking details card */}
       <div
         style={{
-          background: "#f6faf6",
+          background: "var(--mm-surface-tint, #f6faf6)",
           borderRadius: 16,
           padding: 16,
           display: "flex",
@@ -627,7 +627,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             width: 48,
             height: 48,
             borderRadius: 10,
-            background: "#e0f0e7",
+            background: "var(--mm-track, #e0f0e7)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -648,7 +648,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontSize: 10,
-              color: "#94a3b8",
+              color: "var(--mm-muted, #94a3b8)",
               fontWeight: 800,
               letterSpacing: 0.8,
               textTransform: "uppercase",
@@ -659,7 +659,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontWeight: 800,
-              color: "#0b2f24",
+              color: "var(--mm-ink, #0b2f24)",
               marginTop: 4,
               fontSize: 14,
               lineHeight: 1.4,
@@ -675,7 +675,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontSize: 10,
-              color: "#94a3b8",
+              color: "var(--mm-muted, #94a3b8)",
               fontWeight: 800,
               letterSpacing: 0.8,
               textTransform: "uppercase",
@@ -686,7 +686,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontWeight: 800,
-              color: "#0b2f24",
+              color: "var(--mm-ink, #0b2f24)",
               marginTop: 4,
               fontSize: 14,
             }}
@@ -699,7 +699,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontSize: 10,
-              color: "#94a3b8",
+              color: "var(--mm-muted, #94a3b8)",
               fontWeight: 800,
               letterSpacing: 0.8,
               textTransform: "uppercase",
@@ -710,7 +710,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           <div
             style={{
               fontWeight: 800,
-              color: "#0b2f24",
+              color: "var(--mm-ink, #0b2f24)",
               marginTop: 4,
               fontSize: 14,
             }}
@@ -727,7 +727,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             router.push("/");
           }}
           style={{
-            background: "#0b2f24",
+            background: "var(--mm-deep, #0b2f24)",
             color: "#fff",
             padding: "14px 22px",
             borderRadius: 9999,
@@ -755,8 +755,8 @@ function BookingModal({ onClose }: { onClose: () => void }) {
           }}
           style={{
             background: "transparent",
-            border: "1.5px solid #cfe9d5",
-            color: "#0b2f24",
+            border: "1.5px solid var(--mm-border, #cfe9d5)",
+            color: "var(--mm-ink, #0b2f24)",
             padding: "13px 18px",
             borderRadius: 9999,
             fontWeight: 700,
@@ -813,7 +813,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
             overflow: "hidden",
             display: "flex",
             flexDirection: "column",
-            background: "#fff",
+            background: "var(--mm-surface, #fff)",
             boxShadow: "0 20px 60px rgba(0,0,0,0.4)",
           }}
         >
@@ -832,7 +832,7 @@ function BookingModal({ onClose }: { onClose: () => void }) {
                 width: 36,
                 height: 4,
                 borderRadius: 9999,
-                background: "#e2e8f0",
+                background: "var(--mm-track, #e2e8f0)",
               }}
             />
           </div>
@@ -910,7 +910,7 @@ export default function CTASection() {
         {/* FIXED: no more hardcoded 150px padding */}
         <button
           onClick={() => setShowBooking(true)}
-          className="border border-white text-white font-semibold text-base rounded-full hover:bg-white hover:text-[#1a3a2a] transition-colors"
+          className="border border-white text-white font-semibold text-base rounded-full hover:bg-white hover:text-[var(--mm-ink,#1a3a2a)] transition-colors"
           style={{
             paddingTop: 14,
             paddingBottom: 14,

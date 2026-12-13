@@ -113,7 +113,7 @@ export default function SIPCalculatorPage() {
   const growthPts   = mkPoints(chartBars.map((b) => b.value));
 
   return (
-    <div className={inter.className} style={{ backgroundColor: "#f5f0e8", minHeight: "100vh", fontFamily: "var(--font-inter), sans-serif" }}>
+    <div className={inter.className} style={{ backgroundColor: "var(--mm-surface-alt, #f5f0e8)", minHeight: "100vh", fontFamily: "var(--font-inter), sans-serif" }}>
       <style>{`
         @keyframes rippleAnim  { to { transform: scale(4); opacity: 0; } }
         @keyframes spin        { to { transform: rotate(360deg); } }
@@ -146,19 +146,19 @@ export default function SIPCalculatorPage() {
         .anim-calc-card-3  { animation: cardIn     0.5s ease 0.54s both; }
 
         .sip-field { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
-        .sip-field label { font-size:13px; font-weight:600; color:#333; }
-        .sip-input-wrap { display:flex; align-items:center; background:#f0ede8; border-radius:12px; padding:14px 16px; gap:8px; transition:background 0.2s, box-shadow 0.2s; }
-        .sip-input-wrap:focus-within { background:#e8e4de; box-shadow:0 0 0 2px rgba(13,61,32,0.15); }
-        .sip-input-wrap .prefix { font-size:15px; color:#555; font-weight:500; }
-        .sip-input-wrap .suffix { font-size:14px; color:#888; font-weight:500; margin-left:auto; }
-        .sip-input-wrap input { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:#222; width:100%; font-family:var(--font-inter),sans-serif; }
-        .sip-input-wrap input:disabled { color:#555; }
+        .sip-field label { font-size:13px; font-weight:600; color:var(--mm-ink, #333); }
+        .sip-input-wrap { display:flex; align-items:center; background:var(--mm-track, #f0ede8); border-radius:12px; padding:14px 16px; gap:8px; transition:background 0.2s, box-shadow 0.2s; }
+        .sip-input-wrap:focus-within { background:var(--mm-track, #e8e4de); box-shadow:0 0 0 2px rgba(13,61,32,0.15); }
+        .sip-input-wrap .prefix { font-size:15px; color:var(--mm-text, #555); font-weight:500; }
+        .sip-input-wrap .suffix { font-size:14px; color:var(--mm-muted, #888); font-weight:500; margin-left:auto; }
+        .sip-input-wrap input { border:none; outline:none; background:transparent; font-size:15px; font-weight:500; color:var(--mm-ink, #222); width:100%; font-family:var(--font-inter),sans-serif; }
+        .sip-input-wrap input:disabled { color:var(--mm-text, #555); }
 
-        .submit-btn { width:100%; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px; font-family:var(--font-inter),sans-serif; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.3s, transform 0.1s, box-shadow 0.3s; background:#0d3d20; color:#ffffff; }
-        .submit-btn:hover:not(:disabled) { background:#0a2e18; transform:translateY(-1px); box-shadow:0 6px 20px rgba(13,61,32,0.35); }
+        .submit-btn { width:100%; padding:16px; border:none; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:8px; font-family:var(--font-inter),sans-serif; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; transition:background 0.3s, transform 0.1s, box-shadow 0.3s; background:var(--mm-deep, #0d3d20); color:#ffffff; }
+        .submit-btn:hover:not(:disabled) { background:var(--mm-deep, #0a2e18); transform:translateY(-1px); box-shadow:0 6px 20px rgba(13,61,32,0.35); }
         .submit-btn:active:not(:disabled) { transform:scale(0.98) translateY(0); }
-        .submit-btn.btn-loading { background:#0d3d20; pointer-events:none; }
-        .submit-btn.btn-done   { background:#11803a; animation:btnPulse 0.75s ease; }
+        .submit-btn.btn-loading { background:var(--mm-deep, #0d3d20); pointer-events:none; }
+        .submit-btn.btn-done   { background:var(--mm-brand-strong, #11803a); animation:btnPulse 0.75s ease; }
 
         .btn-spinner { width:18px; height:18px; border:2.5px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.65s linear infinite; flex-shrink:0; }
         .btn-check { width:20px; height:20px; stroke:#fff; stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
@@ -185,7 +185,7 @@ export default function SIPCalculatorPage() {
           .main-content { padding:0 16px 32px !important; }
           .calc-card { padding:22px 16px !important; }
           .grid-3col-result { grid-template-columns:1fr !important; gap:10px !important; text-align:left !important; }
-          .grid-3col-result > div { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:10px; padding:12px 14px; }
+          .grid-3col-result > div { display:flex; justify-content:space-between; align-items:center; background:var(--mm-surface, #fff); border-radius:10px; padding:12px 14px; }
           .grid-3col-result > div > div:first-child { font-size:12px !important; }
           .grid-3col-result > div > div:last-child  { font-size:15px !important; }
           .why-section { padding:24px 16px !important; }
@@ -211,20 +211,20 @@ export default function SIPCalculatorPage() {
       <Header />
 
       <div style={{ position: "relative" }}>
-        <div className="anim-hero hero-section" style={{ position:"relative", minHeight:"320px", padding:"80px 48px 120px", backgroundColor:"#0d2818" }}>
+        <div className="anim-hero hero-section" style={{ position:"relative", minHeight:"320px", padding:"80px 48px 120px", backgroundColor:"var(--mm-deep, #0d2818)" }}>
           <img src={withBase("/financial-planning.svg")} alt="" style={{ position:"absolute",top:0,left:0,width:"100%",height:"100%",objectFit:"cover",objectPosition:"center",display:"block",zIndex:0 }} />
           <div style={{ position:"absolute",inset:0,backgroundColor:"rgba(4,40,28,0.25)",zIndex:1 }} />
           <div style={{ position:"absolute",inset:0,background:"linear-gradient(135deg,rgba(14,61,39,0.4) 0%,rgba(26,92,58,0.2) 100%)",zIndex:1 }} />
           <div className="anim-hero-text" style={{ position:"relative",zIndex:2,maxWidth:"1200px",margin:"0 auto" }}>
-            <div style={{ fontSize:13,color:"#11D462",marginBottom:12 }}>
-              <a href={withBase("/")} style={{ color:"#11D462",textDecoration:"none" }}>Home</a>
+            <div style={{ fontSize:13,color:"var(--mm-brand-text, #11D462)",marginBottom:12 }}>
+              <a href={withBase("/")} style={{ color:"var(--mm-brand-text, #11D462)",textDecoration:"none" }}>Home</a>
               <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
-              <a href={withBase("/calucator")} style={{ color:"#11D462",textDecoration:"none" }}>Calculator</a>
+              <a href={withBase("/calucator")} style={{ color:"var(--mm-brand-text, #11D462)",textDecoration:"none" }}>Calculator</a>
               <span style={{ margin:"0 8px",color:"#ffffff50" }}>›</span>
-              <span style={{ color:"#11D462",fontWeight:600 }}>SIP Calculator</span>
+              <span style={{ color:"var(--mm-brand-text, #11D462)",fontWeight:600 }}>SIP Calculator</span>
             </div>
             <h1 style={{ margin:0,fontSize:"clamp(36px,5vw,54px)",color:"#ffffff",fontWeight:800,lineHeight:1.1 }}>
-              SIP <span style={{ color:"#11D462",fontStyle:"italic" }}>Calculator</span>
+              SIP <span style={{ color:"var(--mm-brand-text, #11D462)",fontStyle:"italic" }}>Calculator</span>
             </h1>
             <p style={{ color:"rgba(255,255,255,0.7)",fontSize:15,lineHeight:1.7,maxWidth:500,marginTop:16 }}>
               Plan your path to financial freedom with precision. Our premium tools help you visualize the power of compounded growth and consistent investing.
@@ -233,22 +233,22 @@ export default function SIPCalculatorPage() {
         </div>
 
         <div className="hero-overlap-outer" style={{ position:"absolute",bottom:"-140px",left:"50%",transform:"translateX(-50%)",width:"100%",maxWidth:"680px",zIndex:10,padding:"0 24px",boxSizing:"border-box" }}>
-          <div className="anim-overlap-card hero-overlap-card" style={{ background:"#ffffff",borderRadius:20,padding:"40px",textAlign:"center",boxShadow:"0 8px 40px rgba(0,0,0,0.12)" }}>
-            <span style={{ fontSize:11,fontWeight:700,letterSpacing:"0.8px",textTransform:"uppercase",color:"#11D462" }}>INVESTMENT STRATEGY</span>
-            <h2 style={{ fontSize:28,fontWeight:800,color:"#0d1f0d",margin:"12px 0 12px" }}>Plan Your Investment With SIP</h2>
-            <p style={{ fontSize:14,color:"#666",lineHeight:1.7,maxWidth:420,margin:"0 auto" }}>
+          <div className="anim-overlap-card hero-overlap-card" style={{ background:"var(--mm-surface, #ffffff)",borderRadius:20,padding:"40px",textAlign:"center",boxShadow:"0 8px 40px rgba(0,0,0,0.12)" }}>
+            <span style={{ fontSize:11,fontWeight:700,letterSpacing:"0.8px",textTransform:"uppercase",color:"var(--mm-brand-text, #11D462)" }}>INVESTMENT STRATEGY</span>
+            <h2 style={{ fontSize:28,fontWeight:800,color:"var(--mm-ink, #0d1f0d)",margin:"12px 0 12px" }}>Plan Your Investment With SIP</h2>
+            <p style={{ fontSize:14,color:"var(--mm-muted, #666)",lineHeight:1.7,maxWidth:420,margin:"0 auto" }}>
               Systematic Investment Plan (SIP) allows you to invest small amounts periodically. Calculate exactly how much you need to contribute monthly to reach your long-term wealth goals.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="hero-spacer" style={{ height:"180px",backgroundColor:"#f5f0e8" }} />
+      <div className="hero-spacer" style={{ height:"180px",backgroundColor:"var(--mm-surface-alt, #f5f0e8)" }} />
 
-      <div className="main-content" style={{ maxWidth:"1200px",margin:"0 auto",padding:"0 48px 48px",backgroundColor:"#f5f0e8",position:"relative",zIndex:1 }}>
+      <div className="main-content" style={{ maxWidth:"1200px",margin:"0 auto",padding:"0 48px 48px",backgroundColor:"var(--mm-surface-alt, #f5f0e8)",position:"relative",zIndex:1 }}>
 
         <div className="anim-calculator" style={{ marginBottom:32,position:"relative",zIndex:1 }}>
-          <div className="calc-card" style={{ background:"#ffffff",borderRadius:20,padding:"36px 40px",boxShadow:"0 2px 16px rgba(0,0,0,0.07)",maxWidth:680,margin:"0 auto" }}>
+          <div className="calc-card" style={{ background:"var(--mm-surface, #ffffff)",borderRadius:20,padding:"36px 40px",boxShadow:"0 2px 16px rgba(0,0,0,0.07)",maxWidth:680,margin:"0 auto" }}>
 
             <div className="sip-field">
               <label>Your Goal or Target (to be reached) <span>*</span></label>
@@ -282,12 +282,12 @@ export default function SIPCalculatorPage() {
 
             <div className="sip-field">
               <label>Monthly SIP that needs to be done</label>
-              <div className="sip-input-wrap" style={{ background:"#f0ede8" }}>
+              <div className="sip-input-wrap" style={{ background:"var(--mm-track, #f0ede8)" }}>
                 <input type="text"
                   value={submitted ? monthlySIP.toLocaleString("en-IN") : ""}
                   disabled
                   placeholder={submitted ? "" : "—"}
-                  style={{ color: submitted ? "#0d3d20" : "#aaa", fontWeight: submitted ? 700 : 400 }} />
+                  style={{ color: submitted ? "var(--mm-ink, #0d3d20)" : "#aaa", fontWeight: submitted ? 700 : 400 }} />
                 <span className="suffix">/ mo</span>
               </div>
             </div>
@@ -311,7 +311,7 @@ export default function SIPCalculatorPage() {
             {loading && (
               <div style={{
                 marginTop: 16,
-                background: "#0b2e17",
+                background: "var(--mm-deep, #0b2e17)",
                 borderRadius: 12,
                 padding: "14px 16px 12px",
                 border: "1px solid rgba(17,212,98,0.12)",
@@ -332,7 +332,7 @@ export default function SIPCalculatorPage() {
                   <div style={{ display:"flex", alignItems:"center", gap:6 }}>
                     <div style={{
                       width: 6, height: 6,
-                      background: "#11D462", borderRadius: "50%",
+                      background: "var(--mm-brand, #11D462)", borderRadius: "50%",
                       animation: "pulseDot 1s ease-in-out infinite"
                     }} />
                     <span style={{ fontSize:9, fontWeight:700, letterSpacing:"0.7px", textTransform:"uppercase", color:"rgba(255,255,255,0.35)" }}>
@@ -341,7 +341,7 @@ export default function SIPCalculatorPage() {
                   </div>
                   <div style={{ display:"flex", alignItems:"baseline", gap:5 }}>
                     <span style={{
-                      fontSize: 13, fontWeight: 800, color: "#11D462",
+                      fontSize: 13, fontWeight: 800, color: "var(--mm-brand-text, #11D462)",
                       fontVariantNumeric: "tabular-nums",
                       animation: "tickerBlink 1.2s ease-in-out infinite"
                     }}>
@@ -432,7 +432,7 @@ export default function SIPCalculatorPage() {
                       height:"100%",
                       width:`${graphProgress}%`,
                       borderRadius:99,
-                      background:"linear-gradient(90deg,#11D462,#34d399)",
+                      background:"linear-gradient(90deg,var(--mm-brand, #11D462),var(--mm-brand, #34d399))",
                       transition:"width 0.06s linear"
                     }} />
                   </div>
@@ -442,23 +442,23 @@ export default function SIPCalculatorPage() {
 
             {/* Result summary */}
             {submitted && (
-              <div className="result-card" style={{ marginTop:24,padding:"20px",background:"#f0faf4",borderRadius:12,border:"1px solid #c3e6d0" }}>
+              <div className="result-card" style={{ marginTop:24,padding:"20px",background:"var(--mm-surface-tint, #f0faf4)",borderRadius:12,border:"1px solid var(--mm-border, #c3e6d0)" }}>
                 <div className="grid-3col-result">
                   <div>
-                    <div style={{ fontSize:12,color:"#666",marginBottom:4 }}>Monthly SIP</div>
-                    <div className="result-value result-value-1" style={{ fontSize:18,fontWeight:800,color:"#0d3d20" }}>
+                    <div style={{ fontSize:12,color:"var(--mm-muted, #666)",marginBottom:4 }}>Monthly SIP</div>
+                    <div className="result-value result-value-1" style={{ fontSize:18,fontWeight:800,color:"var(--mm-ink, #0d3d20)" }}>
                       ₹{monthlySIP.toLocaleString("en-IN")}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize:12,color:"#666",marginBottom:4 }}>Total Invested</div>
-                    <div className="result-value result-value-2" style={{ fontSize:18,fontWeight:800,color:"#0d3d20" }}>
+                    <div style={{ fontSize:12,color:"var(--mm-muted, #666)",marginBottom:4 }}>Total Invested</div>
+                    <div className="result-value result-value-2" style={{ fontSize:18,fontWeight:800,color:"var(--mm-ink, #0d3d20)" }}>
                       ₹{totalInvested.toLocaleString("en-IN")}
                     </div>
                   </div>
                   <div>
-                    <div style={{ fontSize:12,color:"#666",marginBottom:4 }}>Returns Earned</div>
-                    <div className="result-value result-value-3" style={{ fontSize:18,fontWeight:800,color:"#11D462" }}>
+                    <div style={{ fontSize:12,color:"var(--mm-muted, #666)",marginBottom:4 }}>Returns Earned</div>
+                    <div className="result-value result-value-3" style={{ fontSize:18,fontWeight:800,color:"var(--mm-brand-text, #11D462)" }}>
                       ₹{totalReturns.toLocaleString("en-IN")}
                     </div>
                   </div>
@@ -470,9 +470,9 @@ export default function SIPCalculatorPage() {
         </div>
 
         {/* Why Invest via SIP */}
-        <div className="anim-sip-section why-section" style={{ marginBottom:32,background:"#ffffff",borderRadius:20,padding:"40px",boxShadow:"0 2px 12px rgba(0,0,0,0.06)" }}>
-          <h2 style={{ fontSize:28,fontWeight:800,color:"#0d1f0d",textAlign:"center",marginBottom:8 }}>Why Invest via SIP?</h2>
-          <div style={{ width:40,height:3,background:"#11D462",borderRadius:2,margin:"0 auto 32px" }} />
+        <div className="anim-sip-section why-section" style={{ marginBottom:32,background:"var(--mm-surface, #ffffff)",borderRadius:20,padding:"40px",boxShadow:"0 2px 12px rgba(0,0,0,0.06)" }}>
+          <h2 style={{ fontSize:28,fontWeight:800,color:"var(--mm-ink, #0d1f0d)",textAlign:"center",marginBottom:8 }}>Why Invest via SIP?</h2>
+          <div style={{ width:40,height:3,background:"var(--mm-brand, #11D462)",borderRadius:2,margin:"0 auto 32px" }} />
           <div className="why-grid">
             {[
               { icon: (<svg width="24" height="25" viewBox="0 0 24 25" fill="none"><path d="M3.75 25V19.625C2.5625 18.5417 1.64062 17.276 0.984375 15.8281C0.328125 14.3802 0 12.8542 0 11.25C0 8.125 1.09375 5.46875 3.28125 3.28125C5.46875 1.09375 8.125 0 11.25 0C13.8542 0 16.1615 0.765625 18.1719 2.29688C20.1823 3.82812 21.4896 5.82292 22.0938 8.28125L23.7188 14.6875C23.8229 15.0833 23.75 15.4427 23.5 15.7656C23.25 16.0885 22.9167 16.25 22.5 16.25H20V20C20 20.6875 19.7552 21.276 19.2656 21.7656C18.776 22.2552 18.1875 22.5 17.5 22.5H15V25H12.5V20H17.5V13.75H20.875L19.6875 8.90625C19.2083 7.01042 18.1875 5.46875 16.625 4.28125C15.0625 3.09375 13.2708 2.5 11.25 2.5C8.83333 2.5 6.77083 3.34375 5.0625 5.03125C3.35417 6.71875 2.5 8.77083 2.5 11.1875C2.5 12.4375 2.75521 13.625 3.26562 14.75C3.77604 15.875 4.5 16.875 5.4375 17.75L6.25 18.5V25H3.75ZM10 16.25H12.5L12.6875 14.6875C12.8542 14.625 13.0052 14.5521 13.1406 14.4688C13.276 14.3854 13.3958 14.2917 13.5 14.1875L14.9375 14.8125L16.1875 12.6875L14.9375 11.75C14.9792 11.5833 15 11.4167 15 11.25C15 11.0833 14.9792 10.9167 14.9375 10.75L16.1875 9.8125L14.9375 7.6875L13.5 8.3125C13.3958 8.20833 13.276 8.11458 13.1406 8.03125C13.0052 7.94792 12.8542 7.875 12.6875 7.8125L12.5 6.25H10L9.8125 7.8125C9.64583 7.875 9.49479 7.94792 9.35938 8.03125C9.22396 8.11458 9.10417 8.20833 9 8.3125L7.5625 7.6875L6.3125 9.8125L7.5625 10.75C7.52083 10.9167 7.5 11.0833 7.5 11.25C7.5 11.4167 7.52083 11.5833 7.5625 11.75L6.3125 12.6875L7.5625 14.8125L9 14.1875C9.10417 14.2917 9.22396 14.3854 9.35938 14.4688C9.49479 14.5521 9.64583 14.625 9.8125 14.6875L10 16.25ZM11.25 13.125C10.7292 13.125 10.2865 12.9427 9.92188 12.5781C9.55729 12.2135 9.375 11.7708 9.375 11.25C9.375 10.7292 9.55729 10.2865 9.92188 9.92188C10.2865 9.55729 10.7292 9.375 11.25 9.375C11.7708 9.375 12.2135 9.55729 12.5781 9.92188C12.9427 10.2865 13.125 10.7292 13.125 11.25C13.125 11.7708 12.9427 12.2135 12.5781 12.5781C12.2135 12.9427 11.7708 13.125 11.25 13.125Z" fill="#11D462"/></svg>), title:"What is SIP?", desc:"A Systematic Investment Plan (SIP) is a method where you invest a fixed amount regularly in a mutual fund scheme.", cls:"anim-sip-card-0" },
@@ -480,9 +480,9 @@ export default function SIPCalculatorPage() {
               { icon: (<svg width="28" height="24" viewBox="0 0 28 24" fill="none"><path d="M9.375 8.75L8 5.75L5 4.375L8 3L9.375 0L10.75 3L13.75 4.375L10.75 5.75L9.375 8.75ZM17.5 12.5L16.3125 9.9375L13.75 8.75L16.3125 7.5625L17.5 5L18.6875 7.5625L21.25 8.75L18.6875 9.9375L17.5 12.5ZM3.75 15L2.5625 12.4375L0 11.25L2.5625 10.0625L3.75 7.5L4.9375 10.0625L7.5 11.25L4.9375 12.4375L3.75 15ZM4.375 23.125L2.5 21.25L11.875 11.875L16.875 16.875L25.75 6.90625L27.5 8.65625L16.875 20.625L11.875 15.625L4.375 23.125Z" fill="#11D462"/></svg>), title:"The Benefits", desc:"The power of compounding is most effective with SIPs, potentially turning small monthly amounts into massive wealth.", cls:"anim-sip-card-2" },
             ].map((item) => (
               <div key={item.title} className={item.cls} style={{ background:"#FDFBF7",borderRadius:24,padding:"28px 24px",border:"1px solid rgba(6,40,23,0.05)" }}>
-                <div style={{ width:44,height:44,background:"#ffffff",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16 }}>{item.icon}</div>
-                <h3 style={{ fontSize:16,fontWeight:700,color:"#0d1f0d",marginBottom:10 }}>{item.title}</h3>
-                <p style={{ fontSize:13,color:"#666",lineHeight:1.7,margin:0 }}>{item.desc}</p>
+                <div style={{ width:44,height:44,background:"var(--mm-surface, #ffffff)",borderRadius:12,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:16 }}>{item.icon}</div>
+                <h3 style={{ fontSize:16,fontWeight:700,color:"var(--mm-ink, #0d1f0d)",marginBottom:10 }}>{item.title}</h3>
+                <p style={{ fontSize:13,color:"var(--mm-muted, #666)",lineHeight:1.7,margin:0 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -495,7 +495,7 @@ export default function SIPCalculatorPage() {
               <rect x="3" y="3" width="18" height="18" rx="3" stroke="#11D462" strokeWidth="2"/>
               <path d="M8 12h8M12 8v8" stroke="#11D462" strokeWidth="2" strokeLinecap="round"/>
             </svg>
-            <h3 style={{ fontSize:18,fontWeight:800,color:"#0d1f0d",margin:0 }}>Other Powerful Calculators</h3>
+            <h3 style={{ fontSize:18,fontWeight:800,color:"var(--mm-ink, #0d1f0d)",margin:0 }}>Other Powerful Calculators</h3>
           </div>
           <div className="grid-4col">
             {[
@@ -504,10 +504,10 @@ export default function SIPCalculatorPage() {
               { icon: (<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11.5 8.75C11.15 8.75 10.8542 8.62917 10.6125 8.3875C10.3708 8.14583 10.25 7.85 10.25 7.5C10.25 7.15 10.3708 6.85417 10.6125 6.6125C10.8542 6.37083 11.15 6.25 11.5 6.25C11.85 6.25 12.1458 6.37083 12.3875 6.6125C12.6292 6.85417 12.75 7.15 12.75 7.5C12.75 7.85 12.6292 8.14583 12.3875 8.3875C12.1458 8.62917 11.85 8.75 11.5 8.75ZM6.5 8.75C6.15 8.75 5.85417 8.62917 5.6125 8.3875C5.37083 8.14583 5.25 7.85 5.25 7.5C5.25 7.15 5.37083 6.85417 5.6125 6.6125C5.85417 6.37083 6.15 6.25 6.5 6.25C6.85 6.25 7.14583 6.37083 7.3875 6.6125C7.62917 6.85417 7.75 7.15 7.75 7.5C7.75 7.85 7.62917 8.14583 7.3875 8.3875C7.14583 8.62917 6.85 8.75 6.5 8.75ZM9 14C8 14 7.09583 13.725 6.2875 13.175C5.47917 12.625 4.88333 11.9 4.5 11H13.5C13.1167 11.9 12.5208 12.625 11.7125 13.175C10.9042 13.725 10 14 9 14ZM9 18C7.75 18 6.57917 17.7625 5.4875 17.2875C4.39583 16.8125 3.44583 16.1708 2.6375 15.3625C1.82917 14.5542 1.1875 13.6042 0.7125 12.5125C0.2375 11.4208 0 10.25 0 9C0 7.75 0.2375 6.57917 0.7125 5.4875C1.1875 4.39583 1.82917 3.44583 2.6375 2.6375C3.44583 1.82917 4.39583 1.1875 5.4875 0.7125C6.57917 0.2375 7.75 0 9 0C10.25 0 11.4208 0.2375 12.5125 0.7125C13.6042 1.1875 14.5542 1.82917 15.3625 2.6375C16.1708 3.44583 16.8125 4.39583 17.2875 5.4875C17.7625 6.57917 18 7.75 18 9C18 10.25 17.7625 11.4208 17.2875 12.5125C16.8125 13.6042 16.1708 14.5542 15.3625 15.3625C14.5542 16.1708 13.6042 16.8125 12.5125 17.2875C11.4208 17.7625 10.25 18 9 18ZM9 16C10.9333 16 12.5833 15.3167 13.95 13.95C15.3167 12.5833 16 10.9333 16 9C16 7.06667 15.3167 5.41667 13.95 4.05C12.5833 2.68333 10.9333 2 9 2C7.06667 2 5.41667 2.68333 4.05 4.05C2.68333 5.41667 2 7.06667 2 9C2 10.9333 2.68333 12.5833 4.05 13.95C5.41667 15.3167 7.06667 16 9 16Z" fill="#11D462"/></svg>), title:"Sukanya Samriddhi", desc:"Secure your daughter's future.", cls:"anim-calc-card-2" },
               { icon: (<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 7C2.53333 7 1.70833 6.65833 1.025 5.975C0.341667 5.29167 0 4.46667 0 3.5C0 2.53333 0.341667 1.70833 1.025 1.025C1.70833 0.341667 2.53333 0 3.5 0C4.46667 0 5.29167 0.341667 5.975 1.025C6.65833 1.70833 7 2.53333 7 3.5C7 4.46667 6.65833 5.29167 5.975 5.975C5.29167 6.65833 4.46667 7 3.5 7ZM3.5 5C3.91667 5 4.27083 4.85417 4.5625 4.5625C4.85417 4.27083 5 3.91667 5 3.5C5 3.08333 4.85417 2.72917 4.5625 2.4375C4.27083 2.14583 3.91667 2 3.5 2C3.08333 2 2.72917 2.14583 2.4375 2.4375C2.14583 2.72917 2 3.08333 2 3.5C2 3.91667 2.14583 4.27083 2.4375 4.5625C2.72917 4.85417 3.08333 5 3.5 5ZM12.5 16C11.5333 16 10.7083 15.6583 10.025 14.975C9.34167 14.2917 9 13.4667 9 12.5C9 11.5333 9.34167 10.7083 10.025 10.025C10.7083 9.34167 11.5333 9 12.5 9C13.4667 9 14.2917 9.34167 14.975 10.025C15.6583 10.7083 16 11.5333 16 12.5C16 13.4667 15.6583 14.2917 14.975 14.975C14.2917 15.6583 13.4667 16 12.5 16ZM12.5 14C12.9167 14 13.2708 13.8542 13.5625 13.5625C13.8542 13.2708 14 12.9167 14 12.5C14 12.0833 13.8542 11.7292 13.5625 11.4375C13.2708 11.1458 12.9167 11 12.5 11C12.0833 11 11.7292 11.1458 11.4375 11.4375C11.1458 11.7292 11 12.0833 11 12.5C11 12.9167 11.1458 13.2708 11.4375 13.5625C11.7292 13.8542 12.0833 14 12.5 14ZM1.4 16L0 14.6L14.6 0L16 1.4L1.4 16Z" fill="#11D462"/></svg>), title:"CAGR Calculator", desc:"Find annual compound returns.", cls:"anim-calc-card-3" },
             ].map((item) => (
-              <div key={item.title} className={item.cls} style={{ background:"#ffffff",borderRadius:14,padding:"20px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",cursor:"pointer" }}>
-                <div style={{ width:40,height:40,background:"#f0faf4",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:12 }}>{item.icon}</div>
-                <p style={{ fontSize:14,fontWeight:700,color:"#0d1f0d",margin:"0 0 6px" }}>{item.title}</p>
-                <p style={{ fontSize:12,color:"#888",margin:0 }}>{item.desc}</p>
+              <div key={item.title} className={item.cls} style={{ background:"var(--mm-surface, #ffffff)",borderRadius:14,padding:"20px",boxShadow:"0 2px 8px rgba(0,0,0,0.05)",cursor:"pointer" }}>
+                <div style={{ width:40,height:40,background:"var(--mm-surface-tint, #f0faf4)",borderRadius:10,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:12 }}>{item.icon}</div>
+                <p style={{ fontSize:14,fontWeight:700,color:"var(--mm-ink, #0d1f0d)",margin:"0 0 6px" }}>{item.title}</p>
+                <p style={{ fontSize:12,color:"var(--mm-muted, #888)",margin:0 }}>{item.desc}</p>
               </div>
             ))}
           </div>

@@ -75,20 +75,20 @@ function SkeletonCard() {
     <div
       style={{
         borderRadius: "12px",
-        border: "1px solid #e2e8f0",
+        border: "1px solid var(--mm-border, #e2e8f0)",
         overflow: "hidden",
-        background: "#fff",
+        background: "var(--mm-surface, #fff)",
         height: "100%",
       }}
     >
       <div style={{ padding: "12px 14px", display: "flex", alignItems: "center", gap: "8px" }}>
-        <div style={{ width: 30, height: 30, borderRadius: "50%", background: "#e2e8f0" }} />
-        <div style={{ width: "50%", height: 10, borderRadius: 6, background: "#e2e8f0" }} />
+        <div style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--mm-track, #e2e8f0)" }} />
+        <div style={{ width: "50%", height: 10, borderRadius: 6, background: "var(--mm-track, #e2e8f0)" }} />
       </div>
-      <div style={{ width: "100%", aspectRatio: "4/3", background: "#f1f5f9" }} />
+      <div style={{ width: "100%", aspectRatio: "4/3", background: "var(--mm-surface-alt, #f1f5f9)" }} />
       <div style={{ padding: "14px", display: "flex", flexDirection: "column", gap: "10px" }}>
-        <div style={{ height: 10, background: "#e2e8f0", borderRadius: 6, width: "90%" }} />
-        <div style={{ height: 10, background: "#e2e8f0", borderRadius: 6, width: "70%" }} />
+        <div style={{ height: 10, background: "var(--mm-track, #e2e8f0)", borderRadius: 6, width: "90%" }} />
+        <div style={{ height: 10, background: "var(--mm-track, #e2e8f0)", borderRadius: 6, width: "70%" }} />
       </div>
     </div>
   );
@@ -195,7 +195,7 @@ export default function FinancialCommunity() {
     <section
       style={{
         fontFamily: "'DM Sans', 'Segoe UI', sans-serif",
-        background: "#ffffff",
+        background: "var(--mm-surface, #ffffff)",
         width: "100%",
         padding: "56px 0 48px",
       }}
@@ -205,7 +205,7 @@ export default function FinancialCommunity() {
           style={{
             fontSize: "clamp(1.9rem, 4vw, 2.7rem)",
             fontWeight: 800,
-            color: "#0f172a",
+            color: "var(--mm-ink, #0f172a)",
             margin: "0 0 10px",
             letterSpacing: "-0.03em",
             lineHeight: 1.1,
@@ -216,7 +216,7 @@ export default function FinancialCommunity() {
         <p
           style={{
             fontSize: "1rem",
-            color: "#64748b",
+            color: "var(--mm-muted, #64748b)",
             maxWidth: "520px",
             margin: "0 auto 18px",
             lineHeight: 1.6,
@@ -249,8 +249,8 @@ export default function FinancialCommunity() {
                 width: "36px",
                 height: "36px",
                 borderRadius: "50%",
-                color: "#1e293b",
-                background: "#f8fafc",
+                color: "var(--mm-ink, #1e293b)",
+                background: "var(--mm-surface-alt, #f8fafc)",
                 transition: "transform 0.2s, box-shadow 0.2s",
                 textDecoration: "none",
                 boxShadow: "0 0 0 1px #e2e8f0 inset",
@@ -290,9 +290,9 @@ export default function FinancialCommunity() {
                 }}
                 style={{
                   borderRadius: "12px",
-                  border: "1px solid #e2e8f0",
+                  border: "1px solid var(--mm-border, #e2e8f0)",
                   overflow: "hidden",
-                  background: "#fff",
+                  background: "var(--mm-surface, #fff)",
                   boxShadow: hovered === post.id ? "0 6px 24px rgba(15,23,42,0.10)" : "none",
                   transform: hovered === post.id ? "translateY(-3px)" : "translateY(0)",
                   transition: "box-shadow 0.22s, transform 0.22s",
@@ -328,11 +328,11 @@ export default function FinancialCommunity() {
                     >
                       M
                     </div>
-                    <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#1e293b" }}>
+                    <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--mm-ink, #1e293b)" }}>
                       @{displayName(post)}
                     </span>
                   </div>
-                  <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#94a3b8" }}>
+                  <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "var(--mm-muted, #94a3b8)" }}>
                     {formatDate(post.timestamp)}
                   </span>
                 </div>
@@ -382,7 +382,7 @@ export default function FinancialCommunity() {
                   <p
                     style={{
                       fontSize: "0.9rem",
-                      color: "#334155",
+                      color: "var(--mm-ink, #334155)",
                       lineHeight: 1.55,
                       margin: "0 0 10px",
                       minHeight: "52px",
@@ -401,10 +401,10 @@ export default function FinancialCommunity() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       paddingTop: "10px",
-                      borderTop: "1px solid #f1f5f9",
+                      borderTop: "1px solid var(--mm-border, #f1f5f9)",
                     }}
                   >
-                    <span style={{ fontSize: "0.78rem", color: "#94a3b8", fontWeight: 600 }}>
+                    <span style={{ fontSize: "0.78rem", color: "var(--mm-muted, #94a3b8)", fontWeight: 600 }}>
                       {isFallback ? "Preview" : "Live"}
                     </span>
                     {post.permalink ? (

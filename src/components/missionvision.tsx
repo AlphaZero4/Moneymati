@@ -33,7 +33,7 @@ export default function MissionVision() {
     <section
       className={`${playfairDisplay.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#f5f3ee",
+        backgroundColor: "var(--mm-surface-alt, #f5f3ee)",
         paddingTop: "0px",
         paddingBottom: "0",
         fontFamily: "var(--font-dm-sans), sans-serif",
@@ -50,7 +50,7 @@ export default function MissionVision() {
           <div
             key={i}
             style={{
-              backgroundColor: "#064E3B",
+              backgroundColor: "var(--mm-deep, #064E3B)",
               borderRadius: "24px",
               padding: "40px",
               boxShadow: "0 8px 32px rgba(0,0,0,0.15)",

@@ -172,7 +172,7 @@ export default function Testimonials() {
       <section
         className={`tm-section ${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
         style={{
-          backgroundColor: "#F8F6F1",
+          backgroundColor: "var(--mm-surface-alt, #F8F6F1)",
           padding: "80px 24px 60px",
           fontFamily: "var(--font-dm-sans), sans-serif",
         }}
@@ -187,7 +187,7 @@ export default function Testimonials() {
               fontFamily: "var(--font-playfair), serif",
               fontWeight: 700,
               fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
-              color: "#1a2e1a",
+              color: "var(--mm-ink, #1a2e1a)",
               lineHeight: 1.3,
               letterSpacing: "0.04em",
               margin: 0,
@@ -216,7 +216,7 @@ export default function Testimonials() {
                 key={i}
                 style={{
                   flex: `0 0 ${cardFlexBasis}`,
-                  backgroundColor: "#ffffff",
+                  backgroundColor: "var(--mm-surface, #ffffff)",
                   borderRadius: "16px",
                   padding: "28px 24px 24px",
                   boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
@@ -226,7 +226,7 @@ export default function Testimonials() {
                 }}
               >
                 <StarRating count={t.stars} />
-                <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "0.86rem", color: "#4a5a4a", lineHeight: 1.75, fontStyle: "italic", marginBottom: "20px", flex: 1 }}>
+                <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "0.86rem", color: "var(--mm-text, #4a5a4a)", lineHeight: 1.75, fontStyle: "italic", marginBottom: "20px", flex: 1 }}>
                   {t.quote}
                 </p>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
@@ -242,11 +242,11 @@ export default function Testimonials() {
                       <div style={{
                         width: "100%",
                         height: "100%",
-                        background: "#e2e8f0",
+                        background: "var(--mm-track, #e2e8f0)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        color: "#475569",
+                        color: "var(--mm-text, #475569)",
                         fontSize: "12px",
                         fontWeight: 700,
                         fontFamily: "var(--font-dm-sans), sans-serif",
@@ -256,8 +256,8 @@ export default function Testimonials() {
                     )}
                   </div>
                   <div>
-                    <p style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 700, fontSize: "0.88rem", color: "#1a2e1a", marginBottom: "2px" }}>{t.name}</p>
-                    <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "0.75rem", color: "#8a9a8a", lineHeight: 1.4 }}>{t.role}</p>
+                    <p style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 700, fontSize: "0.88rem", color: "var(--mm-ink, #1a2e1a)", marginBottom: "2px" }}>{t.name}</p>
+                    <p style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "0.75rem", color: "var(--mm-muted, #8a9a8a)", lineHeight: 1.4 }}>{t.role}</p>
                   </div>
                 </div>
               </div>

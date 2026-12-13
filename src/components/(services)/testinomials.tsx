@@ -53,7 +53,7 @@ const StarRating: React.FC = () => (
 const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }) => (
   <div
     style={{
-      backgroundColor: "#ffffff",
+      backgroundColor: "var(--mm-surface, #ffffff)",
       borderRadius: "16px",
       padding: "28px 24px",
       display: "flex",
@@ -70,7 +70,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
         margin: 0,
         fontSize: "15px",
         lineHeight: "24px",
-        color: "#334155",
+        color: "var(--mm-ink, #334155)",
         fontFamily: "var(--font-dm-sans), sans-serif",
         fontWeight: 400,
         flex: 1,
@@ -86,7 +86,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
           width: "44px",
           height: "44px",
           borderRadius: "50%",
-          backgroundColor: "#e2e8f0",
+          backgroundColor: "var(--mm-track, #e2e8f0)",
           overflow: "hidden",
           flexShrink: 0,
           position: "relative",
@@ -107,7 +107,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
           style={{
             fontSize: "14px",
             fontWeight: 700,
-            color: "#1a1a1a",
+            color: "var(--mm-ink, #1a1a1a)",
             fontFamily: "var(--font-dm-sans), sans-serif",
           }}
         >
@@ -116,7 +116,7 @@ const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({ testimonial }
         <div
           style={{
             fontSize: "12px",
-            color: "#94a3b8",
+            color: "var(--mm-muted, #94a3b8)",
             fontWeight: 400,
             fontFamily: "var(--font-dm-sans), sans-serif",
           }}
@@ -133,7 +133,7 @@ export default function CommunityTestimonials() {
     <section
       className={`${playfair.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         padding: "64px 40px",
       }}
     >
@@ -154,7 +154,7 @@ export default function CommunityTestimonials() {
     fontSize: "30px",
     lineHeight: "36px",
     fontWeight: 700,
-    color: "#004D40",
+    color: "var(--mm-ink, #004D40)",
     fontFamily: "var(--font-playfair), serif",
     fontStyle: "normal",
     letterSpacing: "4px",

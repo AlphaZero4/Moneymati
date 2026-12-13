@@ -172,7 +172,7 @@ export default function PricingPolicy() {
     <div
       ref={ref}
       className={`${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
-      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "#f5f5f0" }}
+      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "var(--mm-surface-alt, #f5f5f0)" }}
     >
       <style>{`
         /* ── Hero ── */
@@ -188,7 +188,7 @@ export default function PricingPolicy() {
           margin-top: 0;
           padding: 128px 24px;
           overflow: hidden;
-          background: linear-gradient(180deg, #102218 0%, #F6F8F7 100%);
+          background: linear-gradient(180deg, var(--mm-deep, #102218) 0%, var(--mm-surface-alt, #F6F8F7) 100%);
           box-sizing: border-box;
         }
         .pp-hero-bg {
@@ -253,7 +253,7 @@ export default function PricingPolicy() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #1a7a4a;
+          color: var(--mm-brand-strong, #1a7a4a);
           padding-bottom: 10px;
           margin-bottom: 16px;
           display: block;
@@ -270,19 +270,19 @@ export default function PricingPolicy() {
           display: flex;
           gap: 8px;
           font-size: 0.82rem;
-          color: #9aab9a;
+          color: var(--mm-muted, #9aab9a);
           text-decoration: none;
           padding: 6px 8px;
           border-radius: 7px;
           transition: color 0.2s;
           line-height: 1.4;
         }
-        .pp-toc-list a:hover { color: #1a7a4a; }
-        .pp-toc-list a.active { color: #1a7a4a; font-weight: 700; }
-        .pp-toc-list a.active .pp-toc-num { color: #1a7a4a; }
+        .pp-toc-list a:hover { color: var(--mm-brand-strong, #1a7a4a); }
+        .pp-toc-list a.active { color: var(--mm-brand-strong, #1a7a4a); font-weight: 700; }
+        .pp-toc-list a.active .pp-toc-num { color: var(--mm-brand-strong, #1a7a4a); }
         .pp-toc-num {
           font-weight: 600;
-          color: #9aab9a;
+          color: var(--mm-muted, #9aab9a);
           font-size: 0.78rem;
           flex-shrink: 0;
           transition: color 0.2s;
@@ -298,8 +298,8 @@ export default function PricingPolicy() {
           font-weight: 700;
           letter-spacing: 0.12em;
           text-transform: uppercase;
-          color: #1a7a4a;
-          border: 1.5px solid #1a7a4a;
+          color: var(--mm-brand-strong, #1a7a4a);
+          border: 1.5px solid var(--mm-brand, #1a7a4a);
           border-radius: 9999px;
           padding: 4px 16px;
           background: rgba(14,175,80,0.10);
@@ -307,12 +307,12 @@ export default function PricingPolicy() {
         .pp-notice {
           padding: 20px 28px;
           font-size: 0.82rem;
-          color: #4a5568;
+          color: var(--mm-text, #4a5568);
           line-height: 1.6;
-          border-bottom: 1px solid #f0f4f0;
+          border-bottom: 1px solid var(--mm-border, #f0f4f0);
         }
         .pp-card {
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
           border-radius: 16px;
           overflow: hidden;
           margin-bottom: 20px;
@@ -320,7 +320,7 @@ export default function PricingPolicy() {
         }
         .pp-section {
           padding: 28px;
-          border-bottom: 1px solid #f0f4f0;
+          border-bottom: 1px solid var(--mm-border, #f0f4f0);
         }
         .pp-section:last-child { border-bottom: none; }
         .pp-section-header {
@@ -332,7 +332,7 @@ export default function PricingPolicy() {
         .pp-icon {
           width: 34px; height: 34px;
           border-radius: 50%;
-          background: #1a7a4a;
+          background: var(--mm-brand-strong, #1a7a4a);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -347,18 +347,18 @@ export default function PricingPolicy() {
           font-family: var(--font-playfair), serif;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #122B1F;
+          color: var(--mm-ink, #122B1F);
         }
         .pp-body {
           font-size: 0.875rem;
-          color: #4a5568;
+          color: var(--mm-text, #4a5568);
           line-height: 1.75;
           margin-bottom: 12px;
         }
 
         /* ── Contact ── */
         .pp-contact {
-          background: #122B1F;
+          background: var(--mm-deep, #122B1F);
           padding: 40px 36px;
           color: #fff;
           margin: 20px 20px 0;
@@ -387,7 +387,7 @@ export default function PricingPolicy() {
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #4ade80;
+          color: var(--mm-brand-text, #4ade80);
           margin-bottom: 2px;
         }
         .pp-contact-item-label svg { width: 13px; height: 13px; stroke: #4ade80; }
@@ -397,7 +397,7 @@ export default function PricingPolicy() {
         .pp-footer-note {
           text-align: center;
           font-size: 0.75rem;
-          color: #9aabb8;
+          color: var(--mm-muted, #9aabb8);
           padding: 24px 28px;
           line-height: 1.6;
         }
@@ -433,7 +433,7 @@ export default function PricingPolicy() {
             position: sticky;
             top: 0;
             z-index: 999;
-            background: #f5f5f0;
+            background: var(--mm-surface-alt, #f5f5f0);
             box-shadow: 0 1px 10px rgba(0,0,0,0.10);
             padding: 10px 14px;
           }
@@ -450,20 +450,20 @@ export default function PricingPolicy() {
             width: 0; height: 0;
             border-left: 5px solid transparent;
             border-right: 5px solid transparent;
-            border-top: 6px solid #1a7a4a;
+            border-top: 6px solid var(--mm-brand, #1a7a4a);
             pointer-events: none;
           }
           #toc-dropdown {
             width: 100%;
             appearance: none;
             -webkit-appearance: none;
-            background: #ffffff;
-            border: 1.5px solid #1a7a4a;
+            background: var(--mm-surface, #ffffff);
+            border: 1.5px solid var(--mm-brand, #1a7a4a);
             border-radius: 9999px;
             padding: 9px 40px 9px 18px;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #1a7a4a;
+            color: var(--mm-brand-strong, #1a7a4a);
             cursor: pointer;
             outline: none;
             font-family: inherit;

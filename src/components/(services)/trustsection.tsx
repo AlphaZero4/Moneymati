@@ -85,7 +85,7 @@ export default function TrustSection() {
                 lineHeight: "20px",
                 letterSpacing: "0.7px",
                 textTransform: "uppercase",
-                color: "#11D462",
+                color: "var(--mm-brand-text, #11D462)",
               }}
             >
               We build trust and maintaining a long lasting relations!

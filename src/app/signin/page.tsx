@@ -62,7 +62,7 @@ export default function LoginPage() {
       className={inter.className}
       style={{
         minHeight: "100vh",
-        backgroundColor: "#f0faf4",
+        backgroundColor: "var(--mm-surface-tint, #f0faf4)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -89,12 +89,12 @@ export default function LoginPage() {
           flex: 1;
           padding: 14px 20px;
           border-radius: 9999px;
-          background-color: #ffffff;
-          border: 1.5px solid #e2e8f0;
+          background-color: var(--mm-surface, #ffffff);
+          border: 1.5px solid var(--mm-border, #e2e8f0);
           cursor: pointer;
           font-size: 14px;
           font-weight: 600;
-          color: #102218;
+          color: var(--mm-ink, #102218);
           font-family: inherit;
           display: flex;
           align-items: center;
@@ -104,7 +104,7 @@ export default function LoginPage() {
           transition: border-color 0.2s, box-shadow 0.2s;
         }
         .social-oauth-btn:hover {
-          border-color: #cbd5e1;
+          border-color: var(--mm-border, #cbd5e1);
           box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
       `}</style>
@@ -127,11 +127,11 @@ export default function LoginPage() {
 
       {/* Footer */}
       <div style={{ position: "fixed", bottom: "20px", left: "24px", zIndex: 10 }}>
-        <span style={{ fontSize: "11px", color: "#94a3b8", letterSpacing: "0.5px" }}>© 2026 MONEYMATI</span>
+        <span style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)", letterSpacing: "0.5px" }}>© 2026 MONEYMATI</span>
       </div>
       <div style={{ position: "fixed", bottom: "20px", right: "24px", display: "flex", gap: "20px", zIndex: 10 }}>
         {["PRIVACY POLICY", "TERMS OF SERVICE", "SECURITY"].map((item) => (
-          <a key={item} href="#" style={{ fontSize: "11px", color: "#94a3b8", textDecoration: "none", fontWeight: 500, letterSpacing: "0.5px" }}>{item}</a>
+          <a key={item} href="#" style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)", textDecoration: "none", fontWeight: 500, letterSpacing: "0.5px" }}>{item}</a>
         ))}
       </div>
 
@@ -147,7 +147,7 @@ export default function LoginPage() {
         <div
           style={{
             width: "100%",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--mm-surface, #ffffff)",
             borderRadius: "20px",
             padding: "36px 32px",
             boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
@@ -157,10 +157,10 @@ export default function LoginPage() {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-            <h1 style={{ margin: 0, fontWeight: 700, fontSize: "24px", lineHeight: "32px", color: "#102218" }}>
+            <h1 style={{ margin: 0, fontWeight: 700, fontSize: "24px", lineHeight: "32px", color: "var(--mm-ink, #102218)" }}>
               Welcome back
             </h1>
-            <p style={{ margin: 0, fontSize: "13px", color: "#64748b", fontWeight: 400 }}>
+            <p style={{ margin: 0, fontSize: "13px", color: "var(--mm-muted, #64748b)", fontWeight: 400 }}>
               Enter your credentials to access your portal
             </p>
           </div>
@@ -182,10 +182,10 @@ export default function LoginPage() {
 
           {/* Email */}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <label style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.8px", color: "#64748b", textTransform: "uppercase" }}>
+            <label style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.8px", color: "var(--mm-muted, #64748b)", textTransform: "uppercase" }}>
               Email Address
             </label>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "12px 14px", backgroundColor: "#fff" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "10px", padding: "12px 14px", backgroundColor: "var(--mm-surface, #fff)" }}>
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 <polyline points="22,6 12,13 2,6" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -196,7 +196,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                style={{ border: "none", outline: "none", flex: 1, fontSize: "16px", fontWeight: 500, color: "#102218", backgroundColor: "transparent", fontFamily: "inherit" }}
+                style={{ border: "none", outline: "none", flex: 1, fontSize: "16px", fontWeight: 500, color: "var(--mm-ink, #102218)", backgroundColor: "transparent", fontFamily: "inherit" }}
               />
             </div>
           </div>
@@ -204,14 +204,14 @@ export default function LoginPage() {
           {/* Password */}
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <label style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.8px", color: "#64748b", textTransform: "uppercase" }}>
+              <label style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.8px", color: "var(--mm-muted, #64748b)", textTransform: "uppercase" }}>
                 Password
               </label>
-              <a href="#" style={{ fontSize: "12px", color: "#11D462", fontWeight: 500, textDecoration: "none" }}>
+              <a href="#" style={{ fontSize: "12px", color: "var(--mm-brand-text, #11D462)", fontWeight: 500, textDecoration: "none" }}>
                 Forgot Password?
               </a>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "12px 14px", backgroundColor: "#fff" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "10px", padding: "12px 14px", backgroundColor: "var(--mm-surface, #fff)" }}>
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -222,7 +222,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                style={{ border: "none", outline: "none", flex: 1, fontSize: "16px", fontWeight: 500, color: "#102218", backgroundColor: "transparent", fontFamily: "inherit" }}
+                style={{ border: "none", outline: "none", flex: 1, fontSize: "16px", fontWeight: 500, color: "var(--mm-ink, #102218)", backgroundColor: "transparent", fontFamily: "inherit" }}
               />
               <button onClick={() => setShowPassword(!showPassword)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
                 {showPassword ? (
@@ -249,7 +249,7 @@ export default function LoginPage() {
               width: "100%",
               padding: "16px",
               borderRadius: "9999px",
-              backgroundColor: "#0EAF50",
+              backgroundColor: "var(--mm-brand, #0EAF50)",
               border: "none",
               cursor: loading ? "not-allowed" : "pointer",
               fontSize: "15px",
@@ -269,11 +269,11 @@ export default function LoginPage() {
 
           {/* OR divider */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ flex: 1, height: "1px", backgroundColor: "#e2e8f0" }} />
-            <span style={{ fontSize: "12px", fontWeight: 700, color: "#475569", letterSpacing: "1.2px", textTransform: "uppercase", fontFamily: "inherit" }}>
+            <div style={{ flex: 1, height: "1px", backgroundColor: "var(--mm-track, #e2e8f0)" }} />
+            <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--mm-text, #475569)", letterSpacing: "1.2px", textTransform: "uppercase", fontFamily: "inherit" }}>
               or continue with
             </span>
-            <div style={{ flex: 1, height: "1px", backgroundColor: "#e2e8f0" }} />
+            <div style={{ flex: 1, height: "1px", backgroundColor: "var(--mm-track, #e2e8f0)" }} />
           </div>
 
           {/* Google + LinkedIn side by side */}
@@ -302,9 +302,9 @@ export default function LoginPage() {
         </div>
 
         {/* Sign up link */}
-        <p style={{ margin: 0, fontSize: "13px", color: "#64748b" }}>
+        <p style={{ margin: 0, fontSize: "13px", color: "var(--mm-muted, #64748b)" }}>
           Don't have an account?{" "}
-          <a href={withBase("/signup")} style={{ color: "#11D462", fontWeight: 600, textDecoration: "none" }}>
+          <a href={withBase("/signup")} style={{ color: "var(--mm-brand-text, #11D462)", fontWeight: 600, textDecoration: "none" }}>
             Create An Account
           </a>
         </p>

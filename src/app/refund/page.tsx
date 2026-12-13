@@ -114,7 +114,7 @@ export default function RefundPolicy() {
     <div
       ref={ref}
       className={`${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
-      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "#f0f0eb" }}
+      style={{ fontFamily: "var(--font-dm-sans), sans-serif", background: "var(--mm-surface-alt, #f0f0eb)" }}
     >
       <style>{`
         /* ── Hero ── */
@@ -130,7 +130,7 @@ export default function RefundPolicy() {
           margin-top: 0;
           padding: 128px 24px;
           overflow: hidden;
-          background: linear-gradient(180deg, #102218 0%, #F6F8F7 100%);
+          background: linear-gradient(180deg, var(--mm-deep, #102218) 0%, var(--mm-surface-alt, #F6F8F7) 100%);
           box-sizing: border-box;
         }
         .rp-hero-bg {
@@ -194,7 +194,7 @@ export default function RefundPolicy() {
           font-weight: 700;
           letter-spacing: 0.13em;
           text-transform: uppercase;
-          color: #555;
+          color: var(--mm-text, #555);
           margin-bottom: 14px;
           display: block;
         }
@@ -207,21 +207,21 @@ export default function RefundPolicy() {
         }
         .rp-toc-list a {
           font-size: 0.82rem;
-          color: #888;
+          color: var(--mm-muted, #888);
           text-decoration: none;
           padding: 4px 0;
           display: block;
           transition: color 0.2s;
           line-height: 1.4;
         }
-        .rp-toc-list a:hover { color: #1a7a4a; }
-        .rp-toc-list a.active { color: #1a7a4a; font-weight: 600; }
+        .rp-toc-list a:hover { color: var(--mm-brand-strong, #1a7a4a); }
+        .rp-toc-list a.active { color: var(--mm-brand-strong, #1a7a4a); font-weight: 600; }
 
         /* ── Main ── */
         .rp-main { flex: 1; min-width: 0; }
 
         .rp-card {
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
           border-radius: 20px;
           overflow: hidden;
           box-shadow: 0 6px 32px rgba(18,43,31,0.09);
@@ -236,7 +236,7 @@ export default function RefundPolicy() {
           font-weight: 700;
           letter-spacing: 0.13em;
           text-transform: uppercase;
-          color: #1a7a4a;
+          color: var(--mm-brand-strong, #1a7a4a);
           border: 1.5px solid rgba(26,122,74,0.3);
           border-radius: 9999px;
           padding: 4px 14px;
@@ -245,13 +245,13 @@ export default function RefundPolicy() {
         .rp-notice {
           padding: 20px 28px 24px;
           font-size: 0.875rem;
-          color: #444;
+          color: var(--mm-ink, #444);
           line-height: 1.78;
-          border-bottom: 1px solid #ebebeb;
+          border-bottom: 1px solid var(--mm-border, #ebebeb);
         }
         .rp-section {
           padding: 30px 28px;
-          border-bottom: 1px solid #ebebeb;
+          border-bottom: 1px solid var(--mm-border, #ebebeb);
         }
         .rp-section:last-of-type { border-bottom: none; }
         .rp-section-header {
@@ -263,7 +263,7 @@ export default function RefundPolicy() {
         .rp-icon {
           width: 32px; height: 32px;
           border-radius: 50%;
-          background: #1a7a4a;
+          background: var(--mm-brand-strong, #1a7a4a);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -278,11 +278,11 @@ export default function RefundPolicy() {
           font-family: var(--font-playfair), serif;
           font-size: 1.25rem;
           font-weight: 700;
-          color: #111;
+          color: var(--mm-ink, #111);
         }
         .rp-body {
           font-size: 0.875rem;
-          color: #444;
+          color: var(--mm-ink, #444);
           line-height: 1.82;
           margin: 0;
         }
@@ -290,7 +290,7 @@ export default function RefundPolicy() {
         /* ── Contact ── */
         .rp-contact-wrap { padding: 0 20px 20px; }
         .rp-contact {
-          background: #122B1F;
+          background: var(--mm-deep, #122B1F);
           padding: 32px 28px;
           color: #fff;
           border-radius: 14px;
@@ -318,7 +318,7 @@ export default function RefundPolicy() {
           font-weight: 700;
           letter-spacing: 0.11em;
           text-transform: uppercase;
-          color: #4ade80;
+          color: var(--mm-brand-text, #4ade80);
           margin-bottom: 2px;
         }
         .rp-contact-item-label svg {
@@ -335,10 +335,10 @@ export default function RefundPolicy() {
         .rp-footer-note {
           text-align: center;
           font-size: 0.72rem;
-          color: #aaa;
+          color: var(--mm-muted, #aaa);
           padding: 18px 28px 22px;
           line-height: 1.6;
-          border-top: 1px solid #ebebeb;
+          border-top: 1px solid var(--mm-border, #ebebeb);
           margin: 0;
         }
 
@@ -378,7 +378,7 @@ export default function RefundPolicy() {
             position: sticky;
             top: 0;
             z-index: 999;
-            background: #f0f0eb;
+            background: var(--mm-surface-alt, #f0f0eb);
             box-shadow: 0 1px 10px rgba(0,0,0,0.09);
             padding: 10px 14px;
           }
@@ -395,20 +395,20 @@ export default function RefundPolicy() {
             width: 0; height: 0;
             border-left: 5px solid transparent;
             border-right: 5px solid transparent;
-            border-top: 6px solid #1a7a4a;
+            border-top: 6px solid var(--mm-brand, #1a7a4a);
             pointer-events: none;
           }
           #rp-toc-dropdown {
             width: 100%;
             appearance: none;
             -webkit-appearance: none;
-            background: #ffffff;
-            border: 1.5px solid #1a7a4a;
+            background: var(--mm-surface, #ffffff);
+            border: 1.5px solid var(--mm-brand, #1a7a4a);
             border-radius: 9999px;
             padding: 9px 40px 9px 18px;
             font-size: 0.82rem;
             font-weight: 600;
-            color: #1a7a4a;
+            color: var(--mm-brand-strong, #1a7a4a);
             cursor: pointer;
             outline: none;
             font-family: inherit;

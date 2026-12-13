@@ -78,12 +78,12 @@ export default function ContactSection() {
     width: "100%",
     padding: "10px 14px",
     borderRadius: 8,
-    border: "1px solid #e8e8e8",
-    background: "#f8fafb",
+    border: "1px solid var(--mm-border, #e8e8e8)",
+    background: "var(--mm-surface-alt, #f8fafb)",
     fontSize: 14,
     outline: "none",
     fontFamily: "var(--font-inter), sans-serif",
-    color: "#333",
+    color: "var(--mm-ink, #333)",
     boxSizing: "border-box" as const,
   };
 
@@ -177,7 +177,7 @@ export default function ContactSection() {
       <section
         className={`contact-section ${playfair.variable} ${dancing.variable} ${inter.className}`}
         style={{
-          backgroundColor: "#f5f0e8",
+          backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
           padding: "80px 48px",
           position: "relative",
           overflow: "hidden",
@@ -199,15 +199,15 @@ export default function ContactSection() {
           {/* Header */}
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <div className="anim-badge" style={{ display: "inline-flex", alignItems: "center", padding: "4px 14px", borderRadius: 9999, backgroundColor: "rgba(17,212,98,0.15)", marginBottom: 20 }}>
-              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: "0.8px", textTransform: "uppercase", color: "#064E3B" }}>
+              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 11, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--mm-ink, #064E3B)" }}>
                 Contact Us
               </span>
             </div>
 
             <h2 className="anim-title" style={{ margin: "0 0 16px", fontSize: 48, lineHeight: 1.1 }}>
-              <span className="contact-title-text" style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "#0d2818" }}>Need Free Consultation{" "}</span>
+              <span className="contact-title-text" style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "var(--mm-ink, #0d2818)" }}>Need Free Consultation{" "}</span>
               <br />
-              <span className="contact-title-text" style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "#0d2818" }}>Or{" "}</span>
+              <span className="contact-title-text" style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "var(--mm-ink, #0d2818)" }}>Or{" "}</span>
               <span className="contact-title-script" style={{ fontFamily: "var(--font-dancing), cursive", fontWeight: 700, color: "#D4AF37", fontSize: 52 }}>Have Questions?</span>
             </h2>
 
@@ -220,14 +220,14 @@ export default function ContactSection() {
           <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", gap: 24 }}>
 
             {/* Left: Contact Info */}
-            <div className="anim-left-card contact-info-card" style={{ background: "#ffffff", borderRadius: 20, padding: "32px 28px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", position: "relative", overflow: "hidden" }}>
+            <div className="anim-left-card contact-info-card" style={{ background: "var(--mm-surface, #ffffff)", borderRadius: 20, padding: "32px 28px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", position: "relative", overflow: "hidden" }}>
               <div style={{ position: "absolute", top: 16, right: 16, opacity: 0.08 }}>
                 <svg width="80" height="80" viewBox="0 0 107 96" fill="none">
                   <path d="M48 96V85.3333H90.6667V47.4667C90.6667 37.0667 87.0444 28.2444 79.8 21C72.5556 13.7556 63.7333 10.1333 53.3333 10.1333C42.9333 10.1333 34.1111 13.7556 26.8667 21C19.6222 28.2444 16 37.0667 16 47.4667V80H10.6667C7.73333 80 5.22222 78.9556 3.13333 76.8667C1.04444 74.7778 0 72.2667 0 69.3333V58.6667C0 56.8 0.466667 55.0444 1.4 53.4C2.33333 51.7556 3.64444 50.4444 5.33333 49.4667L5.73333 42.4C6.44444 36.3556 8.2 30.7556 11 25.6C13.8 20.4444 17.3111 15.9556 21.5333 12.1333C25.7556 8.31111 30.6 5.33333 36.0667 3.2C41.5333 1.06667 47.2889 0 53.3333 0C59.3778 0 65.1111 1.06667 70.5333 3.2C75.9556 5.33333 80.8 8.28889 85.0667 12.0667C89.3333 15.8444 92.8444 20.3111 95.6 25.4667C98.3556 30.6222 100.133 36.2222 100.933 42.2667L101.333 49.2C103.022 50 104.333 51.2 105.267 52.8C106.2 54.4 106.667 56.0889 106.667 57.8667V70.1333C106.667 71.9111 106.2 73.6 105.267 75.2C104.333 76.8 103.022 78 101.333 78.8V85.3333C101.333 88.2667 100.289 90.7778 98.2 92.8667C96.1111 94.9556 93.6 96 90.6667 96H48ZM37.3333 58.6667C35.8222 58.6667 34.5556 58.1556 33.5333 57.1333C32.5111 56.1111 32 54.8444 32 53.3333C32 51.8222 32.5111 50.5556 33.5333 49.5333C34.5556 48.5111 35.8222 48 37.3333 48C38.8444 48 40.1111 48.5111 41.1333 49.5333C42.1556 50.5556 42.6667 51.8222 42.6667 53.3333C42.6667 54.8444 42.1556 56.1111 41.1333 57.1333C40.1111 58.1556 38.8444 58.6667 37.3333 58.6667ZM69.3333 58.6667C67.8222 58.6667 66.5556 58.1556 65.5333 57.1333C64.5111 56.1111 64 54.8444 64 53.3333C64 51.8222 64.5111 50.5556 65.5333 49.5333C66.5556 48.5111 67.8222 48 69.3333 48C70.8444 48 72.1111 48.5111 73.1333 49.5333C74.1556 50.5556 74.6667 51.8222 74.6667 53.3333C74.6667 54.8444 74.1556 56.1111 73.1333 57.1333C72.1111 58.1556 70.8444 58.6667 69.3333 58.6667ZM21.4667 50.4C20.8444 40.9778 23.6889 32.8889 30 26.1333C36.3111 19.3778 44.1778 16 53.6 16C61.5111 16 68.4667 18.5111 74.4667 23.5333C80.4667 28.5556 84.0889 34.9778 85.3333 42.8C77.2444 42.7111 69.8 40.5333 63 36.2667C56.2 32 50.9778 26.2222 47.3333 18.9333C45.9111 26.0444 42.9111 32.3778 38.3333 37.9333C33.7556 43.4889 28.1333 47.6444 21.4667 50.4Z" fill="#064E3B"/>
                 </svg>
               </div>
 
-              <h3 style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 18, color: "#0d2818", margin: "0 0 28px" }}>Contact Information</h3>
+              <h3 style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 18, color: "var(--mm-ink, #0d2818)", margin: "0 0 28px" }}>Contact Information</h3>
 
               {[
                 {
@@ -244,12 +244,12 @@ export default function ContactSection() {
                 },
               ].map((item) => (
                 <div key={item.label} style={{ display: "flex", alignItems: "flex-start", gap: 14, marginBottom: 20 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: "#064E3B", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: "var(--mm-deep, #064E3B)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     {item.icon}
                   </div>
                   <div>
                     <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 10, letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(6,78,59,0.5)", margin: "0 0 2px" }}>{item.label}</p>
-                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 14, color: "#0d2818", margin: 0 }}>{item.value}</p>
+                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 14, color: "var(--mm-ink, #0d2818)", margin: 0 }}>{item.value}</p>
                   </div>
                 </div>
               ))}
@@ -275,30 +275,30 @@ export default function ContactSection() {
             </div>
 
             {/* Right: Contact Form */}
-            <div className="anim-right-card contact-form-card" style={{ background: "#ffffff", borderRadius: 20, padding: "32px 28px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+            <div className="anim-right-card contact-form-card" style={{ background: "var(--mm-surface, #ffffff)", borderRadius: 20, padding: "32px 28px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
               <div className="contact-name-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
                 <div>
-                  <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "#0d2818", display: "block", marginBottom: 6 }}>First Name</label>
+                  <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "var(--mm-ink, #0d2818)", display: "block", marginBottom: 6 }}>First Name</label>
                   <input name="firstName" value={form.firstName} onChange={handleChange} placeholder="John" style={inputStyle} />
                 </div>
                 <div>
-                  <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "#0d2818", display: "block", marginBottom: 6 }}>Last Name</label>
+                  <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "var(--mm-ink, #0d2818)", display: "block", marginBottom: 6 }}>Last Name</label>
                   <input name="lastName" value={form.lastName} onChange={handleChange} placeholder="Doe" style={inputStyle} />
                 </div>
               </div>
 
               <div style={{ marginBottom: 16 }}>
-                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "#0d2818", display: "block", marginBottom: 6 }}>Email Address</label>
+                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "var(--mm-ink, #0d2818)", display: "block", marginBottom: 6 }}>Email Address</label>
                 <input name="email" value={form.email} onChange={handleChange} placeholder="john@example.com" type="email" style={inputStyle} />
               </div>
 
               <div style={{ marginBottom: 16 }}>
-                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "#0d2818", display: "block", marginBottom: 6 }}>Subject</label>
+                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "var(--mm-ink, #0d2818)", display: "block", marginBottom: 6 }}>Subject</label>
                 <select
                   name="subject" value={form.subject} onChange={handleChange}
                   style={{
                     ...inputStyle,
-                    color: form.subject ? "#333" : "#aaa",
+                    color: form.subject ? "var(--mm-ink, #333)" : "#aaa",
                     appearance: "none",
                     backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%23999' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E\")",
                     backgroundRepeat: "no-repeat",
@@ -314,7 +314,7 @@ export default function ContactSection() {
               </div>
 
               <div style={{ marginBottom: 24 }}>
-                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "#0d2818", display: "block", marginBottom: 6 }}>Message</label>
+                <label style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 500, color: "var(--mm-ink, #0d2818)", display: "block", marginBottom: 6 }}>Message</label>
                 <textarea name="message" value={form.message} onChange={handleChange} placeholder="How can we help you?" rows={5} style={{ ...inputStyle, resize: "none" }} />
               </div>
 
@@ -323,14 +323,14 @@ export default function ContactSection() {
                   onClick={handleSubmit}
                   className="contact-submit-btn"
                   style={{
-                    padding: "14px 40px", borderRadius: 12, backgroundColor: "#064E3B",
+                    padding: "14px 40px", borderRadius: 12, backgroundColor: "var(--mm-deep, #064E3B)",
                     border: "none", cursor: "pointer", fontFamily: "var(--font-inter), sans-serif",
                     fontWeight: 600, fontSize: 14, color: "#ffffff",
                     display: "flex", alignItems: "center", gap: 8,
                     transition: "background-color 0.2s ease",
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#053d2e")}
-                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#064E3B")}
+                  onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #053d2e)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #064E3B)")}
                 >
                   Submit Form
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ transform: "rotate(45deg)" }}>
@@ -353,16 +353,16 @@ export default function ContactSection() {
               className="anim-popup"
               onClick={(e) => e.stopPropagation()}
               style={{
-                background: "#fff", borderRadius: 20, padding: "36px 32px",
+                background: "var(--mm-surface, #fff)", borderRadius: 20, padding: "36px 32px",
                 maxWidth: 560, width: "90%", textAlign: "center",
                 boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
               }}
             >
-              <h2 style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 22, lineHeight: "30px", color: "#0F172A", marginBottom: 12, letterSpacing: 0 }}>
+              <h2 style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: 22, lineHeight: "30px", color: "var(--mm-ink, #0F172A)", marginBottom: 12, letterSpacing: 0 }}>
                 Confirmation: Your Consultation is Booked!
               </h2>
 
-              <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: 14, lineHeight: "22px", color: "#0F172A", marginBottom: 24, letterSpacing: 0 }}>
+              <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: 14, lineHeight: "22px", color: "var(--mm-ink, #0F172A)", marginBottom: 24, letterSpacing: 0 }}>
                 Hi{" "}
                 <span style={{ fontWeight: 600, fontSize: 14 }}>
                   {form.firstName} {form.lastName}
@@ -370,9 +370,9 @@ export default function ContactSection() {
                 , thank you for reaching out. We&apos;ve received your request for a free financial consultation.
               </p>
 
-              <div style={{ border: "1px solid #e8e8e8", borderRadius: 12, padding: "20px", marginBottom: 24, textAlign: "left" }}>
+              <div style={{ border: "1px solid var(--mm-border, #e8e8e8)", borderRadius: 12, padding: "20px", marginBottom: 24, textAlign: "left" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: "#f0faf4", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 8, backgroundColor: "var(--mm-surface-tint, #f0faf4)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <rect x="3" y="4" width="18" height="18" rx="2" stroke="#064E3B" strokeWidth="2"/>
                       <path d="M16 2V6M8 2V6M3 10H21" stroke="#064E3B" strokeWidth="2" strokeLinecap="round"/>
@@ -380,7 +380,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 10, fontWeight: 600, letterSpacing: "0.8px", textTransform: "uppercase", color: "rgba(6,78,59,0.5)", margin: 0 }}>CONSULTATION DETAILS</p>
-                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 16, lineHeight: "24px", color: "#0F172A", margin: 0 }}>Your expert guidance is ready</p>
+                    <p style={{ fontFamily: "var(--font-inter), sans-serif", fontWeight: 600, fontSize: 16, lineHeight: "24px", color: "var(--mm-ink, #0F172A)", margin: 0 }}>Your expert guidance is ready</p>
                   </div>
                 </div>
 
@@ -389,14 +389,14 @@ export default function ContactSection() {
                   { label: "Date",   value: "March 10, 2026" },
                   { label: "Time",   value: "10:00 AM (PST)" },
                 ].map((item) => (
-                  <div key={item.label} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: "1px solid #f0f0f0" }}>
-                    <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, color: "#888" }}>{item.label}</span>
-                    <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 600, color: "#0d2818" }}>{item.value}</span>
+                  <div key={item.label} style={{ display: "flex", justifyContent: "space-between", padding: "12px 0", borderTop: "1px solid var(--mm-border, #f0f0f0)" }}>
+                    <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, color: "var(--mm-muted, #888)" }}>{item.label}</span>
+                    <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, fontWeight: 600, color: "var(--mm-ink, #0d2818)" }}>{item.value}</span>
                   </div>
                 ))}
               </div>
 
-              <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, color: "#666", lineHeight: 1.6, marginBottom: 24 }}>
+              <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 13, color: "var(--mm-muted, #666)", lineHeight: 1.6, marginBottom: 24 }}>
                 One of our experts will contact you shortly to guide you toward smarter money decisions. In the meantime, discover how we can help you grow.
               </p>
 
@@ -404,13 +404,13 @@ export default function ContactSection() {
                 onClick={() => setSubmitted(false)}
                 style={{
                   width: "100%", padding: "14px", borderRadius: 59,
-                  backgroundColor: "#064E3B", border: "none", cursor: "pointer",
+                  backgroundColor: "var(--mm-deep, #064E3B)", border: "none", cursor: "pointer",
                   fontFamily: "var(--font-inter), sans-serif", fontWeight: 600,
                   fontSize: 14, color: "#ffffff",
                   transition: "background-color 0.2s ease",
                 }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "#053d2e")}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "#064E3B")}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #053d2e)")}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = "var(--mm-deep, #064E3B)")}
               >
                 Explore Our Programs
               </button>

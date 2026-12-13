@@ -13,7 +13,7 @@ export default function MeetTheTeamHero() {
       className={`${playfair.variable} ${dancing.variable} ${inter.className}`}
       style={{
         minHeight: "400px",
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -79,14 +79,14 @@ export default function MeetTheTeamHero() {
 
         {/* Title */}
         <h1 style={{ margin: "0 0 20px", lineHeight: "60px", fontSize: 60 }}>
-          <span style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "#0d2818" }}>
+          <span style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "var(--mm-ink, #0d2818)" }}>
             Meet the{" "}
           </span>
           <span style={{ fontFamily: "var(--font-dancing), cursive", fontWeight: 700, color: "#D4AF37" }}>
             Team Behind
           </span>
           <br />
-          <span style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "#0d2818" }}>
+          <span style={{ fontFamily: "var(--font-playfair), serif", fontWeight: 800, color: "var(--mm-ink, #0d2818)" }}>
             MoneyMati
           </span>
         </h1>
@@ -104,7 +104,7 @@ export default function MeetTheTeamHero() {
         {/* Button */}
         <button style={{
           width: 321, height: 56, minWidth: 200, borderRadius: 59,
-          backgroundColor: "#064E3B", border: "none", cursor: "pointer",
+          backgroundColor: "var(--mm-deep, #064E3B)", border: "none", cursor: "pointer",
           fontFamily: "var(--font-inter), sans-serif", fontWeight: 600,
           fontSize: 14, color: "#ffffff",
         }}>

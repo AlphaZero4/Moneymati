@@ -202,7 +202,7 @@ export default function MoneyMatiHero() {
             className="mmhero-search-btn"
             onClick={handleSearch}
             style={{
-              background: "#11D462",
+              background: "var(--mm-brand, #11D462)",
               color: "#fff",
               fontWeight: 700,
               fontSize: "14px",

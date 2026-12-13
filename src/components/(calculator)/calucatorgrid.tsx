@@ -101,7 +101,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
       <div
         className="calc-card calc-card--soon"
         style={{
-          backgroundColor: "#f0f0eb",
+          backgroundColor: "var(--mm-surface-alt, #f0f0eb)",
           borderRadius: "16px",
           padding: "32px 28px",
           display: "flex",
@@ -116,7 +116,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
       >
         <div style={{ display: "flex", gap: "5px", marginBottom: "4px" }}>
           {[0, 1, 2].map((i) => (
-            <div key={i} style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "#11D462" }} />
+            <div key={i} style={{ width: "8px", height: "8px", borderRadius: "50%", backgroundColor: "var(--mm-brand, #11D462)" }} />
           ))}
         </div>
         <h3
@@ -124,7 +124,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
             margin: 0,
             fontSize: "18px",
             fontWeight: 700,
-            color: "#1a1a1a",
+            color: "var(--mm-ink, #1a1a1a)",
             fontFamily: "var(--font-dm-sans), sans-serif",
           }}
         >
@@ -135,7 +135,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
             margin: 0,
             fontSize: "13px",
             lineHeight: "20px",
-            color: "#64748b",
+            color: "var(--mm-muted, #64748b)",
             fontFamily: "var(--font-dm-sans), sans-serif",
             maxWidth: "200px",
           }}
@@ -150,7 +150,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
     <div
       className="calc-card"
       style={{
-        backgroundColor: "#ffffff",
+        backgroundColor: "var(--mm-surface, #ffffff)",
         borderRadius: "16px",
         padding: "28px",
         display: "flex",
@@ -176,7 +176,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
           width: "48px",
           height: "48px",
           borderRadius: "12px",
-          backgroundColor: "#f8fafc",
+          backgroundColor: "var(--mm-surface-alt, #f8fafc)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -193,7 +193,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
           fontWeight: 700,
           letterSpacing: "0.8px",
           textTransform: "uppercase",
-          color: "#64748b",
+          color: "var(--mm-muted, #64748b)",
           fontFamily: "var(--font-dm-sans), sans-serif",
         }}
       >
@@ -206,7 +206,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
           margin: 0,
           fontSize: "18px",
           fontWeight: 700,
-          color: "#1a1a1a",
+          color: "var(--mm-ink, #1a1a1a)",
           fontFamily: "var(--font-dm-sans), sans-serif",
           lineHeight: "24px",
         }}
@@ -220,7 +220,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
           margin: 0,
           fontSize: "13px",
           lineHeight: "20px",
-          color: "#64748b",
+          color: "var(--mm-muted, #64748b)",
           fontFamily: "var(--font-dm-sans), sans-serif",
           flex: 1,
         }}
@@ -237,7 +237,7 @@ const CalculatorCard: React.FC<{ calc: Calculator }> = ({ calc }) => {
           gap: "4px",
           fontSize: "14px",
           fontWeight: 600,
-          color: "#004D40",
+          color: "var(--mm-ink, #004D40)",
           textDecoration: "none",
           fontFamily: "var(--font-dm-sans), sans-serif",
           marginTop: "4px",
@@ -255,7 +255,7 @@ export default function CalculatorGrid() {
     <section
       className={dmSans.variable}
       style={{
-        backgroundColor: "#F8F6F1",
+        backgroundColor: "var(--mm-surface-alt, #F8F6F1)",
         padding: "48px",
       }}
     >

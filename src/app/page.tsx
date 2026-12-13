@@ -64,7 +64,7 @@ export default function Home() {
           right: 32px;
           width: 44px;
           height: 44px;
-          background: #11803a;
+          background: var(--mm-brand-strong, #11803a);
           border: none;
           border-radius: 50%;
           display: flex;
@@ -76,7 +76,7 @@ export default function Home() {
           transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
         }
         .scroll-top-btn:hover {
-          background: #0d6830;
+          background: var(--mm-brand-strong, #0d6830);
           transform: translateY(-3px);
         }
         .scroll-top-btn.hidden {

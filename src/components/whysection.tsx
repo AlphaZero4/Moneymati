@@ -9,7 +9,7 @@ export default function WhySection() {
   return (
     <section
       className={`${playfair.variable} ${dmSans.variable}`}
-      style={{ width: "100%", backgroundColor: "#fff", fontFamily: "var(--font-dm-sans), sans-serif" }}
+      style={{ width: "100%", backgroundColor: "var(--mm-surface, #fff)", fontFamily: "var(--font-dm-sans), sans-serif" }}
     >
       <style>{`
         .why-inner {
@@ -36,7 +36,7 @@ export default function WhySection() {
           height: calc(100% + 8px);
           z-index: 0;
           border-radius: 24px;
-          background: #ECFDF5;
+          background: var(--mm-surface-tint, #ECFDF5);
           transform: rotate(-3deg);
         }
 
@@ -55,7 +55,7 @@ export default function WhySection() {
           position: absolute;
           bottom: -8px;
           right: -8px;
-          background: #fff;
+          background: var(--mm-surface, #fff);
           box-shadow: 0 4px 16px rgba(0,0,0,0.12);
           border-radius: 12px;
           padding: 10px 14px;
@@ -72,7 +72,7 @@ export default function WhySection() {
         /* ── Unified paragraph color & width ── */
         .why-text-col p,
         .about-paragraph {
-          color: #4B5563;
+          color: var(--mm-text, #4B5563);
           max-width: 650px;
           width: 100%;
         }
@@ -127,7 +127,7 @@ export default function WhySection() {
           </div>
 
           <div className="why-quote">
-            <p style={{ fontSize: "0.72rem", color: "#1a3a2a", fontWeight: 600, fontStyle: "italic", margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: "0.72rem", color: "var(--mm-ink, #1a3a2a)", fontWeight: 600, fontStyle: "italic", margin: 0, lineHeight: 1.5 }}>
               "Confidence starts with clarity."
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function WhySection() {
 
         {/* ── Text ── */}
         <div className="why-text-col">
-          <h2 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "clamp(1.6rem, 4vw, 2rem)", fontWeight: 700, color: "#1a3a2a", lineHeight: 1.3, margin: 0 }}>
+          <h2 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "clamp(1.6rem, 4vw, 2rem)", fontWeight: 700, color: "var(--mm-ink, #1a3a2a)", lineHeight: 1.3, margin: 0 }}>
             Why MoneyMati
           </h2>
           <em style={{ fontFamily: "var(--font-playfair), serif", color: "#C6A553", fontSize: "clamp(1.4rem, 3.5vw, 1.8rem)", display: "block", marginBottom: 20, fontStyle: "italic" }}>

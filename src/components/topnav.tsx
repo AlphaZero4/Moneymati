@@ -9,8 +9,8 @@ export default function TopNav() {
     <header
       style={{
         height: "56px",
-        backgroundColor: "#ffffff",
-        borderBottom: "1px solid #e8ede9",
+        backgroundColor: "var(--mm-surface, #ffffff)",
+        borderBottom: "1px solid var(--mm-border, #e8ede9)",
         display: "flex",
         alignItems: "center",
         padding: "0 20px",
@@ -23,12 +23,12 @@ export default function TopNav() {
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
 
         .search-input::placeholder {
-          color: #9ab09e;
+          color: var(--mm-muted, #9ab09e);
         }
         .search-input:focus {
           outline: none;
           border-color: #0e3d27;
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
         }
         .icon-btn {
           width: 36px;
@@ -38,12 +38,12 @@ export default function TopNav() {
           justify-content: center;
           border-radius: 8px;
           cursor: pointer;
-          color: #5a7060;
+          color: var(--mm-muted, #5a7060);
           transition: background 0.15s ease;
           flex-shrink: 0;
         }
         .icon-btn:hover {
-          background: #f0f5f1;
+          background: var(--mm-surface-tint, #f0f5f1);
         }
       `}</style>
 
@@ -54,15 +54,15 @@ export default function TopNav() {
           display: "flex",
           alignItems: "center",
           gap: "8px",
-          background: "#f4f6f4",
-          border: "1px solid #e4ebe5",
+          background: "var(--mm-surface-alt, #f4f6f4)",
+          border: "1px solid var(--mm-border, #e4ebe5)",
           borderRadius: "10px",
           padding: "0 14px",
           height: "38px",
         }}
       >
         {/* Search icon */}
-        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{ flexShrink: 0, color: "#9ab09e" }}>
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none" style={{ flexShrink: 0, color: "var(--mm-muted, #9ab09e)" }}>
           <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5" />
           <line x1="10.5" y1="10.5" x2="13.5" y2="13.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
@@ -77,7 +77,7 @@ export default function TopNav() {
             border: "none",
             background: "transparent",
             fontSize: "13.5px",
-            color: "#1a3a22",
+            color: "var(--mm-ink, #1a3a22)",
             fontFamily: "'DM Sans', sans-serif",
             outline: "none",
           }}
@@ -113,7 +113,7 @@ export default function TopNav() {
           borderRadius: "10px",
           transition: "background 0.15s ease",
         }}
-        onMouseEnter={(e) => (e.currentTarget.style.background = "#f0f5f1")}
+        onMouseEnter={(e) => (e.currentTarget.style.background = "var(--mm-surface-tint, #f0f5f1)")}
         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >
         <div style={{ textAlign: "right" }}>
@@ -121,7 +121,7 @@ export default function TopNav() {
             style={{
               fontSize: "13.5px",
               fontWeight: 600,
-              color: "#1a3a22",
+              color: "var(--mm-ink, #1a3a22)",
               lineHeight: "1.2",
             }}
           >
@@ -130,7 +130,7 @@ export default function TopNav() {
             style={{
               fontSize: "10px",
               fontWeight: 600,
-              color: "#9ab09e",
+              color: "var(--mm-muted, #9ab09e)",
               letterSpacing: "0.06em",
               textTransform: "uppercase",
             }}

@@ -58,7 +58,7 @@ export default function NewsletterBanner() {
     <>
       <style>{`
         .nl-section {
-          background-color: #0e3d27;
+          background-color: var(--mm-deep, #0e3d27);
           padding: 32px 48px;
           display: flex;
           align-items: center;
@@ -114,12 +114,12 @@ export default function NewsletterBanner() {
         .nl-btn {
           width: 100%;
           height: 60px;
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
           border: none;
           border-radius: 16px;
           font-size: 15px;
           font-weight: 700;
-          color: #0e3d27;
+          color: var(--mm-ink, #0e3d27);
           font-family: var(--font-inter), sans-serif;
           cursor: pointer;
           box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -173,7 +173,7 @@ export default function NewsletterBanner() {
 
       <div
         className={inter.className}
-        style={{ backgroundColor: "#f5f0e8", padding: "40px 48px", width: "100%" }}
+        style={{ backgroundColor: "var(--mm-surface-alt, #f5f0e8)", padding: "40px 48px", width: "100%" }}
       >
         <section className="nl-section">
           {/* Left: Heading */}
@@ -214,7 +214,7 @@ export default function NewsletterBanner() {
               <p
                 className="nl-privacy"
                 style={{
-                  color: status.type === "success" ? "#34d399" : status.type === "info" ? "#93c5fd" : "#fca5a5",
+                  color: status.type === "success" ? "var(--mm-brand-text, #34d399)" : status.type === "info" ? "#93c5fd" : "#fca5a5",
                   background: "rgba(255,255,255,0.05)",
                   padding: "8px 10px",
                   borderRadius: "10px",

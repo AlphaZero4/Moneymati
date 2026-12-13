@@ -236,7 +236,7 @@ export default function ReviewsManager() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#f4f6f4" }}>
+    <div style={{ display: "flex", minHeight: "100vh", background: "var(--mm-surface-alt, #f4f6f4)" }}>
       <div className="sidenav-wrapper" style={{ flexShrink: 0 }}>
         <SideNav />
       </div>

@@ -109,7 +109,7 @@ const thumbMap = { crypto: ThumbCrypto, wealth: ThumbWealth, reits: ThumbREITs, 
 const StatusBadge = ({ status }: { status: Status }) => {
   const styles: Record<Status, { bg: string; color: string; label: string; dot?: string }> = {
     upcoming: { bg: BRAND_LIGHT, color: BRAND_DARK, label: "Upcoming" },
-    completed: { bg: "#f3f4f6", color: "#6b7280", label: "Completed" },
+    completed: { bg: "#f3f4f6", color: "var(--mm-muted, #6b7280)", label: "Completed" },
     live: { bg: "#fef2f2", color: "#dc2626", label: "Live", dot: "#dc2626" },
   };
   const s = styles[status];
@@ -139,21 +139,21 @@ function Toast({ message, subtitle, onClose }: { message: string; subtitle: stri
     <div style={{
       position: "fixed", bottom: 28, right: 28, zIndex: 1000,
       background: "white", borderRadius: 14, padding: "14px 20px",
-      boxShadow: "0 4px 24px rgba(0,0,0,0.12)", border: "1px solid #e5e7eb",
+      boxShadow: "0 4px 24px rgba(0,0,0,0.12)", border: "1px solid var(--mm-border, #e5e7eb)",
       display: "flex", alignItems: "center", gap: 14,
       animation: "fadeUp 0.3s ease both", minWidth: 300,
     }}>
-      <div style={{ width: 38, height: 38, borderRadius: "50%", background: "#e6f7f0", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+      <div style={{ width: 38, height: 38, borderRadius: "50%", background: "var(--mm-surface-tint, #e6f7f0)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
           <circle cx="9" cy="9" r="8" stroke="#16a06b" strokeWidth="1.5" />
           <path d="M5.5 9l2.5 2.5 4.5-5" stroke="#16a06b" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
       <div style={{ flex: 1 }}>
-        <p style={{ fontSize: 14, fontWeight: 600, color: "#0d1117", margin: 0 }}>{message}</p>
-        <p style={{ fontSize: 12.5, color: "#6b7280", margin: "2px 0 0" }}>{subtitle}</p>
+        <p style={{ fontSize: 14, fontWeight: 600, color: "var(--mm-ink, #0d1117)", margin: 0 }}>{message}</p>
+        <p style={{ fontSize: 12.5, color: "var(--mm-muted, #6b7280)", margin: "2px 0 0" }}>{subtitle}</p>
       </div>
-      <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
+      <button onClick={onClose} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--mm-muted, #9ca3af)", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
     </div>
   );
 }
@@ -171,10 +171,10 @@ function DeleteConfirmModal({ webinar, onCancel, onConfirm }: { webinar: Webinar
               <circle cx="14" cy="20" r="1.2" fill="white" />
             </svg>
           </div>
-          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, color: "#0d1117", marginBottom: 10, textAlign: "center" }}>Delete Webinar?</h2>
-          <p style={{ fontSize: 13.5, color: "#6b7280", textAlign: "center", lineHeight: 1.6, maxWidth: 300 }}>
+          <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, color: "var(--mm-ink, #0d1117)", marginBottom: 10, textAlign: "center" }}>Delete Webinar?</h2>
+          <p style={{ fontSize: 13.5, color: "var(--mm-muted, #6b7280)", textAlign: "center", lineHeight: 1.6, maxWidth: 300 }}>
             Are you sure you want to delete{" "}
-            <strong style={{ color: "#111827" }}>"{webinar.title}"</strong>?{" "}
+            <strong style={{ color: "var(--mm-ink, #111827)" }}>"{webinar.title}"</strong>?{" "}
             This action cannot be undone and all registrant data will be archived.
           </p>
         </div>
@@ -186,9 +186,9 @@ function DeleteConfirmModal({ webinar, onCancel, onConfirm }: { webinar: Webinar
             onMouseUp={(e) => { (e.target as HTMLElement).style.transform = "scale(1)"; }}>
             Delete
           </button>
-          <button onClick={onCancel} style={{ width: "100%", padding: "13px", borderRadius: 50, border: "none", background: "transparent", color: "#374151", fontSize: 15, fontWeight: 500, cursor: "pointer", fontFamily: "'DM Sans', sans-serif", transition: "color 0.15s" }}
-            onMouseEnter={(e) => { (e.target as HTMLElement).style.color = "#111"; }}
-            onMouseLeave={(e) => { (e.target as HTMLElement).style.color = "#374151"; }}>
+          <button onClick={onCancel} style={{ width: "100%", padding: "13px", borderRadius: 50, border: "none", background: "transparent", color: "var(--mm-ink, #374151)", fontSize: 15, fontWeight: 500, cursor: "pointer", fontFamily: "'DM Sans', sans-serif", transition: "color 0.15s" }}
+            onMouseEnter={(e) => { (e.target as HTMLElement).style.color = "var(--mm-ink, #111)"; }}
+            onMouseLeave={(e) => { (e.target as HTMLElement).style.color = "var(--mm-ink, #374151)"; }}>
             Cancel
           </button>
         </div>
@@ -232,19 +232,19 @@ function EditWebinarPage({ webinar, onCancel, onSave }: { webinar: Webinar; onCa
   };
 
   return (
-    <div style={{ flex: 1, overflowY: "auto", background: "#f7f8fa", padding: "32px 36px" }}>
+    <div style={{ flex: 1, overflowY: "auto", background: "var(--mm-surface-alt, #f7f8fa)", padding: "32px 36px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
-        <button onClick={onCancel} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, fontWeight: 600, color: "#9ca3af", letterSpacing: "0.06em", textTransform: "uppercase", padding: 0, fontFamily: "'DM Sans', sans-serif" }}>Webinar Manager</button>
+        <button onClick={onCancel} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, fontWeight: 600, color: "var(--mm-muted, #9ca3af)", letterSpacing: "0.06em", textTransform: "uppercase", padding: 0, fontFamily: "'DM Sans', sans-serif" }}>Webinar Manager</button>
         <ChevronIcon />
         <span style={{ fontSize: 12, fontWeight: 600, color: BRAND, letterSpacing: "0.06em", textTransform: "uppercase" }}>Edit Webinar</span>
       </div>
-      <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, color: "#0d1117", letterSpacing: "-0.02em", marginBottom: 28 }}>Edit Webinar</h1>
+      <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, color: "var(--mm-ink, #0d1117)", letterSpacing: "-0.02em", marginBottom: 28 }}>Edit Webinar</h1>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: 20, alignItems: "start" }}>
-        <div style={{ background: "white", borderRadius: 16, border: "1px solid #e5e7eb", padding: "28px 30px 30px" }}>
+        <div style={{ background: "white", borderRadius: 16, border: "1px solid var(--mm-border, #e5e7eb)", padding: "28px 30px 30px" }}>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 28 }}>
             <div>
-              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 17, fontWeight: 700, color: "#0d1117", marginBottom: 4 }}>Webinar Details</h2>
-              <p style={{ fontSize: 13, color: "#6b7280", lineHeight: 1.5 }}>Update the information and visual content of your<br />upcoming live session.</p>
+              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 17, fontWeight: 700, color: "var(--mm-ink, #0d1117)", marginBottom: 4 }}>Webinar Details</h2>
+              <p style={{ fontSize: 13, color: "var(--mm-muted, #6b7280)", lineHeight: 1.5 }}>Update the information and visual content of your<br />upcoming live session.</p>
             </div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "5px 12px", borderRadius: 20, fontSize: 11, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", background: status === "live" ? "#fef2f2" : status === "upcoming" ? BRAND_LIGHT : "#f3f4f6", color: status === "live" ? "#dc2626" : status === "upcoming" ? BRAND_DARK : "#6b7280" }}>
               {status === "live" && <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#dc2626", display: "inline-block", animation: "blink 1.2s ease-in-out infinite" }} />}
@@ -302,8 +302,8 @@ function EditWebinarPage({ webinar, onCancel, onSave }: { webinar: Webinar; onCa
             </div>
           </div>
           <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
-            <button onClick={onCancel} style={{ padding: "10px 22px", borderRadius: 10, border: "1px solid #e5e7eb", background: "white", fontSize: 13.5, fontWeight: 500, cursor: "pointer", color: "#374151", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
-              onMouseEnter={(e) => { (e.target as HTMLElement).style.background = "#f9fafb"; }}
+            <button onClick={onCancel} style={{ padding: "10px 22px", borderRadius: 10, border: "1px solid var(--mm-border, #e5e7eb)", background: "white", fontSize: 13.5, fontWeight: 500, cursor: "pointer", color: "var(--mm-ink, #374151)", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
+              onMouseEnter={(e) => { (e.target as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; }}
               onMouseLeave={(e) => { (e.target as HTMLElement).style.background = "white"; }}>
               Cancel
             </button>
@@ -312,9 +312,9 @@ function EditWebinarPage({ webinar, onCancel, onSave }: { webinar: Webinar; onCa
             </button>
           </div>
         </div>
-        <div style={{ background: "white", borderRadius: 16, border: "1px solid #e5e7eb", padding: "24px" }}>
-          <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: 15, fontWeight: 700, color: "#0d1117", marginBottom: 16 }}>Webinar Thumbnail</h3>
-          <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid #f3f4f6", marginBottom: 12, background: "#f9fafb", display: "flex", alignItems: "center", justifyContent: "center", height: 130 }}>
+        <div style={{ background: "white", borderRadius: 16, border: "1px solid var(--mm-border, #e5e7eb)", padding: "24px" }}>
+          <h3 style={{ fontFamily: "'Syne', sans-serif", fontSize: 15, fontWeight: 700, color: "var(--mm-ink, #0d1117)", marginBottom: 16 }}>Webinar Thumbnail</h3>
+          <div style={{ borderRadius: 10, overflow: "hidden", border: "1px solid var(--mm-border, #f3f4f6)", marginBottom: 12, background: "var(--mm-surface-alt, #f9fafb)", display: "flex", alignItems: "center", justifyContent: "center", height: 130 }}>
             <span style={{ fontFamily: "'Syne', sans-serif", fontSize: 22, fontWeight: 700, color: "#d1d5db", letterSpacing: "-0.02em" }}>webinar</span>
           </div>
           <div className="wm-upload-zone"
@@ -326,12 +326,12 @@ function EditWebinarPage({ webinar, onCancel, onSave }: { webinar: Webinar; onCa
               <path d="M14 19V9M14 9L10 13M14 9L18 13" stroke={dragOver ? BRAND : "#9ca3af"} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M5 21c0 1 .8 1.8 1.8 1.8h14.4C22.2 22.8 23 22 23 21" stroke={dragOver ? BRAND : "#9ca3af"} strokeWidth="1.4" strokeLinecap="round" />
             </svg>
-            <p style={{ fontSize: 12.5, color: "#6b7280", margin: "0 0 3px" }}>Click to upload or <span style={{ color: BRAND, cursor: "pointer", fontWeight: 500 }}>drag & drop</span></p>
-            <p style={{ fontSize: 11, color: "#9ca3af", margin: 0 }}>PNG, JPG OR WEBP (MAX 2MB)</p>
+            <p style={{ fontSize: 12.5, color: "var(--mm-muted, #6b7280)", margin: "0 0 3px" }}>Click to upload or <span style={{ color: BRAND, cursor: "pointer", fontWeight: 500 }}>drag & drop</span></p>
+            <p style={{ fontSize: 11, color: "var(--mm-muted, #9ca3af)", margin: 0 }}>PNG, JPG OR WEBP (MAX 2MB)</p>
           </div>
         </div>
       </div>
-      <p style={{ textAlign: "center", fontSize: 12, color: "#9ca3af", marginTop: 32 }}>© 2025 MoneyMati. All administrative rights reserved.</p>
+      <p style={{ textAlign: "center", fontSize: 12, color: "var(--mm-muted, #9ca3af)", marginTop: 32 }}>© 2025 MoneyMati. All administrative rights reserved.</p>
     </div>
   );
 }
@@ -488,7 +488,7 @@ export default function WebinarManager() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        .wm-root { font-family: 'DM Sans', sans-serif; background: #f7f8fa; min-height: 100vh; padding: 32px 36px; }
+        .wm-root { font-family: 'DM Sans', sans-serif; background: var(--mm-surface-alt, #f7f8fa); min-height: 100vh; padding: 32px 36px; }
         @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
         @keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
         @keyframes scaleIn { from{opacity:0;transform:scale(0.96)} to{opacity:1;transform:scale(1)} }
@@ -498,28 +498,28 @@ export default function WebinarManager() {
         .wm-btn-primary { background: ${BRAND}; color: white; border: none; border-radius: 10px; padding: 10px 20px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 7px; transition: background 0.18s, transform 0.12s; white-space: nowrap; }
         .wm-btn-primary:hover { background: ${BRAND_DARK}; transform: translateY(-1px); }
         .wm-btn-primary:active { transform: scale(0.98); }
-        .wm-icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e5e7eb; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #6b7280; transition: background 0.15s, color 0.15s, border-color 0.15s; }
-        .wm-icon-btn:hover { background: #f9fafb; color: #111; border-color: #d1d5db; }
-        .wm-act-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid #e5e7eb; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #9ca3af; transition: all 0.15s; }
-        .wm-act-btn:hover { background: #f3f4f6; color: #374151; border-color: #d1d5db; }
+        .wm-icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--mm-border, #e5e7eb); background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mm-muted, #6b7280); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+        .wm-icon-btn:hover { background: var(--mm-surface-alt, #f9fafb); color: var(--mm-ink, #111); border-color: var(--mm-border, #d1d5db); }
+        .wm-act-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--mm-border, #e5e7eb); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--mm-muted, #9ca3af); transition: all 0.15s; }
+        .wm-act-btn:hover { background: var(--mm-surface-alt, #f3f4f6); color: var(--mm-ink, #374151); border-color: var(--mm-border, #d1d5db); }
         .wm-act-btn.delete:hover { background: #fef2f2; color: #dc2626; border-color: #fca5a5; }
-        .wm-filter-pill { padding: 5px 14px; border-radius: 20px; border: 1px solid #e5e7eb; background: white; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; color: #6b7280; transition: all 0.15s; }
+        .wm-filter-pill { padding: 5px 14px; border-radius: 20px; border: 1px solid var(--mm-border, #e5e7eb); background: white; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--mm-muted, #6b7280); transition: all 0.15s; }
         .wm-filter-pill:hover { border-color: ${BRAND}; color: ${BRAND}; }
         .wm-filter-pill.active { background: ${BRAND}; color: white; border-color: ${BRAND}; }
-        .wm-pg-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid #e5e7eb; background: white; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; color: #6b7280; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
-        .wm-pg-btn:hover:not(.active) { background: #f3f4f6; }
+        .wm-pg-btn { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--mm-border, #e5e7eb); background: white; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--mm-muted, #6b7280); display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+        .wm-pg-btn:hover:not(.active) { background: var(--mm-surface-alt, #f3f4f6); }
         .wm-pg-btn.active { background: ${BRAND}; color: white; border-color: ${BRAND}; }
         .wm-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 999; animation: scaleIn 0.2s ease; }
         .wm-modal { background: white; border-radius: 18px; padding: 28px 28px 24px; width: 460px; max-width: 95vw; box-shadow: 0 24px 64px rgba(0,0,0,0.14); }
         .wm-delete-modal { width: 380px; padding: 36px 32px 28px; }
-        .wm-input { width: 100%; padding: 9px 13px; border: 1px solid #e5e7eb; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111; outline: none; background: #f9fafb; transition: border-color 0.15s, background 0.15s; }
+        .wm-input { width: 100%; padding: 9px 13px; border: 1px solid var(--mm-border, #e5e7eb); border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--mm-ink, #111); outline: none; background: var(--mm-surface-alt, #f9fafb); transition: border-color 0.15s, background 0.15s; }
         .wm-input:focus { border-color: ${BRAND}; background: white; box-shadow: 0 0 0 3px ${BRAND}18; }
-        .wm-input-link { width: 100%; padding: 9px 13px 9px 32px; border: 1px solid #e5e7eb; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111; outline: none; background: #f9fafb; transition: border-color 0.15s, background 0.15s; }
+        .wm-input-link { width: 100%; padding: 9px 13px 9px 32px; border: 1px solid var(--mm-border, #e5e7eb); border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--mm-ink, #111); outline: none; background: var(--mm-surface-alt, #f9fafb); transition: border-color 0.15s, background 0.15s; }
         .wm-input-link:focus { border-color: ${BRAND}; background: white; box-shadow: 0 0 0 3px ${BRAND}18; }
-        .wm-select { width: 100%; padding: 9px 13px; border: 1px solid #e5e7eb; border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111; outline: none; background: #f9fafb; appearance: auto; transition: border-color 0.15s; }
+        .wm-select { width: 100%; padding: 9px 13px; border: 1px solid var(--mm-border, #e5e7eb); border-radius: 9px; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--mm-ink, #111); outline: none; background: var(--mm-surface-alt, #f9fafb); appearance: auto; transition: border-color 0.15s; }
         .wm-select:focus { border-color: ${BRAND}; box-shadow: 0 0 0 3px ${BRAND}18; }
-        .wm-field-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; display: block; margin-bottom: 6px; }
-        .wm-upload-zone { border: 1.5px dashed #d1d5db; border-radius: 10px; padding: 24px 20px; text-align: center; background: #f9fafb; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+        .wm-field-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mm-muted, #6b7280); display: block; margin-bottom: 6px; }
+        .wm-upload-zone { border: 1.5px dashed var(--mm-border, #d1d5db); border-radius: 10px; padding: 24px 20px; text-align: center; background: var(--mm-surface-alt, #f9fafb); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
         .wm-upload-zone:hover { border-color: ${BRAND}; background: ${BRAND_LIGHT}; }
       `}</style>
 
@@ -536,8 +536,8 @@ export default function WebinarManager() {
             <div className="wm-root" style={{ flex: 1, overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 28 }}>
                 <div>
-                  <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 26, fontWeight: 700, color: "#0d1117", letterSpacing: "-0.02em" }}>Webinar Manager</h1>
-                  <p style={{ fontSize: 13.5, color: "#6b7280", marginTop: 4 }}>Schedule and manage your live financial seminars.</p>
+                  <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 26, fontWeight: 700, color: "var(--mm-ink, #0d1117)", letterSpacing: "-0.02em" }}>Webinar Manager</h1>
+                  <p style={{ fontSize: 13.5, color: "var(--mm-muted, #6b7280)", marginTop: 4 }}>Schedule and manage your live financial seminars.</p>
                   {loadError && <p style={{ fontSize: 12.5, color: "#dc2626", marginTop: 6 }}>{loadError}</p>}
                 </div>
                 <button className="wm-btn-primary" onClick={() => setShowModal(true)}>
@@ -547,7 +547,7 @@ export default function WebinarManager() {
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 24 }}>
-                <div style={{ background: `linear-gradient(135deg, ${BRAND} 0%, #0f9060 100%)`, borderRadius: 14, padding: "22px 24px", position: "relative", overflow: "hidden" }}>
+                <div style={{ background: `linear-gradient(135deg, ${BRAND} 0%, var(--mm-brand-hover, #0f9060) 100%)`, borderRadius: 14, padding: "22px 24px", position: "relative", overflow: "hidden" }}>
                   <div style={{ position: "absolute", right: 20, top: 18 }}>
                     <div style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(255,255,255,0.18)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <PlayIcon />
@@ -560,11 +560,11 @@ export default function WebinarManager() {
                     <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)" }}>1.4k viewers watching</span>
                   </div>
                 </div>
-                <div style={{ background: "white", borderRadius: 14, padding: "22px 24px", border: "1px solid #e5e7eb" }}>
+                <div style={{ background: "white", borderRadius: 14, padding: "22px 24px", border: "1px solid var(--mm-border, #e5e7eb)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                     <div>
-                      <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "#9ca3af", marginBottom: 6 }}>Total Upcoming</p>
-                      <p style={{ fontFamily: "'Syne', sans-serif", fontSize: 44, fontWeight: 700, color: "#0d1117", lineHeight: 1 }}>{upcomingCount}</p>
+                      <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--mm-muted, #9ca3af)", marginBottom: 6 }}>Total Upcoming</p>
+                      <p style={{ fontFamily: "'Syne', sans-serif", fontSize: 44, fontWeight: 700, color: "var(--mm-ink, #0d1117)", lineHeight: 1 }}>{upcomingCount}</p>
                       <p style={{ fontSize: 13, color: BRAND, marginTop: 8, fontWeight: 500 }}>+12% from last month</p>
                     </div>
                     <div style={{ width: 40, height: 40, borderRadius: 10, background: BRAND_LIGHT, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -574,16 +574,16 @@ export default function WebinarManager() {
                 </div>
               </div>
 
-              <div style={{ background: "white", borderRadius: 14, border: "1px solid #e5e7eb", overflow: "hidden" }}>
+              <div style={{ background: "white", borderRadius: 14, border: "1px solid var(--mm-border, #e5e7eb)", overflow: "hidden" }}>
                 <div style={{ padding: "18px 24px 0", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                  <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 600, color: "#0d1117" }}>Webinar Schedule</h2>
+                  <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 600, color: "var(--mm-ink, #0d1117)" }}>Webinar Schedule</h2>
                   <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                     {(["all", "upcoming", "completed", "live"] as const).map((f) => (
                       <button key={f} className={`wm-filter-pill ${filter === f ? "active" : ""}`} onClick={() => { setFilter(f); setCurrentPage(1); }}>
                         {f.charAt(0).toUpperCase() + f.slice(1)}
                       </button>
                     ))}
-                    <div style={{ width: 1, height: 20, background: "#e5e7eb", margin: "0 4px" }} />
+                    <div style={{ width: 1, height: 20, background: "var(--mm-track, #e5e7eb)", margin: "0 4px" }} />
                     <button className="wm-icon-btn"><FilterIcon /></button>
                     <button className="wm-icon-btn"><MoreIcon /></button>
                   </div>
@@ -591,9 +591,9 @@ export default function WebinarManager() {
 
                 <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 16 }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid #f3f4f6" }}>
+                    <tr style={{ borderBottom: "1px solid var(--mm-border, #f3f4f6)" }}>
                       {["Thumbnail", "Webinar Title", "Date & Time", "Status", "Actions"].map((h) => (
-                        <th key={h} style={{ padding: "8px 24px", textAlign: "left", fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#9ca3af" }}>{h}</th>
+                        <th key={h} style={{ padding: "8px 24px", textAlign: "left", fontSize: 11, fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--mm-muted, #9ca3af)" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -601,22 +601,22 @@ export default function WebinarManager() {
                     {paged.map((w, i) => {
                       const Thumb = thumbMap[w.thumbType];
                       return (
-                        <tr key={w.id} className="wm-row-enter" style={{ borderBottom: "1px solid #f9fafb", animationDelay: `${i * 0.05}s`, cursor: "default" }}
+                        <tr key={w.id} className="wm-row-enter" style={{ borderBottom: "1px solid var(--mm-border, #f9fafb)", animationDelay: `${i * 0.05}s`, cursor: "default" }}
                           onMouseEnter={() => setHoveredRow(w.id)} onMouseLeave={() => setHoveredRow(null)}>
-                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
-                            <div style={{ borderRadius: 7, overflow: "hidden", display: "inline-block", border: "1px solid #f3f4f6" }}><Thumb /></div>
+                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
+                            <div style={{ borderRadius: 7, overflow: "hidden", display: "inline-block", border: "1px solid var(--mm-border, #f3f4f6)" }}><Thumb /></div>
                           </td>
-                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
-                            <p style={{ fontSize: 13.5, fontWeight: 500, color: "#111827" }}>{w.title}</p>
-                            <p style={{ fontSize: 12, color: "#9ca3af", marginTop: 2 }}>Host: {w.host}</p>
+                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
+                            <p style={{ fontSize: 13.5, fontWeight: 500, color: "var(--mm-ink, #111827)" }}>{w.title}</p>
+                            <p style={{ fontSize: 12, color: "var(--mm-muted, #9ca3af)", marginTop: 2 }}>Host: {w.host}</p>
                           </td>
-                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
-                            <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6 }}>{w.date}<br /><span style={{ color: "#9ca3af", fontSize: 12 }}>{w.time}</span></p>
+                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
+                            <p style={{ fontSize: 13, color: "var(--mm-ink, #374151)", lineHeight: 1.6 }}>{w.date}<br /><span style={{ color: "var(--mm-muted, #9ca3af)", fontSize: 12 }}>{w.time}</span></p>
                           </td>
-                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
+                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
                             <StatusBadge status={w.status} />
                           </td>
-                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
+                          <td style={{ padding: "14px 24px", background: hoveredRow === w.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
                             <div style={{ display: "flex", gap: 8 }}>
                               <button className="wm-act-btn" title="Edit" onClick={() => setEditingWebinar(w)}><EditIcon /></button>
                               <button className="wm-act-btn delete" title="Delete" onClick={() => setDeleteTarget(w)}><TrashIcon /></button>
@@ -628,8 +628,8 @@ export default function WebinarManager() {
                   </tbody>
                 </table>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderTop: "1px solid #f3f4f6" }}>
-                  <p style={{ fontSize: 12, color: "#9ca3af" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderTop: "1px solid var(--mm-border, #f3f4f6)" }}>
+                  <p style={{ fontSize: 12, color: "var(--mm-muted, #9ca3af)" }}>
                     Showing {Math.min((currentPage - 1) * 4 + 1, filtered.length)}-{Math.min(currentPage * 4, filtered.length)} of {filtered.length} webinars
                   </p>
                   <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
@@ -657,17 +657,17 @@ export default function WebinarManager() {
           <div className="wm-modal">
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 4 }}>
               <div>
-                <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, color: "#0d1117", marginBottom: 4 }}>Add New Webinar</h2>
-                <p style={{ fontSize: 13, color: "#6b7280" }}>Create a new architectural learning experience.</p>
+                <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 20, fontWeight: 700, color: "var(--mm-ink, #0d1117)", marginBottom: 4 }}>Add New Webinar</h2>
+                <p style={{ fontSize: 13, color: "var(--mm-muted, #6b7280)" }}>Create a new architectural learning experience.</p>
               </div>
-              <button onClick={() => { resetForm(); setShowModal(false); }} style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: 22, lineHeight: 1, marginTop: 2, padding: "0 0 0 8px" }}>×</button>
+              <button onClick={() => { resetForm(); setShowModal(false); }} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--mm-muted, #9ca3af)", fontSize: 22, lineHeight: 1, marginTop: 2, padding: "0 0 0 8px" }}>×</button>
             </div>
             <div style={{ marginTop: 20 }}>
               <label className="wm-field-label">Webinar Thumbnail</label>
               <div className="wm-upload-zone">
                 <UploadIcon />
-                <p style={{ fontSize: 13, color: "#6b7280", margin: "0 0 4px" }}>Drag image or <span style={{ color: BRAND, cursor: "pointer", fontWeight: 500 }}>browse files</span></p>
-                <p style={{ fontSize: 11, color: "#9ca3af", margin: 0 }}>1920×1080px (PNG, JPG) max 5MB</p>
+                <p style={{ fontSize: 13, color: "var(--mm-muted, #6b7280)", margin: "0 0 4px" }}>Drag image or <span style={{ color: BRAND, cursor: "pointer", fontWeight: 500 }}>browse files</span></p>
+                <p style={{ fontSize: 11, color: "var(--mm-muted, #9ca3af)", margin: 0 }}>1920×1080px (PNG, JPG) max 5MB</p>
               </div>
             </div>
             <div style={{ marginTop: 16 }}>
@@ -707,7 +707,7 @@ export default function WebinarManager() {
               </div>
             </div>
             <div style={{ display: "flex", gap: 10, marginTop: 24, justifyContent: "flex-end" }}>
-              <button onClick={() => { resetForm(); setShowModal(false); }} style={{ padding: "9px 20px", borderRadius: 9, border: "1px solid #e5e7eb", background: "white", fontSize: 13, fontWeight: 500, cursor: "pointer", color: "#374151", fontFamily: "'DM Sans', sans-serif" }}>Cancel</button>
+              <button onClick={() => { resetForm(); setShowModal(false); }} style={{ padding: "9px 20px", borderRadius: 9, border: "1px solid var(--mm-border, #e5e7eb)", background: "white", fontSize: 13, fontWeight: 500, cursor: "pointer", color: "var(--mm-ink, #374151)", fontFamily: "'DM Sans', sans-serif" }}>Cancel</button>
               <button className="wm-btn-primary" onClick={handleSave}>Add Webinar</button>
             </div>
           </div>

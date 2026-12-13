@@ -62,7 +62,7 @@ const downloadBtnStyle: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "6px",
-  backgroundColor: "#0d4f35",
+  backgroundColor: "var(--mm-deep, #0d4f35)",
   color: "#fff",
   border: "none",
   borderRadius: "8px",
@@ -79,7 +79,7 @@ function PublicationCard({ pub }: { pub: { id: number; category: string; categor
   return (
     <div
       onClick={() => router.push(`/e-book/${pub.id}`)}
-      style={{ backgroundColor: "#ffffff", borderRadius: "14px", overflow: "hidden", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)", display: "flex", flexDirection: "column", cursor: "pointer", transition: "box-shadow 0.2s, transform 0.2s" }}
+      style={{ backgroundColor: "var(--mm-surface, #ffffff)", borderRadius: "14px", overflow: "hidden", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)", display: "flex", flexDirection: "column", cursor: "pointer", transition: "box-shadow 0.2s, transform 0.2s" }}
       onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 6px 24px rgba(0,0,0,0.12)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(-2px)"; }}
       onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 10px rgba(0,0,0,0.06)"; (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)"; }}
     >
@@ -89,12 +89,12 @@ function PublicationCard({ pub }: { pub: { id: number; category: string; categor
       <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "8px", flex: 1 }}>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "10px", fontWeight: 700, letterSpacing: "0.08em", color: pub.categoryColor, textTransform: "uppercase" }}>{pub.category}</span>
-          <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", color: "#94a3b8" }}>{pub.date}</span>
+          <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>{pub.date}</span>
         </div>
-        <h4 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "15px", lineHeight: "22px", color: "#1e293b" }}>{pub.title}</h4>
-        <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "12.5px", lineHeight: "19px", color: "#64748b", flex: 1 }}>{pub.description}</p>
-        <div style={{ height: "1px", backgroundColor: "#f1f5f9", margin: "4px 0" }} />
-        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: "#1e293b" }}>
+        <h4 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "15px", lineHeight: "22px", color: "var(--mm-ink, #1e293b)" }}>{pub.title}</h4>
+        <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "12.5px", lineHeight: "19px", color: "var(--mm-muted, #64748b)", flex: 1 }}>{pub.description}</p>
+        <div style={{ height: "1px", backgroundColor: "var(--mm-surface-alt, #f1f5f9)", margin: "4px 0" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--mm-ink, #1e293b)" }}>
           {pub.ctaIcon === "download" ? <DownloadIcon /> : <ReadIcon />}
           {pub.ctaLabel}
         </div>
@@ -107,24 +107,24 @@ function Sidebar({ categories }: { categories: { label: string; count: number }[
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
       {/* Categories */}
-      <div style={{ backgroundColor: "#ffffff", borderRadius: "16px", padding: "20px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>
-        <p style={{ margin: "0 0 16px", fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#94a3b8" }}>Categories</p>
+      <div style={{ backgroundColor: "var(--mm-surface, #ffffff)", borderRadius: "16px", padding: "20px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>
+        <p style={{ margin: "0 0 16px", fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--mm-muted, #94a3b8)" }}>Categories</p>
         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
           {categories.map((cat, idx) => (
-            <div key={cat.label} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "10px", backgroundColor: idx === 0 ? "#f0fdf4" : "transparent", cursor: "pointer" }}>
+            <div key={cat.label} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 12px", borderRadius: "10px", backgroundColor: idx === 0 ? "var(--mm-surface-tint, #f0fdf4)" : "transparent", cursor: "pointer" }}>
               <span style={{ flexShrink: 0 }}>{categoryIcon(cat.label)}</span>
-              <span style={{ flex: 1, fontFamily: "var(--font-inter), sans-serif", fontSize: "14px", fontWeight: idx === 0 ? 700 : 500, color: idx === 0 ? "#1e293b" : "#475569" }}>{cat.label}</span>
-              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: idx === 0 ? "#047857" : "#94a3b8", minWidth: "24px", textAlign: "right" }}>{String(cat.count).padStart(2, "0")}</span>
+              <span style={{ flex: 1, fontFamily: "var(--font-inter), sans-serif", fontSize: "14px", fontWeight: idx === 0 ? 700 : 500, color: idx === 0 ? "var(--mm-ink, #1e293b)" : "#475569" }}>{cat.label}</span>
+              <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: idx === 0 ? "var(--mm-brand-strong, #047857)" : "#94a3b8", minWidth: "24px", textAlign: "right" }}>{String(cat.count).padStart(2, "0")}</span>
             </div>
           ))}
         </div>
       </div>
       {/* Popular Tags */}
-      <div style={{ backgroundColor: "#ffffff", borderRadius: "16px", padding: "20px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>
-        <p style={{ margin: "0 0 14px", fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#94a3b8" }}>Popular Tags</p>
+      <div style={{ backgroundColor: "var(--mm-surface, #ffffff)", borderRadius: "16px", padding: "20px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>
+        <p style={{ margin: "0 0 14px", fontFamily: "var(--font-inter), sans-serif", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--mm-muted, #94a3b8)" }}>Popular Tags</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
           {TAGS.map((tag) => (
-            <button key={tag} style={{ backgroundColor: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "9999px", padding: "6px 14px", fontFamily: "var(--font-inter), sans-serif", fontSize: "12.5px", fontWeight: 500, color: "#475569", cursor: "pointer" }}>{tag}</button>
+            <button key={tag} style={{ backgroundColor: "var(--mm-surface-alt, #f8fafc)", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "9999px", padding: "6px 14px", fontFamily: "var(--font-inter), sans-serif", fontSize: "12.5px", fontWeight: 500, color: "var(--mm-text, #475569)", cursor: "pointer" }}>{tag}</button>
           ))}
         </div>
       </div>
@@ -215,7 +215,7 @@ export default function FinancialResources() {
         }
       `}</style>
 
-      <div className={`${inter.className} ${dancing.variable}`} style={{ backgroundColor: "#f5f0e8", minHeight: "100vh" }}>
+      <div className={`${inter.className} ${dancing.variable}`} style={{ backgroundColor: "var(--mm-surface-alt, #f5f0e8)", minHeight: "100vh" }}>
         <div
           className="fr-outer-grid"
           style={{
@@ -235,14 +235,14 @@ export default function FinancialResources() {
             <div style={{ marginBottom: "40px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "14px" }}>
                 <StarIcon />
-                <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 700, color: "#1e293b", letterSpacing: "0.01em" }}>Featured E-Book</span>
+                <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 700, color: "var(--mm-ink, #1e293b)", letterSpacing: "0.01em" }}>Featured E-Book</span>
               </div>
 
               {/* ── Desktop featured card ── */}
               <div
                 className="fr-featured-desktop"
                 onClick={openFlipBook}
-                style={{ backgroundColor: "#ffffff", borderRadius: "16px", padding: "56px 40px", gap: "32px", alignItems: "center", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", border: "1px solid rgba(0,0,0,0.05)", minHeight: "260px", cursor: "pointer" }}
+                style={{ backgroundColor: "var(--mm-surface, #ffffff)", borderRadius: "16px", padding: "56px 40px", gap: "32px", alignItems: "center", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", border: "1px solid rgba(0,0,0,0.05)", minHeight: "260px", cursor: "pointer" }}
               >
                 {/* Book cover image */}
                 <div style={{ width: "160px", minWidth: "160px", height: "240px", borderRadius: "8px", position: "relative", overflow: "hidden", flexShrink: 0 }}>
@@ -252,8 +252,8 @@ export default function FinancialResources() {
 
                 {/* Text + actions */}
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <h3 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "18px", lineHeight: "26px", color: "#1e293b" }}>Navratri Financial Empowerment Flip Book</h3>
-                  <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", lineHeight: "20px", color: "#64748b" }}>A special guide focused on financial empowerment and wealth creation strategies during the festive season. Learn how to align your goals with discipline and prosperity.</p>
+                  <h3 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "18px", lineHeight: "26px", color: "var(--mm-ink, #1e293b)" }}>Navratri Financial Empowerment Flip Book</h3>
+                  <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", lineHeight: "20px", color: "var(--mm-muted, #64748b)" }}>A special guide focused on financial empowerment and wealth creation strategies during the festive season. Learn how to align your goals with discipline and prosperity.</p>
                   <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "4px" }}>
 
                     {/* ✅ Download button — opens PDF and stops card navigation */}
@@ -269,7 +269,7 @@ export default function FinancialResources() {
 
                     <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                       <EyeIcon />
-                      <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "12px", color: "#94a3b8" }}>12.4k Views</span>
+                      <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "12px", color: "var(--mm-muted, #94a3b8)" }}>12.4k Views</span>
                     </div>
                   </div>
                 </div>
@@ -279,15 +279,15 @@ export default function FinancialResources() {
               <div
                 className="fr-featured-mobile"
                 onClick={openFlipBook}
-                style={{ backgroundColor: "#ffffff", borderRadius: "16px", overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", border: "1px solid rgba(0,0,0,0.05)", cursor: "pointer" }}
+                style={{ backgroundColor: "var(--mm-surface, #ffffff)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.07)", border: "1px solid rgba(0,0,0,0.05)", cursor: "pointer" }}
               >
                 <div style={{ width: "100%", height: "220px", position: "relative", overflow: "hidden" }}>
                   <img src={withBase("/navatri.svg")} alt="Navratri Financial Empowerment Flip Book" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   <div style={{ position: "absolute", bottom: "12px", left: "12px", backgroundColor: "#f97316", color: "#fff", fontSize: "8px", fontWeight: 700, letterSpacing: "0.5px", padding: "3px 8px", borderRadius: "4px", fontFamily: "var(--font-inter), sans-serif", textTransform: "uppercase" }}>Special Edition</div>
                 </div>
                 <div style={{ padding: "20px 16px", display: "flex", flexDirection: "column", gap: "10px" }}>
-                  <h3 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "16px", lineHeight: "24px", color: "#1e293b" }}>Navratri Financial Empowerment Flip Book</h3>
-                  <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", lineHeight: "20px", color: "#64748b" }}>A special guide focused on financial empowerment and wealth creation strategies during the festive season. Learn how to align your goals with discipline and prosperity.</p>
+                  <h3 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "16px", lineHeight: "24px", color: "var(--mm-ink, #1e293b)" }}>Navratri Financial Empowerment Flip Book</h3>
+                  <p style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", lineHeight: "20px", color: "var(--mm-muted, #64748b)" }}>A special guide focused on financial empowerment and wealth creation strategies during the festive season. Learn how to align your goals with discipline and prosperity.</p>
                   <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "4px" }}>
 
                     {/* ✅ Download button — opens PDF and stops card navigation */}
@@ -303,7 +303,7 @@ export default function FinancialResources() {
 
                     <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                       <EyeIcon />
-                      <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "12px", color: "#94a3b8" }}>12.4k Views</span>
+                      <span style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: "12px", color: "var(--mm-muted, #94a3b8)" }}>12.4k Views</span>
                     </div>
                   </div>
                 </div>
@@ -318,8 +318,8 @@ export default function FinancialResources() {
             {/* Latest Publications */}
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "20px" }}>
-                <h2 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "20px", color: "#1e293b" }}>Latest Publications</h2>
-                <button style={{ display: "flex", alignItems: "center", gap: "4px", background: "none", border: "none", cursor: "pointer", fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: "#047857" }}>
+                <h2 style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "20px", color: "var(--mm-ink, #1e293b)" }}>Latest Publications</h2>
+                <button style={{ display: "flex", alignItems: "center", gap: "4px", background: "none", border: "none", cursor: "pointer", fontFamily: "var(--font-inter), sans-serif", fontSize: "13px", fontWeight: 600, color: "var(--mm-brand-strong, #047857)" }}>
                   View All <ArrowRight />
                 </button>
               </div>

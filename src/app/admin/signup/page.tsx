@@ -70,7 +70,7 @@ export default function AdminSignupPage() {
       className={inter.className}
       style={{
         minHeight: "100vh",
-        background: "radial-gradient(circle at 80% 10%, #16a34a1c, #f8fff8)",
+        background: "radial-gradient(circle at 80% 10%, #16a34a1c, var(--mm-surface-tint, #f8fff8))",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -81,7 +81,7 @@ export default function AdminSignupPage() {
         style={{
           width: "100%",
           maxWidth: 520,
-          background: "#0b1224",
+          background: "var(--mm-deep, #0b1224)",
           color: "#f8fafc",
           borderRadius: 22,
           boxShadow: "0 24px 80px rgba(0,0,0,0.28)",
@@ -99,7 +99,7 @@ export default function AdminSignupPage() {
           }}
         >
           <div>
-            <p style={{ margin: 0, fontSize: 12, color: "#94a3b8" }}>
+            <p style={{ margin: 0, fontSize: 12, color: "var(--mm-muted, #94a3b8)" }}>
               Internal team access
             </p>
             <h1 style={{ margin: "4px 0 0", fontSize: 22, fontWeight: 700 }}>
@@ -142,7 +142,7 @@ export default function AdminSignupPage() {
                 width: "100%",
                 borderRadius: 12,
                 border: "1px solid rgba(255,255,255,0.12)",
-                background: "#0f172a",
+                background: "var(--mm-deep, #0f172a)",
                 color: "#e2e8f0",
                 padding: "12px 14px",
                 fontSize: 14,
@@ -163,7 +163,7 @@ export default function AdminSignupPage() {
                 width: "100%",
                 borderRadius: 12,
                 border: "1px solid rgba(255,255,255,0.12)",
-                background: "#0f172a",
+                background: "var(--mm-deep, #0f172a)",
                 color: "#e2e8f0",
                 padding: "12px 14px",
                 fontSize: 14,
@@ -181,7 +181,7 @@ export default function AdminSignupPage() {
                 alignItems: "center",
                 borderRadius: 12,
                 border: "1px solid rgba(255,255,255,0.12)",
-                background: "#0f172a",
+                background: "var(--mm-deep, #0f172a)",
                 padding: "4px 10px 4px 14px",
               }}
             >
@@ -206,7 +206,7 @@ export default function AdminSignupPage() {
                 style={{
                   border: "none",
                   background: "transparent",
-                  color: "#94a3b8",
+                  color: "var(--mm-muted, #94a3b8)",
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
@@ -226,7 +226,7 @@ export default function AdminSignupPage() {
               borderRadius: 12,
               border: "none",
               background: loading ? "#16a34a90" : "linear-gradient(135deg,#16a34a,#22c55e)",
-              color: "#0b1224",
+              color: "var(--mm-ink, #0b1224)",
               fontWeight: 700,
               fontSize: 15,
               cursor: loading ? "not-allowed" : "pointer",
@@ -236,11 +236,11 @@ export default function AdminSignupPage() {
             {loading ? "Creating..." : "Create Admin"}
           </button>
 
-          <p style={{ margin: "8px 0 0", color: "#94a3b8", fontSize: 13 }}>
+          <p style={{ margin: "8px 0 0", color: "var(--mm-muted, #94a3b8)", fontSize: 13 }}>
             Already have access?{" "}
             <a
               href={withBase("/admin/signin")}
-              style={{ color: "#34d399", fontWeight: 700, textDecoration: "none" }}
+              style={{ color: "var(--mm-brand-text, #34d399)", fontWeight: 700, textDecoration: "none" }}
             >
               Sign in
             </a>

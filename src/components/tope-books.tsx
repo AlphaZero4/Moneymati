@@ -71,14 +71,14 @@ export default function TopEbooks() {
   };
 
   return (
-    <section style={{ background: "#f5f0e8", padding: "48px 72px 56px", fontFamily: "'Inter', sans-serif" }}>
+    <section style={{ background: "var(--mm-surface-alt, #f5f0e8)", padding: "48px 72px 56px", fontFamily: "'Inter', sans-serif" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
         .ebook-section-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
-        .ebook-section-title { font-size: 28px; font-weight: 800; color: #0d1f0d; margin: 0 0 6px; letter-spacing: -0.5px; }
-        .ebook-section-sub { font-size: 13.5px; color: #888; margin: 0; font-weight: 400; }
-        .ebook-view-all { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: #11803a; text-decoration: none; white-space: nowrap; margin-top: 4px; transition: gap 0.2s ease; }
+        .ebook-section-title { font-size: 28px; font-weight: 800; color: var(--mm-ink, #0d1f0d); margin: 0 0 6px; letter-spacing: -0.5px; }
+        .ebook-section-sub { font-size: 13.5px; color: var(--mm-muted, #888); margin: 0; font-weight: 400; }
+        .ebook-view-all { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--mm-brand-strong, #11803a); text-decoration: none; white-space: nowrap; margin-top: 4px; transition: gap 0.2s ease; }
         .ebook-view-all:hover { gap: 10px; }
         .ebook-view-all svg { transition: transform 0.2s ease; }
         .ebook-view-all:hover svg { transform: translateX(3px); }
@@ -86,7 +86,7 @@ export default function TopEbooks() {
         .ebook-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
         .ebook-card {
-          background: #fff;
+          background: var(--mm-surface, #fff);
           border-radius: 16px;
           overflow: hidden;
           box-shadow: 0 2px 12px rgba(0,0,0,0.06);
@@ -145,11 +145,11 @@ export default function TopEbooks() {
           transition: background 0.15s ease, transform 0.15s ease;
           backdrop-filter: blur(4px);
         }
-        .ebook-wishlist-btn:hover { background: #fff; transform: scale(1.1); }
+        .ebook-wishlist-btn:hover { background: var(--mm-surface, #fff); transform: scale(1.1); }
         .ebook-wishlist-btn.active svg path { fill: #e05a2b; stroke: #e05a2b; }
 
         .ebook-info { padding: 16px 18px 18px; }
-        .ebook-title { font-size: 14.5px; font-weight: 700; color: #0d1f0d; margin: 0 0 12px; line-height: 1.45; }
+        .ebook-title { font-size: 14.5px; font-weight: 700; color: var(--mm-ink, #0d1f0d); margin: 0 0 12px; line-height: 1.45; }
 
         .ebook-download-btn {
           display: inline-flex;
@@ -160,7 +160,7 @@ export default function TopEbooks() {
           border: none;
           font-size: 13px;
           font-weight: 600;
-          color: #11803a;
+          color: var(--mm-brand-strong, #11803a);
           cursor: pointer;
           font-family: 'Inter', sans-serif;
           transition: gap 0.15s ease;

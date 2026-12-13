@@ -47,7 +47,7 @@ export default function WhyMoneyMati() {
     <section
       className={inter.className}
       style={{
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         padding: "48px 48px 64px",
       }}
     >
@@ -115,7 +115,7 @@ export default function WhyMoneyMati() {
             fontWeight: 700,
             fontSize: "22px",
             lineHeight: "30px",
-            color: "#0e3d27",
+            color: "var(--mm-ink, #0e3d27)",
             textAlign: "center",
           }}
         >
@@ -156,7 +156,7 @@ export default function WhyMoneyMati() {
                     fontWeight: 700,
                     fontSize: "15px",
                     lineHeight: "22px",
-                    color: "#0e3d27",
+                    color: "var(--mm-ink, #0e3d27)",
                   }}
                 >
                   {feature.title}

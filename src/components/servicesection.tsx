@@ -23,7 +23,7 @@ const services = [
 
 export default function ServicesSection() {
   return (
-    <section className="w-full bg-[#f5f0e8] py-20 px-8 flex flex-col items-center relative overflow-hidden">
+    <section className="w-full bg-[var(--mm-surface-alt,#f5f0e8)] py-20 px-8 flex flex-col items-center relative overflow-hidden">
 
       <style>{`
         @media (max-width: 767px) {
@@ -60,7 +60,7 @@ export default function ServicesSection() {
 
       {/* Heading */}
       <div className="text-center max-w-xl mb-12 relative z-10">
-        <h2 className="text-3xl font-bold text-[#1a3a2a] leading-snug mb-4">
+        <h2 className="text-3xl font-bold text-[var(--mm-ink,#1a3a2a)] leading-snug mb-4">
           Everything You Need to Master Your Money
         </h2>
         <p className="text-sm text-gray-500 leading-relaxed">
@@ -77,12 +77,12 @@ export default function ServicesSection() {
             className="bg-white rounded-2xl p-6 flex flex-col gap-4 shadow-sm min-h-64"
           >
             {/* Icon */}
-            <div className="bg-[#1a3a2a] p-3 rounded-xl w-fit">
+            <div className="bg-[var(--mm-deep,#1a3a2a)] p-3 rounded-xl w-fit">
               <Icon className="text-white w-5 h-5" />
             </div>
 
             {/* Text */}
-            <h3 className="text-sm font-bold text-[#1a3a2a] leading-snug">
+            <h3 className="text-sm font-bold text-[var(--mm-ink,#1a3a2a)] leading-snug">
               {title}
             </h3>
             <p className="text-xs text-gray-500 leading-relaxed flex-1">
@@ -92,7 +92,7 @@ export default function ServicesSection() {
             {/* Link */}
             <a
               href="#"
-              className="text-xs font-semibold text-[#1a3a2a] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[var(--mm-ink,#1a3a2a)] hover:underline flex items-center gap-1"
             >
               Learn More →
             </a>

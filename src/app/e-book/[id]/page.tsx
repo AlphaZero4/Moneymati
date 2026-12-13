@@ -25,8 +25,8 @@ export default async function SepEBookPage({ params }: PageProps) {
         <div style={{ minHeight: "60vh", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Inter', sans-serif" }}>
           <div style={{ textAlign: "center" }}>
             <p style={{ fontSize: 48, margin: "0 0 16px" }}>📚</p>
-            <h2 style={{ color: "#064E3B", marginBottom: 8 }}>E-Book not found</h2>
-            <a href={withBase("/e-book")} style={{ color: "#064E3B", fontWeight: 600 }}>← Back to E-Books</a>
+            <h2 style={{ color: "var(--mm-ink, #064E3B)", marginBottom: 8 }}>E-Book not found</h2>
+            <a href={withBase("/e-book")} style={{ color: "var(--mm-ink, #064E3B)", fontWeight: 600 }}>← Back to E-Books</a>
           </div>
         </div>
         <Footer />

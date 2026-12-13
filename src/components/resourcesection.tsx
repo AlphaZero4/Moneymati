@@ -27,7 +27,7 @@ const resources = [
 
 export default function ResourcesSection() {
   return (
-    <section className="w-full bg-[#1a3a2a] py-16 px-8">
+    <section className="w-full bg-[var(--mm-deep,#1a3a2a)] py-16 px-8">
       <style>{`
         @media (max-width: 767px) {
           .resources-header {
@@ -53,7 +53,7 @@ export default function ResourcesSection() {
             Your Knowledge
           </h2>
          <a href={withBase("/Blog")}>
-  <button className="border border-white text-white text-sm px-5 py-2 rounded-full hover:bg-white hover:text-[#1a3a2a] transition-colors mt-2">
+  <button className="border border-white text-white text-sm px-5 py-2 rounded-full hover:bg-white hover:text-[var(--mm-ink,#1a3a2a)] transition-colors mt-2">
     View All Resources
   </button>
 </a>
@@ -82,7 +82,7 @@ export default function ResourcesSection() {
                 <span className="text-[#c9a84c] text-xs font-semibold tracking-widest">
                   {category}
                 </span>
-                <h3 className="text-sm font-bold text-[#1a3a2a] leading-snug">
+                <h3 className="text-sm font-bold text-[var(--mm-ink,#1a3a2a)] leading-snug">
                   {title}
                 </h3>
                 <p className="text-xs text-gray-500 leading-relaxed">

@@ -39,7 +39,7 @@ export default function ValuesSection() {
   ];
 
   return (
-    <section className="w-full bg-[#f5f0e8] py-20 px-8 flex flex-col items-center relative overflow-hidden">
+    <section className="w-full bg-[var(--mm-surface-alt,#f5f0e8)] py-20 px-8 flex flex-col items-center relative overflow-hidden">
       <style>{`
         .values-grid {
           display: grid;
@@ -70,10 +70,10 @@ export default function ValuesSection() {
 
       {/* Heading */}
       <div className="text-center mb-4 relative z-10">
-        <h2 className="text-3xl font-bold text-[#1a3a2a]">
+        <h2 className="text-3xl font-bold text-[var(--mm-ink,#1a3a2a)]">
           What Drives Money Mati
         </h2>
-        <div className="w-12 h-1 bg-[#10B981] mx-auto mt-3 rounded-full" />
+        <div className="w-12 h-1 bg-[var(--mm-brand,#10B981)] mx-auto mt-3 rounded-full" />
       </div>
 
       {/* Cards */}
@@ -83,10 +83,10 @@ export default function ValuesSection() {
             key={title}
             className="bg-white rounded-2xl p-6 flex flex-col items-center text-center gap-4 shadow-sm"
           >
-            <div className="bg-[#ECFDF5] p-3 rounded-xl w-fit flex items-center justify-center">
+            <div className="bg-[var(--mm-surface-tint,#ECFDF5)] p-3 rounded-xl w-fit flex items-center justify-center">
               {icon}
             </div>
-            <h3 className="text-sm font-bold text-[#1a3a2a]">{title}</h3>
+            <h3 className="text-sm font-bold text-[var(--mm-ink,#1a3a2a)]">{title}</h3>
             <p className="text-xs text-gray-500 leading-relaxed">{description}</p>
           </div>
         ))}

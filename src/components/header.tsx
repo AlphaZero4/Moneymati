@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { Inria_Serif, DM_Sans } from "@/lib/google-fonts";
 import { authClient } from "@/app/lib/auth-client";
+import ThemeSwitcher from "@/components/theme-switcher";
 
 const inriaSerif = Inria_Serif({ subsets: ["latin"], weight: ["300", "700"], variable: "--font-inria" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
@@ -55,7 +56,7 @@ const DRAWER_STYLES = `
     position: fixed;
     top: 0; right: 0; bottom: 0;
     width: min(80vw, 300px);
-    background: #0f261b;
+    background: var(--mm-deep, #0f261b);
     z-index: 9999;
     display: flex;
     flex-direction: column;
@@ -173,7 +174,7 @@ export default function Header() {
 
   /* ── Desktop: Company dropdown ── */
   const companyDropdownEl = mounted && companyOpen ? createPortal(
-    <div id="company-dropdown" style={{ position: "fixed", top: dropdownPos.top, left: dropdownPos.left, backgroundColor: "#1a3a2a", borderRadius: "12px", padding: "8px 0", minWidth: "180px", boxShadow: "0 8px 32px rgba(0,0,0,0.45)", border: "1px solid rgba(201,168,76,0.25)", zIndex: 99999, animation: "dropFadeIn 0.18s ease both" }}>
+    <div id="company-dropdown" style={{ position: "fixed", top: dropdownPos.top, left: dropdownPos.left, backgroundColor: "var(--mm-deep, #1a3a2a)", borderRadius: "12px", padding: "8px 0", minWidth: "180px", boxShadow: "0 8px 32px rgba(0,0,0,0.45)", border: "1px solid rgba(201,168,76,0.25)", zIndex: 99999, animation: "dropFadeIn 0.18s ease both" }}>
       <style>{`@keyframes dropFadeIn { from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)} }`}</style>
       {companyDropdown.map((item) => (
         <Link key={item.label} href={item.href} onClick={() => setCompanyOpen(false)}
@@ -188,30 +189,30 @@ export default function Header() {
 
   /* ── Desktop: User dropdown ── */
   const userDropdownEl = mounted && userMenuOpen ? createPortal(
-    <div id="user-dropdown" style={{ position: "fixed", top: userMenuPos.top, right: userMenuPos.right, backgroundColor: "#fff", borderRadius: "16px", padding: "0", minWidth: "180px", maxWidth: "360px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)", border: "1px solid #e5e5e5", zIndex: 99999, animation: "dropFadeIn 0.18s ease both", overflow: "hidden" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderBottom: "1.5px solid #e5e5e5", background: "#fff" }}>
+    <div id="user-dropdown" style={{ position: "fixed", top: userMenuPos.top, right: userMenuPos.right, backgroundColor: "var(--mm-surface, #fff)", borderRadius: "16px", padding: "0", minWidth: "180px", maxWidth: "360px", boxShadow: "0 8px 32px rgba(0,0,0,0.18)", border: "1px solid var(--mm-border, #e5e5e5)", zIndex: 99999, animation: "dropFadeIn 0.18s ease both", overflow: "hidden" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 16px", borderBottom: "1.5px solid var(--mm-border, #e5e5e5)", background: "var(--mm-surface, #fff)" }}>
         <div style={{ width: 44, height: 44, borderRadius: "50%", border: "2.5px dashed #c9a84c", padding: "2px", flexShrink: 0 }}>
           <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden", background: "#c9a84c", display: "flex", alignItems: "center", justifyContent: "center" }}>
             {authUser?.avatarSrc
               ? <img src={authUser.avatarSrc} alt={authUser?.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-              : <span style={{ fontWeight: 700, fontSize: "16px", color: "#1B3226", fontFamily: "var(--font-dm-sans), sans-serif" }}>{authUser?.name?.charAt(0).toUpperCase()}</span>
+              : <span style={{ fontWeight: 700, fontSize: "16px", color: "var(--mm-ink, #1B3226)", fontFamily: "var(--font-dm-sans), sans-serif" }}>{authUser?.name?.charAt(0).toUpperCase()}</span>
             }
           </div>
         </div>
-        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "15px", color: "#111", flex: 1 }}>{authUser?.name}</span>
-        <button onClick={() => setUserMenuOpen(false)} style={{ background: "#222", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "15px", color: "var(--mm-ink, #111)", flex: 1 }}>{authUser?.name}</span>
+        <button onClick={() => setUserMenuOpen(false)} style={{ background: "var(--mm-deep, #222)", border: "none", borderRadius: "50%", width: 22, height: 22, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1 1l8 8M9 1L1 9" stroke="#fff" strokeWidth="1.8" strokeLinecap="round"/></svg>
         </button>
       </div>
       <Link href="/profile" onClick={() => setUserMenuOpen(false)}
-        style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", textDecoration: "none", borderBottom: "1px solid #f0f0f0", transition: "background 0.15s" }}
-        onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background="#f8f8f8"; }}
+        style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", textDecoration: "none", borderBottom: "1px solid var(--mm-border, #f0f0f0)", transition: "background 0.15s" }}
+        onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.background="var(--mm-surface-alt, #f8f8f8)"; }}
         onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.background="transparent"; }}
       >
-        <div style={{ width: 32, height: 32, borderRadius: "50%", background: "#f0f0f0", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ width: 32, height: 32, borderRadius: "50%", background: "var(--mm-surface-alt, #f0f0f0)", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
-        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 500, fontSize: "14px", color: "#222" }}>My Profile</span>
+        <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 500, fontSize: "14px", color: "var(--mm-ink, #222)" }}>My Profile</span>
       </Link>
       <Link href="#" onClick={handleLogout}
         style={{ display: "flex", alignItems: "center", gap: "12px", padding: "14px 18px", textDecoration: "none", transition: "background 0.15s" }}
@@ -285,7 +286,7 @@ export default function Header() {
                   <div style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", background: "#c9a84c", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     {authUser.avatarSrc
                       ? <img src={authUser.avatarSrc} alt={authUser.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                      : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "#1B3226" }}>{authUser.name.charAt(0).toUpperCase()}</span>
+                      : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "var(--mm-ink, #1B3226)" }}>{authUser.name.charAt(0).toUpperCase()}</span>
                     }
                   </div>
                   <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 600, fontSize: "14px", color: "#fff", flex: 1 }}>{authUser.name}</span>
@@ -316,7 +317,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`w-full bg-[#122B1F] px-4 py-3 md:px-8 flex items-center justify-between md:grid md:[grid-template-columns:1fr_auto_1fr] ${inriaSerif.variable} ${dmSans.variable}`}
+        className={`w-full bg-[var(--mm-deep,#122B1F)] px-4 py-3 md:px-8 flex items-center justify-between md:grid md:[grid-template-columns:1fr_auto_1fr] ${inriaSerif.variable} ${dmSans.variable}`}
         style={{ position: "relative", zIndex: 50 }}
       >
         {/* Logo */}
@@ -358,6 +359,7 @@ export default function Header() {
 
         {/* Desktop right: auth */}
         <div className="hidden md:flex" style={{ alignItems: "center", gap: "12px", justifyContent: "flex-end" }}>
+          <ThemeSwitcher />
           {authUser ? (
             <button ref={userBtnRef} onClick={(e) => handleUserMenuClick(e, userBtnRef)}
               style={{ background: "transparent", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "10px", padding: "4px 8px", borderRadius: "9999px", transition: "background 0.2s" }}
@@ -368,7 +370,7 @@ export default function Header() {
               <div style={{ width: 36, height: 36, borderRadius: "50%", overflow: "hidden", background: "#c9a84c", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                 {authUser.avatarSrc
                   ? <img src={authUser.avatarSrc} alt={authUser.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                  : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "#1B3226" }}>{authUser.name.charAt(0).toUpperCase()}</span>
+                  : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "var(--mm-ink, #1B3226)" }}>{authUser.name.charAt(0).toUpperCase()}</span>
                 }
               </div>
               <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.75)", display: "inline-block", transition: "transform 0.2s", transform: userMenuOpen ? "rotate(180deg)" : "rotate(0deg)" }}>▾</span>
@@ -402,10 +404,11 @@ export default function Header() {
               style={{ width: 34, height: 34, borderRadius: "9999px", border: "2px solid #c9a84c", overflow: "hidden", background: "#c9a84c", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0, padding: 0 }}>
               {authUser.avatarSrc
                 ? <img src={authUser.avatarSrc} alt={authUser.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "#1B3226" }}>{authUser.name.charAt(0).toUpperCase()}</span>
+                : <span style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontWeight: 700, fontSize: "14px", color: "var(--mm-ink, #1B3226)" }}>{authUser.name.charAt(0).toUpperCase()}</span>
               }
             </button>
           )}
+          <ThemeSwitcher />
           {/* Hamburger — opens RIGHT-side drawer */}
           <button type="button" aria-label="Open menu" aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(true)}
             style={{ width: 34, height: 34, borderRadius: "6px", background: "transparent", border: "none", color: "#ffffff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>

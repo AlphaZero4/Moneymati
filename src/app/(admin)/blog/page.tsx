@@ -32,7 +32,7 @@ export default function NewBlogPost() {
     fontSize: "10px",
     fontWeight: 600,
     letterSpacing: "0.08em",
-    color: "#64748b",
+    color: "var(--mm-muted, #64748b)",
     marginBottom: "8px",
     display: "block",
   } as React.CSSProperties;
@@ -81,50 +81,50 @@ export default function NewBlogPost() {
 
         .input-base {
           width: 100%;
-          border: 1px solid #e2e8f0;
+          border: 1px solid var(--mm-border, #e2e8f0);
           border-radius: 8px;
           padding: 10px 14px;
           font-family: 'DM Sans', sans-serif;
           font-size: 13px;
-          color: #1a3a22;
-          background: #ffffff;
+          color: var(--mm-ink, #1a3a22);
+          background: var(--mm-surface, #ffffff);
           outline: none;
           transition: border-color 0.15s;
         }
         .input-base:focus { border-color: #0e3d27; }
-        .input-base::placeholder { color: #94a3b8; }
+        .input-base::placeholder { color: var(--mm-muted, #94a3b8); }
         textarea.input-base { resize: none; }
 
         .toolbar-btn {
           width: 28px; height: 28px;
           display: flex; align-items: center; justify-content: center;
           border-radius: 6px; cursor: pointer; border: none;
-          background: transparent; color: #475569;
+          background: transparent; color: var(--mm-text, #475569);
           font-size: 13px; font-weight: 700;
           font-family: 'DM Sans', sans-serif;
           transition: background 0.12s;
         }
-        .toolbar-btn:hover { background: #e8f0ea; color: #0e3d27; }
+        .toolbar-btn:hover { background: var(--mm-surface-tint, #e8f0ea); color: var(--mm-ink, #0e3d27); }
 
         .breadcrumb-link {
-          font-size: 13px; color: #64748b; cursor: pointer;
+          font-size: 13px; color: var(--mm-muted, #64748b); cursor: pointer;
           text-decoration: none; transition: color 0.12s;
         }
-        .breadcrumb-link:hover { color: #0e3d27; }
+        .breadcrumb-link:hover { color: var(--mm-ink, #0e3d27); }
 
         .btn-save {
           height: 36px; padding: 0 14px;
-          background: #f1f5f9; border: 1px solid #e2e8f0;
+          background: var(--mm-surface-alt, #f1f5f9); border: 1px solid var(--mm-border, #e2e8f0);
           border-radius: 8px; font-family: 'DM Sans', sans-serif;
-          font-size: 13px; font-weight: 600; color: #1a3a22;
+          font-size: 13px; font-weight: 600; color: var(--mm-ink, #1a3a22);
           cursor: pointer; transition: background 0.15s;
           white-space: nowrap;
         }
-        .btn-save:hover { background: #e2e8f0; }
+        .btn-save:hover { background: var(--mm-track, #e2e8f0); }
 
         .btn-publish {
           height: 36px; padding: 0 14px;
-          background: #0e3d27; border: none;
+          background: var(--mm-deep, #0e3d27); border: none;
           border-radius: 8px; font-family: 'DM Sans', sans-serif;
           font-size: 13px; font-weight: 600; color: #ffffff;
           cursor: pointer; transition: opacity 0.15s;
@@ -136,15 +136,15 @@ export default function NewBlogPost() {
           height: 36px; padding: 0 14px;
           background: transparent; border: none;
           font-family: 'DM Sans', sans-serif;
-          font-size: 13px; font-weight: 500; color: #475569;
+          font-size: 13px; font-weight: 500; color: var(--mm-text, #475569);
           cursor: pointer; transition: color 0.15s;
           white-space: nowrap;
         }
-        .btn-preview:hover { color: #0e3d27; }
+        .btn-preview:hover { color: var(--mm-ink, #0e3d27); }
 
         .tag {
           display: inline-flex; align-items: center; gap: 5px;
-          background: #dcfce7; color: #166534;
+          background: var(--mm-surface-tint, #dcfce7); color: var(--mm-brand-strong, #166534);
           font-size: 11px; font-weight: 600;
           padding: 3px 8px; border-radius: 99px;
         }
@@ -156,16 +156,16 @@ export default function NewBlogPost() {
         }
 
         .drop-zone {
-          border: 1.5px dashed #cbd5e1;
+          border: 1.5px dashed var(--mm-border, #cbd5e1);
           border-radius: 10px;
-          background: #f8fafc;
+          background: var(--mm-surface-alt, #f8fafc);
           display: flex; flex-direction: column;
           align-items: center; justify-content: center;
           gap: 8px; padding: 28px 20px;
           cursor: pointer; transition: border-color 0.15s, background 0.15s;
         }
         .drop-zone:hover, .drop-zone.dragging {
-          border-color: #0e3d27; background: #f0fdf4;
+          border-color: #0e3d27; background: var(--mm-surface-tint, #f0fdf4);
         }
 
         select.input-base {
@@ -178,7 +178,7 @@ export default function NewBlogPost() {
 
         .sidebar-right::-webkit-scrollbar { width: 4px; }
         .sidebar-right::-webkit-scrollbar-track { background: transparent; }
-        .sidebar-right::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 99px; }
+        .sidebar-right::-webkit-scrollbar-thumb { background: var(--mm-track, #e2e8f0); border-radius: 99px; }
 
         /* Mobile sidebar overlay */
         .mobile-sidebar-overlay {
@@ -193,7 +193,7 @@ export default function NewBlogPost() {
           position: fixed;
           top: 0; right: 0; bottom: 0;
           width: min(340px, 92vw);
-          background: #fff;
+          background: var(--mm-surface, #fff);
           z-index: 50;
           overflow-y: auto;
           padding: 20px 18px;
@@ -216,7 +216,7 @@ export default function NewBlogPost() {
           position: fixed;
           top: 0; left: 0; bottom: 0;
           width: min(260px, 80vw);
-          background: #fff;
+          background: var(--mm-surface, #fff);
           z-index: 50;
           transform: translateX(-100%);
           transition: transform 0.25s ease;
@@ -254,8 +254,8 @@ export default function NewBlogPost() {
 
         .mobile-topbar {
           height: 52px;
-          background: #ffffff;
-          border-bottom: 1px solid #e8ede9;
+          background: var(--mm-surface, #ffffff);
+          border-bottom: 1px solid var(--mm-border, #e8ede9);
           display: none;
           align-items: center;
           justify-content: space-between;
@@ -268,8 +268,8 @@ export default function NewBlogPost() {
           align-items: center;
           gap: 6px;
           padding: 10px 14px;
-          background: #ffffff;
-          border-top: 1px solid #e8ede9;
+          background: var(--mm-surface, #ffffff);
+          border-top: 1px solid var(--mm-border, #e8ede9);
           flex-shrink: 0;
         }
 
@@ -279,10 +279,10 @@ export default function NewBlogPost() {
           justify-content: center;
           width: 32px; height: 32px;
           border-radius: 8px;
-          border: 1px solid #e2e8f0;
-          background: #f8fafc;
+          border: 1px solid var(--mm-border, #e2e8f0);
+          background: var(--mm-surface-alt, #f8fafc);
           cursor: pointer;
-          color: #475569;
+          color: var(--mm-text, #475569);
           flex-shrink: 0;
         }
 
@@ -290,9 +290,9 @@ export default function NewBlogPost() {
           width: 36px; height: 36px;
           display: flex; align-items: center; justify-content: center;
           border-radius: 8px; border: none; background: transparent;
-          cursor: pointer; color: #475569; transition: background 0.12s;
+          cursor: pointer; color: var(--mm-text, #475569); transition: background 0.12s;
         }
-        .icon-btn:hover { background: #f1f5f9; }
+        .icon-btn:hover { background: var(--mm-surface-alt, #f1f5f9); }
       `}</style>
 
       {/* ── Mobile Nav Overlay ── */}
@@ -306,7 +306,7 @@ export default function NewBlogPost() {
       <div className={`mobile-sidebar-panel ${showSidebar ? "open" : ""}`}>
         {/* Close button */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "4px" }}>
-          <span style={{ fontSize: "13px", fontWeight: 700, color: "#1a3a22" }}>Post Settings</span>
+          <span style={{ fontSize: "13px", fontWeight: 700, color: "var(--mm-ink, #1a3a22)" }}>Post Settings</span>
           <button className="icon-btn" onClick={() => setShowSidebar(false)}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
           </button>
@@ -347,22 +347,22 @@ export default function NewBlogPost() {
           <span style={{ ...sectionLabel, marginBottom: "14px" }}>SEO SETTINGS</span>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             <div>
-              <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Title</label>
+              <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Title</label>
               <input type="text" className="input-base" placeholder="SEO optimized title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
             </div>
             <div>
-              <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Description</label>
+              <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Description</label>
               <textarea className="input-base" placeholder="Describe the post for search results..." value={metaDesc} onChange={(e) => setMetaDesc(e.target.value)} style={{ minHeight: "72px", fontSize: "12.5px" }} />
             </div>
             <div>
-              <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>URL Slug</label>
-              <div style={{ display: "flex", alignItems: "center", border: "1px solid #e2e8f0", borderRadius: "8px", overflow: "hidden" }}>
-                <span style={{ padding: "9px 10px", background: "#f8fafc", fontSize: "11px", color: "#94a3b8", borderRight: "1px solid #e2e8f0", whiteSpace: "nowrap", flexShrink: 0 }}>/blog/</span>
+              <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>URL Slug</label>
+              <div style={{ display: "flex", alignItems: "center", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "8px", overflow: "hidden" }}>
+                <span style={{ padding: "9px 10px", background: "var(--mm-surface-alt, #f8fafc)", fontSize: "11px", color: "var(--mm-muted, #94a3b8)", borderRight: "1px solid var(--mm-border, #e2e8f0)", whiteSpace: "nowrap", flexShrink: 0 }}>/blog/</span>
                 <input
                   type="text"
                   value={slug}
                   readOnly
-                  style={{ flex: 1, border: "none", outline: "none", padding: "9px 10px", fontSize: "12px", color: "#1a3a22", fontFamily: "'DM Sans', sans-serif", background: "#ffffff" }}
+                  style={{ flex: 1, border: "none", outline: "none", padding: "9px 10px", fontSize: "12px", color: "var(--mm-ink, #1a3a22)", fontFamily: "'DM Sans', sans-serif", background: "var(--mm-surface, #ffffff)" }}
                 />
               </div>
             </div>
@@ -373,21 +373,21 @@ export default function NewBlogPost() {
         <div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
             <span style={sectionLabel}>REVISIONS</span>
-            <span style={{ fontSize: "11px", fontWeight: 600, color: "#0e3d27", cursor: "pointer" }}>VIEW ALL</span>
+            <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--mm-ink, #0e3d27)", cursor: "pointer" }}>VIEW ALL</span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
             <div style={{ display: "flex", gap: "10px" }}>
-              <div className="revision-dot" style={{ background: "#22c55e" }} />
+              <div className="revision-dot" style={{ background: "var(--mm-brand, #22c55e)" }} />
               <div>
-                <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#1a3a22" }}>Current Version</div>
-                <div style={{ fontSize: "11px", color: "#94a3b8" }}>by Swathi • Today, 10:42 AM</div>
+                <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)" }}>Current Version</div>
+                <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>by Swathi • Today, 10:42 AM</div>
               </div>
             </div>
             <div style={{ display: "flex", gap: "10px" }}>
               <div className="revision-dot" style={{ background: "#cbd5e1" }} />
               <div>
-                <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#1a3a22" }}>Previous Draft</div>
-                <div style={{ fontSize: "11px", color: "#94a3b8" }}>by Swathi • Yesterday, 4:15 PM</div>
+                <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)" }}>Previous Draft</div>
+                <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>by Swathi • Yesterday, 4:15 PM</div>
               </div>
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function NewBlogPost() {
           <button className="icon-btn" onClick={() => setMobileNav(true)}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
           </button>
-          <span style={{ fontSize: "14px", fontWeight: 700, color: "#1a3a22", fontFamily: "'DM Serif Display', serif" }}>moneymati</span>
+          <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--mm-ink, #1a3a22)", fontFamily: "'DM Serif Display', serif" }}>moneymati</span>
           <button className="icon-btn">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" strokeWidth="1.5"/><path d="M9 6v4M9 12v.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
           </button>
@@ -422,8 +422,8 @@ export default function NewBlogPost() {
         <div
           className="breadcrumb-subheader"
           style={{
-            height: "50px", background: "#ffffff",
-            borderBottom: "1px solid #e8ede9",
+            height: "50px", background: "var(--mm-surface, #ffffff)",
+            borderBottom: "1px solid var(--mm-border, #e8ede9)",
             display: "flex", alignItems: "center",
             justifyContent: "space-between",
             padding: "0 24px", flexShrink: 0,
@@ -432,11 +432,11 @@ export default function NewBlogPost() {
           <div style={{ display: "flex", alignItems: "center", gap: "6px", overflow: "hidden" }}>
             <span className="breadcrumb-link" style={{ whiteSpace: "nowrap" }}>Blog</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0 }}><path d="M5 3l4 4-4 4" stroke="#94a3b8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            <span style={{ fontSize: "13px", fontWeight: 600, color: "#1a3a22", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>New Educational Post</span>
+            <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>New Educational Post</span>
           </div>
           {/* Desktop actions */}
           <div className="desktop-subheader-right" style={{ display: "flex", alignItems: "center", gap: "4px", flexShrink: 0 }}>
-            <span style={{ fontSize: "12px", color: "#94a3b8" }}>Last saved: 2 minutes ago</span>
+            <span style={{ fontSize: "12px", color: "var(--mm-muted, #94a3b8)" }}>Last saved: 2 minutes ago</span>
             <button className="btn-preview">Preview</button>
             <button className="btn-save" onClick={() => submitPost(false)} disabled={isSaving}>Save Draft</button>
             <button className="btn-publish" onClick={() => submitPost(true)} disabled={isSaving}>Publish Post</button>
@@ -452,7 +452,7 @@ export default function NewBlogPost() {
         </div>
 
         {/* ── Content area ── */}
-        <div style={{ flex: 1, display: "flex", overflow: "hidden", backgroundColor: "#f1f5f9" }}>
+        <div style={{ flex: 1, display: "flex", overflow: "hidden", backgroundColor: "var(--mm-surface-alt, #f1f5f9)" }}>
 
           {/* ── Left/Main editor ── */}
           <div className="content-padding" style={{ flex: 1, overflowY: "auto", padding: "24px" }}>
@@ -477,8 +477,8 @@ export default function NewBlogPost() {
                 }}
                 style={{
                   fontSize: "20px", fontWeight: 600, border: "none",
-                  borderBottom: "1.5px solid #e2e8f0", borderRadius: 0,
-                  padding: "8px 0", background: "transparent", color: "#94a3b8",
+                  borderBottom: "1.5px solid var(--mm-border, #e2e8f0)", borderRadius: 0,
+                  padding: "8px 0", background: "transparent", color: "var(--mm-muted, #94a3b8)",
                 }}
               />
             </div>
@@ -498,20 +498,20 @@ export default function NewBlogPost() {
                   <path d="M2 20l8-6 6 5 4-3 10 7" stroke="#cbd5e1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                   <path d="M20 2v8M17 5l3-3 3 3" stroke="#94a3b8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                <p style={{ margin: 0, fontSize: "13px", color: "#64748b", textAlign: "center" }}>
+                <p style={{ margin: 0, fontSize: "13px", color: "var(--mm-muted, #64748b)", textAlign: "center" }}>
                   Tap to upload or{" "}
-                  <span style={{ color: "#0e3d27", fontWeight: 600, cursor: "pointer" }}>browse files</span>
+                  <span style={{ color: "var(--mm-ink, #0e3d27)", fontWeight: 600, cursor: "pointer" }}>browse files</span>
                 </p>
-                <p style={{ margin: 0, fontSize: "11px", color: "#94a3b8" }}>Recommended: 1200 × 630px (Max 5MB)</p>
+                <p style={{ margin: 0, fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>Recommended: 1200 × 630px (Max 5MB)</p>
               </div>
             </div>
 
             {/* CONTENT EDITOR */}
             <div style={{ marginBottom: "24px" }}>
               <span style={sectionLabel}>CONTENT EDITOR</span>
-              <div style={{ background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", overflow: "hidden" }}>
+              <div style={{ background: "var(--mm-surface, #ffffff)", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "10px", overflow: "hidden" }}>
                 {/* Toolbar */}
-                <div style={{ display: "flex", alignItems: "center", gap: "2px", padding: "8px 10px", borderBottom: "1px solid #f0f5f1", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "2px", padding: "8px 10px", borderBottom: "1px solid var(--mm-border, #f0f5f1)", flexWrap: "wrap" }}>
                   {[
                     { label: "B", title: "Bold" },
                     { label: "I", title: "Italic", style: { fontStyle: "italic" } },
@@ -524,7 +524,7 @@ export default function NewBlogPost() {
                   <button className="toolbar-btn" title="Link">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 8.5a3.5 3.5 0 005 0l2-2a3.5 3.5 0 00-5-5L6 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/><path d="M8.5 5.5a3.5 3.5 0 00-5 0L1.5 7.5a3.5 3.5 0 005 5L8 11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>
                   </button>
-                  <div style={{ width: "1px", height: "18px", background: "#e2e8f0", margin: "0 2px" }} />
+                  <div style={{ width: "1px", height: "18px", background: "var(--mm-track, #e2e8f0)", margin: "0 2px" }} />
                   <button className="toolbar-btn" title="H1" style={{ fontSize: "11px", fontWeight: 700, width: "auto", padding: "0 6px" }}>H1</button>
                   <button className="toolbar-btn" title="H2" style={{ fontSize: "11px", fontWeight: 700, width: "auto", padding: "0 6px" }}>H2</button>
                   <button className="toolbar-btn" title="Quote" style={{ fontSize: "15px", fontWeight: 700 }}>"</button>
@@ -564,8 +564,8 @@ export default function NewBlogPost() {
             className="desktop-sidebar-right sidebar-right"
             style={{
               width: "350px", flexShrink: 0,
-              background: "#ffffff",
-              borderLeft: "1px solid #e8ede9",
+              background: "var(--mm-surface, #ffffff)",
+              borderLeft: "1px solid var(--mm-border, #e8ede9)",
               overflowY: "auto",
               padding: "20px 18px",
               display: "flex", flexDirection: "column", gap: "22px",
@@ -606,22 +606,22 @@ export default function NewBlogPost() {
               <span style={{ ...sectionLabel, marginBottom: "14px" }}>SEO SETTINGS</span>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div>
-                  <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Title</label>
+                  <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Title</label>
                   <input type="text" className="input-base" placeholder="SEO optimized title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} />
                 </div>
                 <div>
-                  <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Description</label>
+                  <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>Meta Description</label>
                   <textarea className="input-base" placeholder="Describe the post for search results..." value={metaDesc} onChange={(e) => setMetaDesc(e.target.value)} style={{ minHeight: "72px", fontSize: "12.5px" }} />
                 </div>
                 <div>
-                  <label style={{ fontSize: "11.5px", color: "#64748b", fontWeight: 500, display: "block", marginBottom: "5px" }}>URL Slug</label>
-                  <div style={{ display: "flex", alignItems: "center", border: "1px solid #e2e8f0", borderRadius: "8px", overflow: "hidden" }}>
-                    <span style={{ padding: "9px 10px", background: "#f8fafc", fontSize: "11px", color: "#94a3b8", borderRight: "1px solid #e2e8f0", whiteSpace: "nowrap", flexShrink: 0 }}>moneymati.com/blog/</span>
+                  <label style={{ fontSize: "11.5px", color: "var(--mm-muted, #64748b)", fontWeight: 500, display: "block", marginBottom: "5px" }}>URL Slug</label>
+                  <div style={{ display: "flex", alignItems: "center", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "8px", overflow: "hidden" }}>
+                    <span style={{ padding: "9px 10px", background: "var(--mm-surface-alt, #f8fafc)", fontSize: "11px", color: "var(--mm-muted, #94a3b8)", borderRight: "1px solid var(--mm-border, #e2e8f0)", whiteSpace: "nowrap", flexShrink: 0 }}>moneymati.com/blog/</span>
                 <input
                   type="text"
                   value={slug}
                   readOnly
-                  style={{ flex: 1, border: "none", outline: "none", padding: "9px 10px", fontSize: "12px", color: "#1a3a22", fontFamily: "'DM Sans', sans-serif", background: "#ffffff" }}
+                  style={{ flex: 1, border: "none", outline: "none", padding: "9px 10px", fontSize: "12px", color: "var(--mm-ink, #1a3a22)", fontFamily: "'DM Sans', sans-serif", background: "var(--mm-surface, #ffffff)" }}
                 />
                   </div>
                 </div>
@@ -632,21 +632,21 @@ export default function NewBlogPost() {
             <div>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "12px" }}>
                 <span style={sectionLabel}>REVISIONS</span>
-                <span style={{ fontSize: "11px", fontWeight: 600, color: "#0e3d27", cursor: "pointer" }}>VIEW ALL</span>
+                <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--mm-ink, #0e3d27)", cursor: "pointer" }}>VIEW ALL</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <div style={{ display: "flex", gap: "10px" }}>
-                  <div className="revision-dot" style={{ background: "#22c55e" }} />
+                  <div className="revision-dot" style={{ background: "var(--mm-brand, #22c55e)" }} />
                   <div>
-                    <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#1a3a22" }}>Current Version</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>by Swathi • Today, 10:42 AM</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)" }}>Current Version</div>
+                    <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>by Swathi • Today, 10:42 AM</div>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: "10px" }}>
                   <div className="revision-dot" style={{ background: "#cbd5e1" }} />
                   <div>
-                    <div style={{ fontSize: "12.5px", fontWeight: 600, color: "#1a3a22" }}>Previous Draft</div>
-                    <div style={{ fontSize: "11px", color: "#94a3b8" }}>by Swathi • Yesterday, 4:15 PM</div>
+                    <div style={{ fontSize: "12.5px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)" }}>Previous Draft</div>
+                    <div style={{ fontSize: "11px", color: "var(--mm-muted, #94a3b8)" }}>by Swathi • Yesterday, 4:15 PM</div>
                   </div>
                 </div>
               </div>
@@ -656,7 +656,7 @@ export default function NewBlogPost() {
 
         {/* ── Mobile Bottom Action Bar ── */}
         <div className="mobile-action-bar">
-          <button className="btn-preview" style={{ flex: 1, height: "40px", border: "1px solid #e2e8f0", borderRadius: "8px", background: "#f8fafc" }}>Preview</button>
+          <button className="btn-preview" style={{ flex: 1, height: "40px", border: "1px solid var(--mm-border, #e2e8f0)", borderRadius: "8px", background: "var(--mm-surface-alt, #f8fafc)" }}>Preview</button>
           <button className="btn-save" style={{ flex: 1, height: "40px" }} onClick={() => submitPost(false)} disabled={isSaving}>Save Draft</button>
           <button className="btn-publish" style={{ flex: 1, height: "40px" }} onClick={() => submitPost(true)} disabled={isSaving}>Publish</button>
         </div>

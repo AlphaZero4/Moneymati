@@ -59,7 +59,7 @@ export default function FourSteps() {
     <section
       className={`${dancingScript.variable} ${playfairDisplay.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#F8F6F1",
+        backgroundColor: "var(--mm-surface-alt, #F8F6F1)",
         padding: "80px 24px",
         fontFamily: "var(--font-dm-sans), sans-serif",
       }}
@@ -121,7 +121,7 @@ export default function FourSteps() {
         <h2
           style={{
             fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
-            color: "#1a2e1a",
+            color: "var(--mm-ink, #1a2e1a)",
             marginBottom: "12px",
             lineHeight: 1.3,
           }}
@@ -142,7 +142,7 @@ export default function FourSteps() {
         </h2>
         <p
           style={{
-            color: "#6b7c6b",
+            color: "var(--mm-muted, #6b7c6b)",
             fontSize: "0.95rem",
             fontFamily: "var(--font-dm-sans), sans-serif",
           }}
@@ -190,7 +190,7 @@ export default function FourSteps() {
                   width: "72px",
                   height: "72px",
                   borderRadius: "50%",
-                  backgroundColor: "#e8e5de",
+                  backgroundColor: "var(--mm-track, #e8e5de)",
                   border: "none",
                   boxShadow: step.active
                     ? "0 0 0 4px #f5f3ee, 0 4px 20px rgba(45,90,61,0.18)"
@@ -198,7 +198,7 @@ export default function FourSteps() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#2d5a3d",
+                  color: "var(--mm-text, #2d5a3d)",
                   marginBottom: "20px",
                   flexShrink: 0,
                 }}
@@ -213,7 +213,7 @@ export default function FourSteps() {
                     fontFamily: "var(--font-playfair), serif",
                     fontWeight: 700,
                     fontSize: "0.95rem",
-                    color: "#1a2e1a",
+                    color: "var(--mm-ink, #1a2e1a)",
                     marginBottom: "10px",
                   }}
                 >
@@ -225,7 +225,7 @@ export default function FourSteps() {
                   style={{
                     fontFamily: "var(--font-dm-sans), sans-serif",
                     fontSize: "0.82rem",
-                    color: "#6b7c6b",
+                    color: "var(--mm-muted, #6b7c6b)",
                     lineHeight: 1.6,
                     maxWidth: "160px",
                     display: "-webkit-box",

@@ -71,7 +71,7 @@ function StatusButton({
     return (
       <button
         disabled
-        className="bg-[#f5f0e8] text-[#1a3a2a] text-xs font-semibold px-5 py-2 rounded-full w-fit cursor-not-allowed opacity-90"
+        className="bg-[var(--mm-surface-alt,#f5f0e8)] text-[var(--mm-ink,#1a3a2a)] text-xs font-semibold px-5 py-2 rounded-full w-fit cursor-not-allowed opacity-90"
       >
         Completed
       </button>
@@ -84,7 +84,7 @@ function StatusButton({
         href={withBase(link || "#")}
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-[#4CAF50] text-white text-xs font-semibold px-5 py-2 rounded-full w-fit hover:bg-[#43a047] transition-colors inline-block"
+        className="bg-[var(--mm-brand,#4CAF50)] text-white text-xs font-semibold px-5 py-2 rounded-full w-fit hover:bg-[var(--mm-brand-hover,#43a047)] transition-colors inline-block"
       >
         Join Now
       </a>
@@ -95,14 +95,14 @@ function StatusButton({
     <div className="flex gap-2 flex-wrap">
       <button
         disabled
-        className="bg-[#C6A553] text-[#1a3a2a] text-xs font-semibold px-5 py-2 rounded-full w-fit cursor-default opacity-90"
+        className="bg-[#C6A553] text-[var(--mm-ink,#1a3a2a)] text-xs font-semibold px-5 py-2 rounded-full w-fit cursor-default opacity-90"
       >
         Up-Coming
       </button>
       <button
         type="button"
         onClick={() => onRegister(link)}
-        className="bg-[#4CAF50] text-white text-xs font-semibold px-5 py-2 rounded-full w-fit hover:bg-[#43a047] transition-colors inline-block"
+        className="bg-[var(--mm-brand,#4CAF50)] text-white text-xs font-semibold px-5 py-2 rounded-full w-fit hover:bg-[var(--mm-brand-hover,#43a047)] transition-colors inline-block"
       >
         Register Now
       </button>
@@ -151,7 +151,7 @@ export default function WebinarsSection() {
   }, []);
 
   return (
-    <section className={`${playfair.variable} w-full bg-[#f5f0e8] py-16 px-8`}>
+    <section className={`${playfair.variable} w-full bg-[var(--mm-surface-alt,#f5f0e8)] py-16 px-8`}>
       <style>{`
         @media (max-width: 767px) {
           .webinars-grid {
@@ -162,7 +162,7 @@ export default function WebinarsSection() {
 
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-[#1a3a2a] leading-snug text-center">
+          <h2 className="text-4xl font-bold text-[var(--mm-ink,#1a3a2a)] leading-snug text-center">
             Upcoming Webinars &amp; <br /> Workshops
           </h2>
         </div>
@@ -191,7 +191,7 @@ export default function WebinarsSection() {
                   )}
                 </div>
 
-                <div className="bg-[#1a3a2a] p-5 flex flex-col gap-3 flex-1">
+                <div className="bg-[var(--mm-deep,#1a3a2a)] p-5 flex flex-col gap-3 flex-1">
                   <span className="text-[#C6A553] text-xs">{new Date(date).toDateString()}</span>
                   <h3 className="text-sm font-bold text-white leading-snug">
                     {title}

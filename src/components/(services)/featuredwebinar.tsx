@@ -152,7 +152,7 @@ export default function UpcomingWebinars() {
     <section
       id="featured-webinars"
       className={`${playfair.variable} ${dmSans.variable}`}
-      style={{ backgroundColor: "#f5f3ee", padding: "72px 24px", fontFamily }}
+      style={{ backgroundColor: "var(--mm-surface-alt, #f5f3ee)", padding: "72px 24px", fontFamily }}
     >
       <style>{`
         .uw-wrap { max-width: 1100px; margin: 0 auto; }
@@ -163,14 +163,14 @@ export default function UpcomingWebinars() {
           font-family: '${serifFamily}', Georgia, serif;
           font-size: clamp(1.8rem, 4vw, 2.5rem);
           font-weight: 800;
-          color: #111;
+          color: var(--mm-ink, #111);
           margin: 0 0 12px;
         }
 
         .uw-subtitle {
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.95rem;
-          color: #555;
+          color: var(--mm-text, #555);
           line-height: 1.65;
           max-width: 520px;
           margin: 0 auto 20px;
@@ -178,7 +178,7 @@ export default function UpcomingWebinars() {
 
         .uw-divider {
           width: 48px; height: 3px;
-          background: #22c55e;
+          background: var(--mm-brand, #22c55e);
           border-radius: 2px;
           margin: 0 auto;
         }
@@ -192,7 +192,7 @@ export default function UpcomingWebinars() {
         @media (min-width: 1000px) { .uw-grid { grid-template-columns: repeat(3, 1fr); } }
 
         .uw-card {
-          background: #fff;
+          background: var(--mm-surface, #fff);
           border-radius: 16px;
           overflow: hidden;
           box-shadow: 0 2px 12px rgba(0,0,0,0.07);
@@ -227,7 +227,7 @@ export default function UpcomingWebinars() {
         .uw-tag {
           position: absolute;
           top: 12px; left: 12px;
-          background: #22c55e;
+          background: var(--mm-brand, #22c55e);
           color: #fff;
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.62rem;
@@ -253,7 +253,7 @@ export default function UpcomingWebinars() {
           gap: 6px;
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.76rem;
-          color: #444;
+          color: var(--mm-ink, #444);
           font-weight: 500;
         }
 
@@ -261,7 +261,7 @@ export default function UpcomingWebinars() {
           font-family: '${serifFamily}', Georgia, serif;
           font-size: 1.1rem;
           font-weight: 800;
-          color: #111;
+          color: var(--mm-ink, #111);
           margin: 0;
           line-height: 1.3;
         }
@@ -269,7 +269,7 @@ export default function UpcomingWebinars() {
         .uw-card-desc {
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.83rem;
-          color: #666;
+          color: var(--mm-muted, #666);
           line-height: 1.6;
           margin: 0;
           flex: 1;
@@ -293,14 +293,14 @@ export default function UpcomingWebinars() {
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.85rem;
           font-weight: 700;
-          color: #111;
+          color: var(--mm-ink, #111);
           margin: 0;
           line-height: 1.2;
         }
         .uw-speaker-role {
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.66rem;
-          color: #888;
+          color: var(--mm-muted, #888);
           font-weight: 600;
           letter-spacing: 0.05em;
           text-transform: uppercase;
@@ -312,7 +312,7 @@ export default function UpcomingWebinars() {
           align-items: center;
           justify-content: center;
           gap: 8px;
-          background: #22c55e;
+          background: var(--mm-brand, #22c55e);
           color: #fff;
           font-family: '${fontFamily}', sans-serif;
           font-size: 0.88rem;
@@ -325,7 +325,7 @@ export default function UpcomingWebinars() {
           transition: background 0.2s, transform 0.15s;
           margin-top: 6px;
         }
-        .uw-btn:hover { background: #16a34a; transform: scale(0.98); }
+        .uw-btn:hover { background: var(--mm-brand-hover, #16a34a); transform: scale(0.98); }
       `}</style>
 
       <div className="uw-wrap">

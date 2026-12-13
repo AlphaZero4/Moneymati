@@ -16,8 +16,8 @@ export default function SideNav() {
       style={{
         width: "240px",
         height: "100vh",
-        backgroundColor: "#ffffff",
-        borderRight: "1px solid #e8ede9",
+        backgroundColor: "var(--mm-surface, #ffffff)",
+        borderRight: "1px solid var(--mm-border, #e8ede9)",
         display: "flex",
         flexDirection: "column",
         fontFamily: "'DM Sans', sans-serif",
@@ -36,18 +36,18 @@ export default function SideNav() {
           cursor: pointer;
           font-size: 13.5px;
           font-weight: 500;
-          color: #5a7060;
+          color: var(--mm-muted, #5a7060);
           transition: all 0.15s ease;
           user-select: none;
           margin: 1px 0;
         }
         .nav-item:hover {
-          background: #f0f5f1;
-          color: #1a3a22;
+          background: var(--mm-surface-tint, #f0f5f1);
+          color: var(--mm-ink, #1a3a22);
         }
         .nav-item.active {
-          background: #e8f0ea;
-          color: #1a3a22;
+          background: var(--mm-surface-tint, #e8f0ea);
+          color: var(--mm-ink, #1a3a22);
           font-weight: 600;
         }
         .nav-item .icon {
@@ -62,11 +62,11 @@ export default function SideNav() {
           transition: background 0.15s ease;
         }
         .nav-item.active .icon {
-          background: #0e3d27;
+          background: var(--mm-deep, #0e3d27);
           color: #ffffff;
         }
         .nav-item:hover:not(.active) .icon {
-          background: #d4e6d8;
+          background: var(--mm-track, #d4e6d8);
         }
       `}</style>
 
@@ -77,7 +77,7 @@ export default function SideNav() {
           display: "flex",
           alignItems: "center",
           gap: "10px",
-          borderBottom: "1px solid #f0f5f1",
+          borderBottom: "1px solid var(--mm-border, #f0f5f1)",
           marginBottom: "8px",
         }}
       >
@@ -90,7 +90,7 @@ export default function SideNav() {
           style={{
             fontFamily: "'DM Serif Display', serif",
             fontSize: "17px",
-            color: "#0e3d27",
+            color: "var(--mm-ink, #0e3d27)",
             letterSpacing: "-0.2px",
           }}
         >
@@ -123,7 +123,7 @@ export default function SideNav() {
             fontSize: "10px",
             fontWeight: 600,
             letterSpacing: "0.08em",
-            color: "#9ab09e",
+            color: "var(--mm-muted, #9ab09e)",
             padding: "0 12px",
             marginTop: "20px",
             marginBottom: "4px",
@@ -214,12 +214,12 @@ export default function SideNav() {
       </div>
 
       {/* Settings
-      <div style={{ padding: "12px 8px 20px", borderTop: "1px solid #f0f5f1" }}>
+      <div style={{ padding: "12px 8px 20px", borderTop: "1px solid var(--mm-border, #f0f5f1)" }}>
         <div
           className={`nav-item ${isActive("/dashboard/settings") ? "active" : ""}`}
           onClick={() => router.push("/dashboard/settings")}
         >
-          <span className="icon" style={{ background: "transparent", color: "#5a7060" }}>
+          <span className="icon" style={{ background: "transparent", color: "var(--mm-muted, #5a7060)" }}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <circle cx="8" cy="8" r="2" stroke="currentColor" strokeWidth="1.5" />
               <path
@@ -235,7 +235,7 @@ export default function SideNav() {
       </div>*/}
 
       {/* Logout */}
-      <div style={{ padding: "12px 8px 20px", borderTop: "1px solid #f0f5f1" }}>
+      <div style={{ padding: "12px 8px 20px", borderTop: "1px solid var(--mm-border, #f0f5f1)" }}>
         <div
           className="nav-item"
           onClick={async () => {

@@ -52,7 +52,7 @@ export default function SignupPage() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#f0f4f0",
+        background: "var(--mm-surface-tint, #f0f4f0)",
         display: "flex",
         flexDirection: "column",
         fontFamily: "'Inter', sans-serif",
@@ -69,7 +69,7 @@ export default function SignupPage() {
           width: 512px;
           height: 421.59px;
           border-radius: 9999px;
-          background: #11D462;
+          background: var(--mm-brand, #11D462);
           opacity: 0.10;
           filter: blur(64px);
           top: -80px;
@@ -78,7 +78,7 @@ export default function SignupPage() {
         }
 
         .signup-card {
-          background: #ffffff;
+          background: var(--mm-surface, #ffffff);
           border-radius: 20px;
           padding: 24px 44px 24px;
           width: 100%;
@@ -91,7 +91,7 @@ export default function SignupPage() {
           font-weight: 600;
           letter-spacing: 0.7px;
           text-transform: uppercase;
-          color: #888;
+          color: var(--mm-muted, #888);
           margin-bottom: 7px;
           display: block;
         }
@@ -99,7 +99,7 @@ export default function SignupPage() {
         .input-wrapper {
           display: flex;
           align-items: center;
-          background: #EDF1F0;
+          background: var(--mm-surface-alt, #EDF1F0);
           border-radius: 32px;
           border: 1.5px solid transparent;
           padding: 18px 16px 18px 48px;
@@ -109,8 +109,8 @@ export default function SignupPage() {
           position: relative;
         }
         .input-wrapper:focus-within {
-          border-color: #11D462;
-          background: #EDF1F0;
+          border-color: var(--mm-brand, #11D462);
+          background: var(--mm-surface-alt, #EDF1F0);
         }
         .input-wrapper input {
           flex: 1;
@@ -119,12 +119,12 @@ export default function SignupPage() {
           outline: none;
           font-family: 'Inter', sans-serif;
           font-size: 14px;
-          color: #222;
+          color: var(--mm-ink, #222);
           padding: 0;
         }
         .input-wrapper input::placeholder { color: #bbb; }
         .input-icon {
-          color: #475569;
+          color: var(--mm-text, #475569);
           flex-shrink: 0;
           display: flex;
           align-items: center;
@@ -137,7 +137,7 @@ export default function SignupPage() {
 
         .create-btn {
           width: 100%;
-          background: #0EAF50;
+          background: var(--mm-brand, #0EAF50);
           color: #fff;
           border: none;
           border-radius: 9999px;
@@ -154,7 +154,7 @@ export default function SignupPage() {
           transition: background 0.2s, transform 0.1s;
           letter-spacing: 0.1px;
         }
-        .create-btn:hover:not(:disabled) { background: #0c9a46; transform: translateY(-1px); }
+        .create-btn:hover:not(:disabled) { background: var(--mm-brand-hover, #0c9a46); transform: translateY(-1px); }
         .create-btn:active:not(:disabled) { transform: translateY(0); }
         .create-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -175,10 +175,10 @@ export default function SignupPage() {
           gap: 12px;
           margin: 20px 0;
         }
-        .divider-line { flex: 1; height: 1px; background: #ebebeb; }
+        .divider-line { flex: 1; height: 1px; background: var(--mm-track, #ebebeb); }
         .divider-text {
           font-size: 12px;
-          color: #475569;
+          color: var(--mm-text, #475569);
           font-weight: 700;
           white-space: nowrap;
           letter-spacing: 1.2px;
@@ -200,7 +200,7 @@ export default function SignupPage() {
           font-family: 'Inter', sans-serif;
           font-size: 14px;
           font-weight: 500;
-          color: #333;
+          color: var(--mm-ink, #333);
           transition: opacity 0.2s;
         }
         .social-btn:hover { opacity: 0.7; }
@@ -220,7 +220,7 @@ export default function SignupPage() {
           font-weight: 600;
           letter-spacing: 0.8px;
           text-transform: uppercase;
-          color: #aaa;
+          color: var(--mm-muted, #aaa);
           padding: 0 24px;
           position: relative;
         }
@@ -232,7 +232,7 @@ export default function SignupPage() {
           transform: translateY(-50%);
           width: 1px;
           height: 14px;
-          background: #ddd;
+          background: var(--mm-track, #ddd);
         }
 
         .footer-bar {
@@ -240,17 +240,17 @@ export default function SignupPage() {
           justify-content: space-between;
           align-items: center;
           padding: 14px 40px;
-          border-top: 1px solid #e8e8e8;
-          background: #f8f8f8;
+          border-top: 1px solid var(--mm-border, #e8e8e8);
+          background: var(--mm-surface-alt, #f8f8f8);
         }
         .footer-link {
           font-size: 11px;
-          color: #aaa;
+          color: var(--mm-muted, #aaa);
           text-decoration: none;
           letter-spacing: 0.3px;
           font-weight: 500;
         }
-        .footer-link:hover { color: #555; }
+        .footer-link:hover { color: var(--mm-text, #555); }
 
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(20px); }
@@ -286,10 +286,10 @@ export default function SignupPage() {
         <div className="signup-card">
 
           {/* Heading */}
-          <h1 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: 24, color: "#102218", letterSpacing: "-0.6px", lineHeight: "32px", marginBottom: 6 }}>
+          <h1 style={{ fontFamily: "'Inter', sans-serif", fontWeight: 700, fontSize: 24, color: "var(--mm-ink, #102218)", letterSpacing: "-0.6px", lineHeight: "32px", marginBottom: 6 }}>
             Create Account
           </h1>
-          <p style={{ fontSize: 13.5, color: "#888", marginBottom: 16, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13.5, color: "var(--mm-muted, #888)", marginBottom: 16, lineHeight: 1.5 }}>
             Join the elite circle of sovereign wealth builders.
           </p>
 
@@ -407,9 +407,9 @@ export default function SignupPage() {
           </div>
 
           {/* Login link */}
-          <p style={{ textAlign: "center", fontSize: 13, color: "#888" }}>
+          <p style={{ textAlign: "center", fontSize: 13, color: "var(--mm-muted, #888)" }}>
             Already have an account?{" "}
-            <a href={withBase("/signin")} style={{ color: "#1DB954", fontWeight: 600, textDecoration: "none" }}>Log In</a>
+            <a href={withBase("/signin")} style={{ color: "var(--mm-brand-text, #1DB954)", fontWeight: 600, textDecoration: "none" }}>Log In</a>
           </p>
         </div>
 
@@ -440,7 +440,7 @@ export default function SignupPage() {
 
       {/* Footer bar */}
       <div className="footer-bar">
-        <span style={{ fontSize: 11, color: "#aaa", fontWeight: 500 }}>© 2026 MONEYMATI</span>
+        <span style={{ fontSize: 11, color: "var(--mm-muted, #aaa)", fontWeight: 500 }}>© 2026 MONEYMATI</span>
         <div style={{ display: "flex", gap: 24 }}>
           <a href="#" className="footer-link">PRIVACY POLICY</a>
           <a href="#" className="footer-link">TERMS OF SERVICE</a>

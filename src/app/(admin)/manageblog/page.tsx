@@ -22,8 +22,8 @@ const TABS = ["All Posts", "Published", "Hidden", "Drafts"];
 const POSTS_PER_PAGE = 3;
 
 const statusConfig = {
-  published: { label: "PUBLISHED", color: "#16a34a", bg: "#f0fdf4", dot: "#22c55e" },
-  hidden:    { label: "HIDDEN",    color: "#64748b", bg: "#f1f5f9", dot: "#94a3b8" },
+  published: { label: "PUBLISHED", color: "var(--mm-brand-text, #16a34a)", bg: "#f0fdf4", dot: "#22c55e" },
+  hidden:    { label: "HIDDEN",    color: "var(--mm-muted, #64748b)", bg: "#f1f5f9", dot: "#94a3b8" },
   draft:     { label: "DRAFT",     color: "#b45309", bg: "#fefce8", dot: "#f59e0b" },
 };
 
@@ -169,16 +169,16 @@ export default function ManageBlogs() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
         * { box-sizing: border-box; }
-        .card { background: #ffffff; border-radius: 14px; border: 1px solid #e8ede9; }
+        .card { background: var(--mm-surface, #ffffff); border-radius: 14px; border: 1px solid var(--mm-border, #e8ede9); }
 
         .tab-btn {
           padding: 16px 32px; border-radius: 9999px; border: none;
           font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
-          cursor: pointer; transition: all 0.15s; background: #D6DEDA; color: #3d5a45;
+          cursor: pointer; transition: all 0.15s; background: var(--mm-track, #D6DEDA); color: var(--mm-text, #3d5a45);
           white-space: nowrap; height: 56px; display: inline-flex; align-items: center;
         }
         .tab-btn:hover { background: #c8d4cb; }
-        .tab-btn.active { background: #0e3d27; color: #ffffff; }
+        .tab-btn.active { background: var(--mm-deep, #0e3d27); color: #ffffff; }
 
         .action-icon-btn {
           display: flex; align-items: center; justify-content: center;
@@ -193,11 +193,11 @@ export default function ManageBlogs() {
           grid-template-columns: 1fr 140px 130px 120px 110px;
           align-items: center;
           padding: 14px 16px;
-          border-bottom: 1px solid #f0f5f1;
+          border-bottom: 1px solid var(--mm-border, #f0f5f1);
           transition: background 0.12s;
         }
         .blog-row:last-child { border-bottom: none; }
-        .blog-row:hover { background: #fafcfa; }
+        .blog-row:hover { background: var(--mm-surface-tint, #fafcfa); }
 
         .blog-header {
           display: grid;
@@ -205,23 +205,23 @@ export default function ManageBlogs() {
           padding: 0 16px;
           height: 55px;
           align-items: center;
-          background: #F6F8F7;
+          background: var(--mm-surface-alt, #F6F8F7);
         }
 
         .page-btn {
-          width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #e8ede9;
+          width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--mm-border, #e8ede9);
           display: flex; align-items: center; justify-content: center;
           cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
-          background: #ffffff; color: #5a7060; transition: all 0.15s;
+          background: var(--mm-surface, #ffffff); color: var(--mm-muted, #5a7060); transition: all 0.15s;
         }
-        .page-btn:hover:not(:disabled) { background: #f4f6f4; }
-        .page-btn.active { background: #0EAF50; color: #ffffff; border-color: #0EAF50; }
+        .page-btn:hover:not(:disabled) { background: var(--mm-surface-alt, #f4f6f4); }
+        .page-btn.active { background: var(--mm-brand, #0EAF50); color: #ffffff; border-color: var(--mm-brand, #0EAF50); }
         .page-btn:disabled { opacity: 0.35; cursor: default; }
 
         .create-btn {
           display: flex; align-items: center; gap: 7px;
           padding: 10px 20px; border-radius: 99px; border: none;
-          background: #0EAF50; color: #ffffff;
+          background: var(--mm-brand, #0EAF50); color: #ffffff;
           font-family: 'DM Sans', sans-serif; font-size: 13.5px; font-weight: 700;
           cursor: pointer; transition: opacity 0.15s; white-space: nowrap;
         }
@@ -231,33 +231,33 @@ export default function ManageBlogs() {
           width: 100%; height: 55px;
           padding: 18px 16px 18px 48px;
           border: none; border-radius: 16px;
-          font-family: 'DM Sans', sans-serif; font-size: 13px; color: #1a3a22;
-          background: #ffffff; outline: none;
+          font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--mm-ink, #1a3a22);
+          background: var(--mm-surface, #ffffff); outline: none;
           box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
           transition: box-shadow 0.15s;
         }
         .search-input:focus { box-shadow: 0 0 0 2px rgba(14,61,39,0.15), 0 1px 2px 0 rgba(0,0,0,0.05); }
-        .search-input::placeholder { color: #9ab09e; }
+        .search-input::placeholder { color: var(--mm-muted, #9ab09e); }
 
         .mobile-topbar {
           display: none; align-items: center; justify-content: space-between;
-          padding: 0 16px; height: 52px; background: #ffffff;
-          border-bottom: 1px solid #e8ede9;
+          padding: 0 16px; height: 52px; background: var(--mm-surface, #ffffff);
+          border-bottom: 1px solid var(--mm-border, #e8ede9);
           position: sticky; top: 0; z-index: 100; flex-shrink: 0;
         }
         .icon-btn {
           width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
           border-radius: 0; border: none; background: transparent;
-          cursor: pointer; color: #475569; transition: background 0.12s;
+          cursor: pointer; color: var(--mm-text, #475569); transition: background 0.12s;
         }
-        .icon-btn:hover { background: #f1f5f9; }
+        .icon-btn:hover { background: var(--mm-surface-alt, #f1f5f9); }
         .mobile-nav-overlay {
           display: none; position: fixed; inset: 0;
           background: rgba(0,0,0,0.4); z-index: 40;
         }
         .mobile-nav-panel {
           position: fixed; top: 0; left: 0; bottom: 0;
-          width: min(260px, 80vw); background: #fff; z-index: 50;
+          width: min(260px, 80vw); background: var(--mm-surface, #fff); z-index: 50;
           transform: translateX(-100%); transition: transform 0.25s ease;
           overflow-y: auto;
         }
@@ -313,23 +313,23 @@ export default function ManageBlogs() {
               <path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
             </svg>
           </button>
-          <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: "16px", color: "#1a3a22" }}>moneymati</span>
-          <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#e8f0ea", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700, color: "#0e3d27" }}>A</div>
+          <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: "16px", color: "var(--mm-ink, #1a3a22)" }}>moneymati</span>
+          <div style={{ width: "32px", height: "32px", borderRadius: "50%", background: "var(--mm-surface-tint, #e8f0ea)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: 700, color: "var(--mm-ink, #0e3d27)" }}>A</div>
         </div>
 
         <div className="desktop-topnav">
           <TopNav />
         </div>
 
-        <main className="page-scroll" style={{ flex: 1, overflowY: "auto", backgroundColor: "#f4f6f4" }}>
+        <main className="page-scroll" style={{ flex: 1, overflowY: "auto", backgroundColor: "var(--mm-surface-alt, #f4f6f4)" }}>
           <div className="page-content" style={{ padding: "24px" }}>
 
             <div className="top-controls" style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "20px" }}>
               <div>
-                <h1 style={{ margin: 0, fontFamily: "'DM Serif Display', serif", fontSize: "26px", color: "#1a3a22", fontWeight: 400 }}>
+                <h1 style={{ margin: 0, fontFamily: "'DM Serif Display', serif", fontSize: "26px", color: "var(--mm-ink, #1a3a22)", fontWeight: 400 }}>
                   Manage Blogs
                 </h1>
-                <p style={{ margin: "5px 0 0", fontSize: "13.5px", color: "#7a9880", fontWeight: 400 }}>
+                <p style={{ margin: "5px 0 0", fontSize: "13.5px", color: "var(--mm-muted, #7a9880)", fontWeight: 400 }}>
                   The sovereign hub for your architectural wealth insights. Delete, Edit, Hide
                 </p>
               </div>
@@ -375,12 +375,12 @@ export default function ManageBlogs() {
 
               <div className="blog-header">
                 {["TITLE", "AUTHOR", "DATE", "STATUS", "ACTIONS"].map((h) => (
-                  <span key={h} style={{ fontSize: "10px", fontWeight: 700, color: "#9ab09e", letterSpacing: "0.07em" }}>{h}</span>
+                  <span key={h} style={{ fontSize: "10px", fontWeight: 700, color: "var(--mm-muted, #9ab09e)", letterSpacing: "0.07em" }}>{h}</span>
                 ))}
               </div>
 
               {paginated.length === 0 ? (
-                <div style={{ textAlign: "center", padding: "40px 20px", color: "#9ab09e", fontSize: "13.5px" }}>
+                <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--mm-muted, #9ab09e)", fontSize: "13.5px" }}>
                   No posts found.
                 </div>
               ) : (
@@ -397,15 +397,15 @@ export default function ManageBlogs() {
                           <img src={post.thumb} alt="" width={22} height={22} />
                         </div>
                         <span style={{
-                          fontSize: "13.5px", fontWeight: 600, color: "#1a3a22",
+                          fontSize: "13.5px", fontWeight: 600, color: "var(--mm-ink, #1a3a22)",
                           overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap"
                         }}>
                           {post.title}
                         </span>
                       </div>
 
-                      <span style={{ fontSize: "13px", color: "#5a7060", fontWeight: 500 }}>{post.author}</span>
-                      <span style={{ fontSize: "12.5px", color: "#7a9880" }}>{post.date}</span>
+                      <span style={{ fontSize: "13px", color: "var(--mm-muted, #5a7060)", fontWeight: 500 }}>{post.author}</span>
+                      <span style={{ fontSize: "12.5px", color: "var(--mm-muted, #7a9880)" }}>{post.date}</span>
 
                       <div>
                         <span style={{
@@ -448,13 +448,13 @@ export default function ManageBlogs() {
               )}
 
               {filtered.length > 0 && (
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 32px", flexWrap: "wrap", gap: "10px", background: "#ffffff", borderTop: "1px solid rgba(226,232,240,0.3)", height: "89px" }}>
-                  <span style={{ fontSize: "12.5px", color: "#9ab09e" }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 32px", flexWrap: "wrap", gap: "10px", background: "var(--mm-surface, #ffffff)", borderTop: "1px solid rgba(226,232,240,0.3)", height: "89px" }}>
+                  <span style={{ fontSize: "12.5px", color: "var(--mm-muted, #9ab09e)" }}>
                     Showing{" "}
-                    <strong style={{ color: "#1a3a22" }}>
+                    <strong style={{ color: "var(--mm-ink, #1a3a22)" }}>
                       {Math.min((currentPage - 1) * POSTS_PER_PAGE + 1, filtered.length)}–{Math.min(currentPage * POSTS_PER_PAGE, filtered.length)}
                     </strong>{" "}
-                    of <strong style={{ color: "#1a3a22" }}>{filtered.length}</strong> blog posts
+                    of <strong style={{ color: "var(--mm-ink, #1a3a22)" }}>{filtered.length}</strong> blog posts
                   </span>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <button
@@ -485,7 +485,7 @@ export default function ManageBlogs() {
               )}
             </div>
 
-            <div style={{ textAlign: "center", fontSize: "11.5px", color: "#9ab09e", paddingTop: "16px", paddingBottom: "8px" }}>
+            <div style={{ textAlign: "center", fontSize: "11.5px", color: "var(--mm-muted, #9ab09e)", paddingTop: "16px", paddingBottom: "8px" }}>
               © 2026 MoneyMati. All administrative rights reserved.
             </div>
 

@@ -19,7 +19,7 @@ export default function TeamExperts() {
   return (
     <section
       className={`${playfair.variable} ${inter.className}`}
-      style={{ padding: "0 48px 80px", backgroundColor: "#f5f0e8" }}
+      style={{ padding: "0 48px 80px", backgroundColor: "var(--mm-surface-alt, #f5f0e8)" }}
     >
       <style>{`
         @media (max-width: 767px) {
@@ -78,7 +78,7 @@ export default function TeamExperts() {
             fontFamily: "var(--font-playfair), serif",
             fontWeight: 800,
             fontSize: 32,
-            color: "#0d2818",
+            color: "var(--mm-ink, #0d2818)",
             margin: "0 0 8px",
           }}>
             The Experts Leading the Way

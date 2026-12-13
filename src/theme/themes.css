@@ -1,0 +1,82 @@
+/*
+ * Theme tokens. Components reference var(--mm-token, <original colour>):
+ *   - classic: defines nothing, so every fallback (the original design) is used unchanged;
+ *   - dark / aqua: override the tokens below.
+ * Token roles (see src/theme/color-map.json for which original colours map to each):
+ *   surface / surface-alt / surface-tint  page and card backgrounds (white / neutral / green-tinted)
+ *   track                                 light grey fills (inputs, sliders, skeletons)
+ *   border                                light borders and dividers
+ *   ink / text / muted                    headings, body copy, secondary copy on light surfaces
+ *   brand / brand-hover / brand-strong    green fills; deeper green fills and text
+ *   brand-text                            bright green text
+ *   deep                                  dark-green sections (hero, header, footer, dark cards)
+ */
+
+/* ---------- Dark ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --mm-surface: #0f1a15;
+  --mm-surface-alt: #131f19;
+  --mm-surface-tint: #15261d;
+  --mm-track: #22332a;
+  --mm-border: #2a3b32;
+  --mm-ink: #e9f1ec;
+  --mm-text: #c4d0c8;
+  --mm-muted: #93a59a;
+  --mm-brand-strong: #22a35a;
+  /* brand, brand-hover, brand-text and deep keep their original greens */
+}
+
+/* ---------- Aqua Splash (Pantone Color of the Year 2027, 14-4812 ≈ #85CED1) ---------- */
+:root[data-theme="aqua"] {
+  --mm-surface: #fcfefe;
+  --mm-surface-alt: #eef8f8;
+  --mm-surface-tint: #e1f3f4;
+  --mm-track: #d3e9ea;
+  --mm-border: #cbe4e5;
+  --mm-ink: #0b2e33;
+  --mm-text: #2c4a4f;
+  --mm-muted: #5c787c;
+  --mm-brand: #85ced1;
+  --mm-brand-hover: #6cc0c4;
+  --mm-brand-strong: #1c7479;
+  --mm-brand-text: #45b3b8;
+  --mm-deep: #0c3b40;
+  --mm-font-heading: "Outfit", "DM Sans", sans-serif;
+  --mm-font-body: "Nunito Sans", "Inter", sans-serif;
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="aqua"] body {
+  background: var(--mm-surface);
+  color: var(--mm-ink);
+}
+
+/* Aqua's own type pairing (components set fonts inline, hence !important). */
+:root[data-theme="aqua"] body :where(p, span, a, li, label, input, textarea, select, button, td, th, small, div) {
+  font-family: var(--mm-font-body) !important;
+}
+:root[data-theme="aqua"] body :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--mm-font-heading) !important;
+  letter-spacing: -0.01em;
+}
+
+/* A few Tailwind utility colours are used directly; map them in the dark theme. */
+:root[data-theme="dark"] :is(.bg-white, .bg-gray-50, .bg-gray-100) { background-color: var(--mm-surface-alt); }
+:root[data-theme="dark"] :is(.text-gray-900, .text-gray-800, .text-gray-700) { color: var(--mm-ink); }
+:root[data-theme="dark"] :is(.text-gray-600, .text-gray-500) { color: var(--mm-muted); }
+:root[data-theme="dark"] :is(.border-gray-100, .border-gray-200) { border-color: var(--mm-border); }
+
+/* Circular reveal when switching themes (see ThemeSwitcher). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

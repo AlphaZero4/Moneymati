@@ -28,7 +28,7 @@ interface EBook {
 }
 
 const CATEGORY_COLORS: Record<Category, { bg: string; color: string }> = {
-  Financials: { bg: "#dcfce7", color: "#15803d" },
+  Financials: { bg: "#dcfce7", color: "var(--mm-brand-strong, #15803d)" },
   Investment: { bg: "#fef9c3", color: "#a16207" },
   Government: { bg: "#fee2e2", color: "#b91c1c" },
   Tax: { bg: "#e0f2fe", color: "#0369a1" },
@@ -49,12 +49,12 @@ const EBOOKS: EBook[] = [
 // ─── Shared Styles ────────────────────────────────────────────────────────────
 const labelStyle: React.CSSProperties = {
   fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-  color: "#6b7280", display: "block", marginBottom: 7, fontFamily: "'DM Sans', sans-serif",
+  color: "var(--mm-muted, #6b7280)", display: "block", marginBottom: 7, fontFamily: "'DM Sans', sans-serif",
 };
 const inputStyle: React.CSSProperties = {
-  width: "100%", padding: "10px 14px", border: "1px solid #e5e7eb", borderRadius: 10,
-  fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "#111", outline: "none",
-  background: "#f9fafb", transition: "border-color 0.15s, background 0.15s, box-shadow 0.15s",
+  width: "100%", padding: "10px 14px", border: "1px solid var(--mm-border, #e5e7eb)", borderRadius: 10,
+  fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "var(--mm-ink, #111)", outline: "none",
+  background: "var(--mm-surface-alt, #f9fafb)", transition: "border-color 0.15s, background 0.15s, box-shadow 0.15s",
   boxSizing: "border-box",
 };
 
@@ -104,42 +104,42 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
   };
 
   return (
-    <div style={{ flex: 1, overflowY: "auto", background: "#f0f2f5", padding: "32px 0", display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ flex: 1, overflowY: "auto", background: "var(--mm-surface-alt, #f0f2f5)", padding: "32px 0", display: "flex", flexDirection: "column", alignItems: "center" }}>
       <div style={{ width: "100%", maxWidth: 620, padding: "0 24px" }}>
 
         {/* Back + Title */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
           <button onClick={onCancel} style={{ background: "none", border: "none", cursor: "pointer", padding: "4px 6px", display: "flex", alignItems: "center", borderRadius: 6, transition: "background 0.15s" }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#e5e7eb"; }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-track, #e5e7eb)"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "none"; }}>
             <BackIcon />
           </button>
-          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 21, fontWeight: 700, color: "#0d1117", letterSpacing: "-0.01em" }}>
+          <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 21, fontWeight: 700, color: "var(--mm-ink, #0d1117)", letterSpacing: "-0.01em" }}>
             Edit E-Book: {ebook.title}
           </h1>
         </div>
 
         {/* Card */}
-        <div style={{ background: "white", borderRadius: 16, border: "1px solid #e5e7eb", padding: "28px 28px 32px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
+        <div style={{ background: "white", borderRadius: 16, border: "1px solid var(--mm-border, #e5e7eb)", padding: "28px 28px 32px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
 
           {/* Title */}
           <div style={{ marginBottom: 22 }}>
             <label style={labelStyle}>Title</label>
             <input value={title} onChange={(e) => setTitle(e.target.value)} style={inputStyle}
               onFocus={(e) => { e.target.style.borderColor = BRAND; e.target.style.background = "white"; e.target.style.boxShadow = `0 0 0 3px ${BRAND}18`; }}
-              onBlur={(e) => { e.target.style.borderColor = "#e5e7eb"; e.target.style.background = "#f9fafb"; e.target.style.boxShadow = "none"; }} />
+              onBlur={(e) => { e.target.style.borderColor = "var(--mm-border, #e5e7eb)"; e.target.style.background = "var(--mm-surface-alt, #f9fafb)"; e.target.style.boxShadow = "none"; }} />
           </div>
 
           {/* Description with toolbar */}
           <div style={{ marginBottom: 22 }}>
             <label style={labelStyle}>Description</label>
-            <div style={{ border: "1px solid #e5e7eb", borderRadius: 10, overflow: "hidden", background: "#f9fafb", transition: "border-color 0.15s" }}
+            <div style={{ border: "1px solid var(--mm-border, #e5e7eb)", borderRadius: 10, overflow: "hidden", background: "var(--mm-surface-alt, #f9fafb)", transition: "border-color 0.15s" }}
               onFocusCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = BRAND; (e.currentTarget as HTMLElement).style.background = "white"; }}
-              onBlurCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "#e5e7eb"; (e.currentTarget as HTMLElement).style.background = "#f9fafb"; }}>
-              <div style={{ display: "flex", gap: 2, padding: "8px 10px", borderBottom: "1px solid #f3f4f6", background: "white" }}>
+              onBlurCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #e5e7eb)"; (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; }}>
+              <div style={{ display: "flex", gap: 2, padding: "8px 10px", borderBottom: "1px solid var(--mm-border, #f3f4f6)", background: "white" }}>
                 {[{ icon: <BoldIcon />, label: "Bold" }, { icon: <ItalicIcon />, label: "Italic" }, { icon: <ListIcon />, label: "List" }, { icon: <LinkEditorIcon />, label: "Link" }].map((btn) => (
                   <button key={btn.label} title={btn.label} style={{ width: 28, height: 26, borderRadius: 5, border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.12s" }}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f3f4f6"; }}
+                    onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f3f4f6)"; }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
                     {btn.icon}
                   </button>
@@ -148,7 +148,7 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
               <textarea value={description} onChange={(e) => setDescription(e.target.value)}
                 placeholder="This comprehensive guide covers everything from personal budgeting to advanced investment strategies..."
                 rows={5}
-                style={{ width: "100%", padding: "12px 14px", border: "none", outline: "none", resize: "none", fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "#374151", background: "transparent", lineHeight: 1.6 }} />
+                style={{ width: "100%", padding: "12px 14px", border: "none", outline: "none", resize: "none", fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "var(--mm-ink, #374151)", background: "transparent", lineHeight: 1.6 }} />
             </div>
           </div>
 
@@ -157,16 +157,16 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
             {/* PDF */}
             <div>
               <label style={labelStyle}>Upload PDF</label>
-              <div style={{ display: "flex", alignItems: "center", border: "1.5px dashed #d1d5db", borderRadius: 10, overflow: "hidden", background: "#f9fafb", transition: "border-color 0.15s" }}
+              <div style={{ display: "flex", alignItems: "center", border: "1.5px dashed var(--mm-border, #d1d5db)", borderRadius: 10, overflow: "hidden", background: "var(--mm-surface-alt, #f9fafb)", transition: "border-color 0.15s" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = BRAND; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "#d1d5db"; }}>
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #d1d5db)"; }}>
                 <button onClick={() => pdfInputRef.current?.click()}
-                  style={{ padding: "9px 14px", background: "white", border: "none", borderRight: "1px solid #e5e7eb", fontSize: 12.5, fontWeight: 500, color: "#374151", cursor: "pointer", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", flexShrink: 0, transition: "background 0.15s" }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f3f4f6"; }}
+                  style={{ padding: "9px 14px", background: "white", border: "none", borderRight: "1px solid var(--mm-border, #e5e7eb)", fontSize: 12.5, fontWeight: 500, color: "var(--mm-ink, #374151)", cursor: "pointer", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", flexShrink: 0, transition: "background 0.15s" }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f3f4f6)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "white"; }}>
                   Choose File
                 </button>
-                <span style={{ padding: "9px 12px", fontSize: 12.5, color: "#9ca3af", fontFamily: "'DM Sans', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ padding: "9px 12px", fontSize: 12.5, color: "var(--mm-muted, #9ca3af)", fontFamily: "'DM Sans', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {pdfName ?? "No file chosen"}
                 </span>
                 <input ref={pdfInputRef} type="file" accept=".pdf" style={{ display: "none" }} onChange={(e) => setPdfName(e.target.files?.[0]?.name ?? null)} />
@@ -175,16 +175,16 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
             {/* Cover Image */}
             <div>
               <label style={labelStyle}>Upload Cover Image</label>
-              <div style={{ display: "flex", alignItems: "center", border: "1.5px dashed #d1d5db", borderRadius: 10, overflow: "hidden", background: "#f9fafb", transition: "border-color 0.15s" }}
+              <div style={{ display: "flex", alignItems: "center", border: "1.5px dashed var(--mm-border, #d1d5db)", borderRadius: 10, overflow: "hidden", background: "var(--mm-surface-alt, #f9fafb)", transition: "border-color 0.15s" }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = BRAND; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "#d1d5db"; }}>
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #d1d5db)"; }}>
                 <button onClick={() => imageInputRef.current?.click()}
-                  style={{ padding: "9px 14px", background: "white", border: "none", borderRight: "1px solid #e5e7eb", fontSize: 12.5, fontWeight: 500, color: "#374151", cursor: "pointer", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", flexShrink: 0, transition: "background 0.15s" }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f3f4f6"; }}
+                  style={{ padding: "9px 14px", background: "white", border: "none", borderRight: "1px solid var(--mm-border, #e5e7eb)", fontSize: 12.5, fontWeight: 500, color: "var(--mm-ink, #374151)", cursor: "pointer", fontFamily: "'DM Sans', sans-serif", whiteSpace: "nowrap", flexShrink: 0, transition: "background 0.15s" }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f3f4f6)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "white"; }}>
                   Choose Image
                 </button>
-                <span style={{ padding: "9px 12px", fontSize: 12.5, color: "#9ca3af", fontFamily: "'DM Sans', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ padding: "9px 12px", fontSize: 12.5, color: "var(--mm-muted, #9ca3af)", fontFamily: "'DM Sans', sans-serif", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {imageName ?? "No image chosen"}
                 </span>
                 <input ref={imageInputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => setImageName(e.target.files?.[0]?.name ?? null)} />
@@ -197,7 +197,7 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
             <label style={labelStyle}>Status</label>
             <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
               {(["Published", "Draft", "Archived"] as EBookStatus[]).map((s) => (
-                <label key={s} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 14, color: "#374151", fontFamily: "'DM Sans', sans-serif", fontWeight: status === s ? 500 : 400 }}>
+                <label key={s} style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 14, color: "var(--mm-ink, #374151)", fontFamily: "'DM Sans', sans-serif", fontWeight: status === s ? 500 : 400 }}>
                   <div onClick={() => setStatus(s)} style={{ width: 18, height: 18, borderRadius: "50%", border: `2px solid ${status === s ? BRAND : "#d1d5db"}`, background: status === s ? BRAND : "white", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", transition: "all 0.15s", flexShrink: 0 }}>
                     {status === s && <div style={{ width: 6, height: 6, borderRadius: "50%", background: "white" }} />}
                   </div>
@@ -207,12 +207,12 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
             </div>
           </div>
 
-          <div style={{ height: 1, background: "#f3f4f6", marginBottom: 24 }} />
+          <div style={{ height: 1, background: "var(--mm-surface-alt, #f3f4f6)", marginBottom: 24 }} />
 
           {/* Action Buttons */}
           <div style={{ display: "flex", gap: 12 }}>
-            <button onClick={onCancel} style={{ padding: "10px 24px", borderRadius: 50, border: "1px solid #e5e7eb", background: "white", fontSize: 14, fontWeight: 500, cursor: "pointer", color: "#374151", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f9fafb"; }}
+            <button onClick={onCancel} style={{ padding: "10px 24px", borderRadius: 50, border: "1px solid var(--mm-border, #e5e7eb)", background: "white", fontSize: 14, fontWeight: 500, cursor: "pointer", color: "var(--mm-ink, #374151)", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "white"; }}>
               Cancel
             </button>
@@ -224,7 +224,7 @@ function EditEBookPage({ ebook, onCancel, onSave }: { ebook: EBook; onCancel: ()
           </div>
         </div>
 
-        <p style={{ textAlign: "center", fontSize: 11.5, color: "#9ca3af", marginTop: 32 }}>© 2025 MoneyMati. All administrative rights reserved.</p>
+        <p style={{ textAlign: "center", fontSize: 11.5, color: "var(--mm-muted, #9ca3af)", marginTop: 32 }}>© 2025 MoneyMati. All administrative rights reserved.</p>
       </div>
     </div>
   );
@@ -281,26 +281,26 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
       <div style={{ background: "white", borderRadius: 20, width: 520, maxWidth: "95vw", maxHeight: "92vh", overflowY: "auto", boxShadow: "0 24px 64px rgba(0,0,0,0.18)", fontFamily: "'DM Sans', sans-serif" }}>
 
         {/* Green top accent bar */}
-        <div style={{ height: 4, background: `linear-gradient(90deg, ${BRAND}, #34d399)`, borderRadius: "20px 20px 0 0" }} />
+        <div style={{ height: 4, background: `linear-gradient(90deg, ${BRAND}, var(--mm-brand, #34d399))`, borderRadius: "20px 20px 0 0" }} />
 
         <div style={{ padding: "24px 28px 28px" }}>
 
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
             <div>
-              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 21, fontWeight: 700, color: "#0d1117", margin: 0, letterSpacing: "-0.01em" }}>Add New E-Book</h2>
-              <p style={{ fontSize: 13, color: "#6b7280", margin: "4px 0 0" }}>Register a new asset to the sovereign library.</p>
+              <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 21, fontWeight: 700, color: "var(--mm-ink, #0d1117)", margin: 0, letterSpacing: "-0.01em" }}>Add New E-Book</h2>
+              <p style={{ fontSize: 13, color: "var(--mm-muted, #6b7280)", margin: "4px 0 0" }}>Register a new asset to the sovereign library.</p>
             </div>
             <button onClick={onClose}
-              style={{ background: "#f3f4f6", border: "none", cursor: "pointer", color: "#6b7280", width: 32, height: 32, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, lineHeight: 1, transition: "background 0.15s" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#e5e7eb"; }}
-              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#f3f4f6"; }}>
+              style={{ background: "var(--mm-surface-alt, #f3f4f6)", border: "none", cursor: "pointer", color: "var(--mm-muted, #6b7280)", width: 32, height: 32, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, lineHeight: 1, transition: "background 0.15s" }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-track, #e5e7eb)"; }}
+              onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f3f4f6)"; }}>
               ×
             </button>
           </div>
 
           {/* Divider */}
-          <div style={{ height: 1, background: "#f3f4f6", marginBottom: 22 }} />
+          <div style={{ height: 1, background: "var(--mm-surface-alt, #f3f4f6)", marginBottom: 22 }} />
 
           {/* Title + Category */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 18 }}>
@@ -312,7 +312,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                 placeholder="e.g. Digital Assets 101"
                 style={inputStyle}
                 onFocus={(e) => { e.target.style.borderColor = BRAND; e.target.style.background = "white"; e.target.style.boxShadow = `0 0 0 3px ${BRAND}18`; }}
-                onBlur={(e) => { e.target.style.borderColor = "#e5e7eb"; e.target.style.background = "#f9fafb"; e.target.style.boxShadow = "none"; }}
+                onBlur={(e) => { e.target.style.borderColor = "var(--mm-border, #e5e7eb)"; e.target.style.background = "var(--mm-surface-alt, #f9fafb)"; e.target.style.boxShadow = "none"; }}
               />
             </div>
             <div>
@@ -323,7 +323,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                   onChange={(e) => setCategory(e.target.value as Category)}
                   style={{ ...inputStyle, appearance: "none" as any, paddingRight: 36, cursor: "pointer" }}
                   onFocus={(e) => { e.target.style.borderColor = BRAND; e.target.style.background = "white"; e.target.style.boxShadow = `0 0 0 3px ${BRAND}18`; }}
-                  onBlur={(e) => { e.target.style.borderColor = "#e5e7eb"; e.target.style.background = "#f9fafb"; e.target.style.boxShadow = "none"; }}
+                  onBlur={(e) => { e.target.style.borderColor = "var(--mm-border, #e5e7eb)"; e.target.style.background = "var(--mm-surface-alt, #f9fafb)"; e.target.style.boxShadow = "none"; }}
                 >
                   {Object.keys(CATEGORY_COLORS).map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
@@ -338,16 +338,16 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
           <div style={{ marginBottom: 18 }}>
             <label style={labelStyle}>Description</label>
             <div
-              style={{ border: "1px solid #e5e7eb", borderRadius: 10, overflow: "hidden", background: "#f9fafb", transition: "border-color 0.15s, background 0.15s, box-shadow 0.15s" }}
+              style={{ border: "1px solid var(--mm-border, #e5e7eb)", borderRadius: 10, overflow: "hidden", background: "var(--mm-surface-alt, #f9fafb)", transition: "border-color 0.15s, background 0.15s, box-shadow 0.15s" }}
               onFocusCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = BRAND; (e.currentTarget as HTMLElement).style.background = "white"; (e.currentTarget as HTMLElement).style.boxShadow = `0 0 0 3px ${BRAND}18`; }}
-              onBlurCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "#e5e7eb"; (e.currentTarget as HTMLElement).style.background = "#f9fafb"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
+              onBlurCapture={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #e5e7eb)"; (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}
             >
               {/* Toolbar */}
-              <div style={{ display: "flex", gap: 2, padding: "7px 10px", borderBottom: "1px solid #f3f4f6", background: "white" }}>
+              <div style={{ display: "flex", gap: 2, padding: "7px 10px", borderBottom: "1px solid var(--mm-border, #f3f4f6)", background: "white" }}>
                 {[{ icon: <BoldIcon />, label: "Bold" }, { icon: <ItalicIcon />, label: "Italic" }, { icon: <ListIcon />, label: "List" }, { icon: <LinkEditorIcon />, label: "Link" }].map((btn) => (
                   <button key={btn.label} title={btn.label}
                     style={{ width: 28, height: 26, borderRadius: 5, border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", transition: "background 0.12s" }}
-                    onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f3f4f6"; }}
+                    onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f3f4f6)"; }}
                     onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}>
                     {btn.icon}
                   </button>
@@ -358,7 +358,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Write a compelling summary for your readers..."
                 rows={4}
-                style={{ width: "100%", padding: "12px 14px", border: "none", outline: "none", resize: "none", fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "#374151", background: "transparent", lineHeight: 1.6, boxSizing: "border-box" }}
+                style={{ width: "100%", padding: "12px 14px", border: "none", outline: "none", resize: "none", fontFamily: "'DM Sans', sans-serif", fontSize: 13.5, color: "var(--mm-ink, #374151)", background: "transparent", lineHeight: 1.6, boxSizing: "border-box" }}
               />
             </div>
           </div>
@@ -376,7 +376,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                 onDragLeave={() => setImgDrag(false)}
                 onDrop={(e) => { e.preventDefault(); setImgDrag(false); const f = e.dataTransfer.files[0]; if (f) setImageName(f.name); }}
                 onMouseEnter={(e) => { if (!imgDrag) { (e.currentTarget as HTMLElement).style.borderColor = BRAND; (e.currentTarget as HTMLElement).style.background = BRAND_LIGHT; } }}
-                onMouseLeave={(e) => { if (!imgDrag) { (e.currentTarget as HTMLElement).style.borderColor = "#d1d5db"; (e.currentTarget as HTMLElement).style.background = "#f9fafb"; } }}
+                onMouseLeave={(e) => { if (!imgDrag) { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #d1d5db)"; (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; } }}
               >
                 <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
                   <rect width="32" height="32" rx="8" fill={BRAND_LIGHT} />
@@ -384,7 +384,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                   <rect x="9" y="9" width="14" height="14" rx="3" stroke={BRAND} strokeWidth="1.4" />
                   <circle cx="13" cy="13" r="1.5" fill={BRAND} />
                 </svg>
-                <p style={{ fontSize: 12.5, color: imageName ? "#111827" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
+                <p style={{ fontSize: 12.5, color: imageName ? "var(--mm-ink, #111827)" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
                   {imageName ?? <><span style={{ color: BRAND }}>PNG, JPG</span> up to 10MB</>}
                 </p>
                 <input ref={imageInputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => setImageName(e.target.files?.[0]?.name ?? null)} />
@@ -401,7 +401,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                 onDragLeave={() => setPdfDrag(false)}
                 onDrop={(e) => { e.preventDefault(); setPdfDrag(false); const f = e.dataTransfer.files[0]; if (f) setPdfName(f.name); }}
                 onMouseEnter={(e) => { if (!pdfDrag) { (e.currentTarget as HTMLElement).style.borderColor = BRAND; (e.currentTarget as HTMLElement).style.background = BRAND_LIGHT; } }}
-                onMouseLeave={(e) => { if (!pdfDrag) { (e.currentTarget as HTMLElement).style.borderColor = "#d1d5db"; (e.currentTarget as HTMLElement).style.background = "#f9fafb"; } }}
+                onMouseLeave={(e) => { if (!pdfDrag) { (e.currentTarget as HTMLElement).style.borderColor = "var(--mm-border, #d1d5db)"; (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; } }}
               >
                 <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
                   <rect width="32" height="32" rx="8" fill={BRAND_LIGHT} />
@@ -409,7 +409,7 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
                   <path d="M17 10v5h5" stroke={BRAND} strokeWidth="1.4" strokeLinejoin="round" />
                   <path d="M13 19h6M13 17h3" stroke={BRAND} strokeWidth="1.2" strokeLinecap="round" />
                 </svg>
-                <p style={{ fontSize: 12.5, color: pdfName ? "#111827" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
+                <p style={{ fontSize: 12.5, color: pdfName ? "var(--mm-ink, #111827)" : "#6b7280", margin: 0, fontWeight: 500, wordBreak: "break-all", textAlign: "center" }}>
                   {pdfName ?? <><span style={{ color: BRAND }}>PDF file</span> up to 50MB</>}
                 </p>
                 <input ref={pdfInputRef} type="file" accept=".pdf" style={{ display: "none" }} onChange={(e) => setPdfName(e.target.files?.[0]?.name ?? null)} />
@@ -418,13 +418,13 @@ function AddEBookModal({ onClose, onAdd }: { onClose: () => void; onAdd: (book: 
           </div>
 
           {/* Divider */}
-          <div style={{ height: 1, background: "#f3f4f6", marginBottom: 20 }} />
+          <div style={{ height: 1, background: "var(--mm-surface-alt, #f3f4f6)", marginBottom: 20 }} />
 
           {/* Actions */}
           <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
             <button onClick={onClose}
-              style={{ padding: "10px 24px", borderRadius: 50, border: "1px solid #e5e7eb", background: "white", fontSize: 14, fontWeight: 500, cursor: "pointer", color: "#374151", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
-              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#f9fafb"; }}
+              style={{ padding: "10px 24px", borderRadius: 50, border: "1px solid var(--mm-border, #e5e7eb)", background: "white", fontSize: 14, fontWeight: 500, cursor: "pointer", color: "var(--mm-ink, #374151)", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s" }}
+              onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--mm-surface-alt, #f9fafb)"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "white"; }}>
               Cancel
             </button>
@@ -540,17 +540,17 @@ export default function EBooksManager() {
         * { box-sizing: border-box; margin: 0; padding: 0; }
         @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
         @keyframes slideIn { from{opacity:0;transform:translateX(16px)} to{opacity:1;transform:translateX(0)} }
-        .eb-root { font-family: 'DM Sans', sans-serif; background: #f7f8fa; min-height: 100vh; padding: 32px 36px; }
+        .eb-root { font-family: 'DM Sans', sans-serif; background: var(--mm-surface-alt, #f7f8fa); min-height: 100vh; padding: 32px 36px; }
         .eb-edit-enter { animation: slideIn 0.25s ease both; }
         .eb-row-enter { animation: fadeUp 0.25s ease both; }
-        .eb-act-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e5e7eb; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
-        .eb-act-btn:hover { background: #f3f4f6; border-color: #d1d5db; }
+        .eb-act-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--mm-border, #e5e7eb); background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
+        .eb-act-btn:hover { background: var(--mm-surface-alt, #f3f4f6); border-color: var(--mm-border, #d1d5db); }
         .eb-act-btn.delete:hover { background: #fef2f2; border-color: #fca5a5; }
         .eb-act-btn.delete:hover svg path { stroke: #dc2626; }
-        .eb-icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #e5e7eb; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
-        .eb-icon-btn:hover { background: #f3f4f6; }
-        .eb-pg-btn { padding: 6px 16px; border-radius: 8px; border: 1px solid #e5e7eb; background: white; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; color: #374151; transition: all 0.15s; }
-        .eb-pg-btn:hover:not(:disabled) { background: #f3f4f6; border-color: #d1d5db; }
+        .eb-icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--mm-border, #e5e7eb); background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s; }
+        .eb-icon-btn:hover { background: var(--mm-surface-alt, #f3f4f6); }
+        .eb-pg-btn { padding: 6px 16px; border-radius: 8px; border: 1px solid var(--mm-border, #e5e7eb); background: white; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--mm-ink, #374151); transition: all 0.15s; }
+        .eb-pg-btn:hover:not(:disabled) { background: var(--mm-surface-alt, #f3f4f6); border-color: var(--mm-border, #d1d5db); }
         .eb-pg-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .eb-pg-btn.next { background: ${BRAND}; color: white; border-color: ${BRAND}; }
         .eb-pg-btn.next:hover:not(:disabled) { background: ${BRAND_DARK}; border-color: ${BRAND_DARK}; }
@@ -571,8 +571,8 @@ export default function EBooksManager() {
               {/* Header */}
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 28 }}>
                 <div>
-                  <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, color: "#0d1117", letterSpacing: "-0.02em", marginBottom: 4 }}>E-Books Manager</h1>
-                  <p style={{ fontSize: 13.5, color: "#6b7280" }}>Control and curate your library of financial intelligence assets.</p>
+                  <h1 style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 700, color: "var(--mm-ink, #0d1117)", letterSpacing: "-0.02em", marginBottom: 4 }}>E-Books Manager</h1>
+                  <p style={{ fontSize: 13.5, color: "var(--mm-muted, #6b7280)" }}>Control and curate your library of financial intelligence assets.</p>
                   {loadError && <p style={{ fontSize: 12.5, color: "#dc2626", marginTop: 6 }}>{loadError}</p>}
                 </div>
                 <button onClick={() => setShowModal(true)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 50, border: "none", background: BRAND, color: "white", fontSize: 13.5, fontWeight: 500, cursor: "pointer", fontFamily: "'DM Sans', sans-serif", transition: "background 0.15s, transform 0.12s", whiteSpace: "nowrap" }}
@@ -584,9 +584,9 @@ export default function EBooksManager() {
               </div>
 
               {/* Table Card */}
-              <div style={{ background: "white", borderRadius: 14, border: "1px solid #e5e7eb", overflow: "hidden" }}>
+              <div style={{ background: "white", borderRadius: 14, border: "1px solid var(--mm-border, #e5e7eb)", overflow: "hidden" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 24px 0" }}>
-                  <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 600, color: "#0d1117" }}>Active Library</h2>
+                  <h2 style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 600, color: "var(--mm-ink, #0d1117)" }}>Active Library</h2>
                   <div style={{ display: "flex", gap: 8 }}>
                     <button className="eb-icon-btn"><FilterIcon /></button>
                     <button className="eb-icon-btn"><SortIcon /></button>
@@ -595,9 +595,9 @@ export default function EBooksManager() {
 
                 <table style={{ width: "100%", borderCollapse: "collapse", marginTop: 16 }}>
                   <thead>
-                    <tr style={{ borderBottom: "1px solid #f3f4f6" }}>
+                    <tr style={{ borderBottom: "1px solid var(--mm-border, #f3f4f6)" }}>
                       {["EBOOK COVER", "TITLE", "CATEGORY", "LAST UPDATED", "ACTIONS"].map((h) => (
-                        <th key={h} style={{ padding: "8px 24px", textAlign: "left", fontSize: 10.5, fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "#9ca3af", whiteSpace: "nowrap" }}>{h}</th>
+                        <th key={h} style={{ padding: "8px 24px", textAlign: "left", fontSize: 10.5, fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--mm-muted, #9ca3af)", whiteSpace: "nowrap" }}>{h}</th>
                       ))}
                     </tr>
                   </thead>
@@ -606,32 +606,32 @@ export default function EBooksManager() {
                       const cat = CATEGORY_COLORS[book.category];
                       return (
                         <tr key={book.id} className="eb-row-enter"
-                          style={{ borderBottom: i < paged.length - 1 ? "1px solid #f9fafb" : "none", animationDelay: `${i * 0.05}s` }}
+                          style={{ borderBottom: i < paged.length - 1 ? "1px solid var(--mm-border, #f9fafb)" : "none", animationDelay: `${i * 0.05}s` }}
                           onMouseEnter={() => setHoveredRow(book.id)}
                           onMouseLeave={() => setHoveredRow(null)}>
-                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
+                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
                             <div style={{ borderRadius: 6, overflow: "hidden", display: "inline-block", boxShadow: "2px 2px 8px rgba(0,0,0,0.12)" }}>
                               <BookCover bg={book.coverBg} accent={book.coverAccent} title={book.title} />
                             </div>
                           </td>
-                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s", maxWidth: 260 }}>
+                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s", maxWidth: 260 }}>
                             {book.href ? (
                               <a href={withBase(book.href)} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 700, color: BRAND, marginBottom: 3, lineHeight: 1.4, textDecoration: "none" }}>
                                 <ExternalIcon />
                                 {book.title}
                               </a>
                             ) : (
-                              <p style={{ fontSize: 14, fontWeight: 600, color: "#111827", marginBottom: 3, lineHeight: 1.4 }}>{book.title}</p>
+                              <p style={{ fontSize: 14, fontWeight: 600, color: "var(--mm-ink, #111827)", marginBottom: 3, lineHeight: 1.4 }}>{book.title}</p>
                             )}
-                            <p style={{ fontSize: 12, color: "#9ca3af" }}>{book.pages} Pages • {book.format}</p>
+                            <p style={{ fontSize: 12, color: "var(--mm-muted, #9ca3af)" }}>{book.pages} Pages • {book.format}</p>
                           </td>
-                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
+                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
                             <span style={{ display: "inline-block", padding: "4px 12px", borderRadius: 20, fontSize: 12, fontWeight: 600, background: cat.bg, color: cat.color }}>{book.category}</span>
                           </td>
-                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
-                            <p style={{ fontSize: 13.5, color: "#374151" }}>{book.lastUpdated}</p>
+                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
+                            <p style={{ fontSize: 13.5, color: "var(--mm-ink, #374151)" }}>{book.lastUpdated}</p>
                           </td>
-                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "#fafafa" : "transparent", transition: "background 0.15s" }}>
+                          <td style={{ padding: "16px 24px", background: hoveredRow === book.id ? "var(--mm-surface-alt, #fafafa)" : "transparent", transition: "background 0.15s" }}>
                             <div style={{ display: "flex", gap: 8 }}>
                               <button className="eb-act-btn" title="Edit" onClick={() => setEditingEBook(book)}><EditIcon /></button>
                               <button className="eb-act-btn delete" title="Delete" onClick={() => handleDelete(book.id)}><TrashIcon /></button>
@@ -643,8 +643,8 @@ export default function EBooksManager() {
                   </tbody>
                 </table>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderTop: "1px solid #f3f4f6" }}>
-                  <p style={{ fontSize: 12.5, color: "#9ca3af" }}>Showing {paged.length} of {ebooks.length} e-books</p>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 24px", borderTop: "1px solid var(--mm-border, #f3f4f6)" }}>
+                  <p style={{ fontSize: 12.5, color: "var(--mm-muted, #9ca3af)" }}>Showing {paged.length} of {ebooks.length} e-books</p>
                   <div style={{ display: "flex", gap: 8 }}>
                     <button className="eb-pg-btn" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>Previous</button>
                     <button className="eb-pg-btn next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => p + 1)}>Next</button>
@@ -652,7 +652,7 @@ export default function EBooksManager() {
                 </div>
               </div>
 
-              <p style={{ textAlign: "center", fontSize: 12, color: "#9ca3af", marginTop: 24 }}>*Newly uploaded eBooks will be featured as the latest eBooks on the website</p>
+              <p style={{ textAlign: "center", fontSize: 12, color: "var(--mm-muted, #9ca3af)", marginTop: 24 }}>*Newly uploaded eBooks will be featured as the latest eBooks on the website</p>
               <p style={{ textAlign: "center", fontSize: 11.5, color: "#d1d5db", marginTop: 16 }}>© 2025 MoneyMati. All administrative rights reserved.</p>
             </div>
           )}
@@ -663,15 +663,15 @@ export default function EBooksManager() {
 
       {/* Toast */}
       {toast && (
-        <div style={{ position: "fixed", bottom: 28, right: 28, zIndex: 1000, background: "white", borderRadius: 14, padding: "14px 20px", boxShadow: "0 4px 24px rgba(0,0,0,0.12)", border: "1px solid #e5e7eb", display: "flex", alignItems: "center", gap: 14, animation: "fadeUp 0.3s ease both", minWidth: 280 }}>
+        <div style={{ position: "fixed", bottom: 28, right: 28, zIndex: 1000, background: "white", borderRadius: 14, padding: "14px 20px", boxShadow: "0 4px 24px rgba(0,0,0,0.12)", border: "1px solid var(--mm-border, #e5e7eb)", display: "flex", alignItems: "center", gap: 14, animation: "fadeUp 0.3s ease both", minWidth: 280 }}>
           <div style={{ width: 36, height: 36, borderRadius: "50%", background: BRAND_LIGHT, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke={BRAND} strokeWidth="1.4" /><path d="M5 8l2.5 2.5 4-4.5" stroke={BRAND} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
           <div style={{ flex: 1 }}>
-            <p style={{ fontSize: 14, fontWeight: 600, color: "#0d1117", margin: 0 }}>{toast}</p>
-            <p style={{ fontSize: 12, color: "#6b7280", margin: "2px 0 0" }}>All details updated successfully</p>
+            <p style={{ fontSize: 14, fontWeight: 600, color: "var(--mm-ink, #0d1117)", margin: 0 }}>{toast}</p>
+            <p style={{ fontSize: 12, color: "var(--mm-muted, #6b7280)", margin: "2px 0 0" }}>All details updated successfully</p>
           </div>
-          <button onClick={() => setToast(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
+          <button onClick={() => setToast(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--mm-muted, #9ca3af)", fontSize: 18, lineHeight: 1, padding: 0 }}>×</button>
         </div>
       )}
     </>

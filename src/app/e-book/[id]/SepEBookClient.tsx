@@ -13,7 +13,7 @@ import { BOOKS } from "@/app/lib/books";
 const BookViewer = dynamic(() => import("../BookViewer"), {
   ssr: false,
   loading: () => (
-    <section style={{ background: "linear-gradient(180deg, #064E3B 0%, #0A2E24 100%)", padding: "48px 80px 64px", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px", minHeight: "700px", justifyContent: "center" }}>
+    <section style={{ background: "linear-gradient(180deg, var(--mm-deep, #064E3B) 0%, var(--mm-deep, #0A2E24) 100%)", padding: "48px 80px 64px", display: "flex", flexDirection: "column", alignItems: "center", gap: "20px", minHeight: "700px", justifyContent: "center" }}>
       <div style={{ textAlign: "center" }}>
         <div style={{ width: 48, height: 48, border: "3px solid rgba(255,255,255,0.2)", borderTopColor: "#D4A843", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 16px" }} />
         <p style={{ color: "rgba(255,255,255,0.6)", fontSize: 15, margin: 0, fontFamily: "'Inter', sans-serif" }}>Loading flipbook...</p>
@@ -52,31 +52,31 @@ function MoreGuides({ currentId }: { currentId: number }) {
         <div className="more-guides-header">
           <div>
             <h2 className="more-guides-title">More Guides for You</h2>
-            <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "16px", color: "#64748B" }}>Continue your financial education journey.</p>
+            <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "16px", color: "var(--mm-muted, #64748B)" }}>Continue your financial education journey.</p>
           </div>
-          <a href={withBase("/e-book")} style={{ color: "#064E3B", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>View All →</a>
+          <a href={withBase("/e-book")} style={{ color: "var(--mm-ink, #064E3B)", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 600, textDecoration: "none" }}>View All →</a>
         </div>
         <div className="more-guides-grid">
           {others.map((book) => (
             <div
               key={book.id}
-              style={{ background: "#fff", borderRadius: "16px", overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", cursor: "pointer" }}
+              style={{ background: "var(--mm-surface, #fff)", borderRadius: "16px", overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", cursor: "pointer" }}
               onClick={() => router.push(`/e-book/${book.id}`)}
             >
-              <div style={{ position: "relative", height: "180px", background: "#0A2E24", overflow: "hidden" }}>
+              <div style={{ position: "relative", height: "180px", background: "var(--mm-deep, #0A2E24)", overflow: "hidden" }}>
                 <Image src={book.cardImage} alt={book.title} fill style={{ objectFit: "cover" }} />
-                <span style={{ position: "absolute", bottom: "10px", left: "12px", padding: "3px 10px", borderRadius: "4px", background: "#0A5C45", color: "#fff", fontSize: "10px", fontWeight: 700, letterSpacing: "0.8px", textTransform: "uppercase" }}>
+                <span style={{ position: "absolute", bottom: "10px", left: "12px", padding: "3px 10px", borderRadius: "4px", background: "var(--mm-brand-strong, #0A5C45)", color: "#fff", fontSize: "10px", fontWeight: 700, letterSpacing: "0.8px", textTransform: "uppercase" }}>
                   {book.category}
                 </span>
               </div>
               <div style={{ padding: "20px 20px 16px" }}>
-                <h3 style={{ margin: "0 0 8px", fontFamily: "'Inter', sans-serif", fontSize: "18px", fontWeight: 400, lineHeight: "28px", color: "#064E3B" }}>
+                <h3 style={{ margin: "0 0 8px", fontFamily: "'Inter', sans-serif", fontSize: "18px", fontWeight: 400, lineHeight: "28px", color: "var(--mm-ink, #064E3B)" }}>
                   {book.title} {book.subtitle}
                 </h3>
-                <p style={{ margin: "0 0 16px", fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: "20px", color: "#64748B" }}>
+                <p style={{ margin: "0 0 16px", fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: "20px", color: "var(--mm-muted, #64748B)" }}>
                   {book.description}
                 </p>
-                <button style={{ width: "100%", padding: "10px", borderRadius: "8px", border: "1px solid #ddd", background: "#fff", cursor: "pointer", fontSize: "13px", fontWeight: 600, color: "#0A2E24" }}>
+                <button style={{ width: "100%", padding: "10px", borderRadius: "8px", border: "1px solid var(--mm-border, #ddd)", background: "var(--mm-surface, #fff)", cursor: "pointer", fontSize: "13px", fontWeight: 600, color: "var(--mm-ink, #0A2E24)" }}>
                   Read Now
                 </button>
               </div>
@@ -109,7 +109,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
 
         /* ── Shared section classes ── */
         .hero-section {
-          background: linear-gradient(160deg, #064E3B 0%, #0A2E24 50%, #064E3B 100%);
+          background: linear-gradient(160deg, var(--mm-deep, #064E3B) 0%, var(--mm-deep, #0A2E24) 50%, var(--mm-deep, #064E3B) 100%);
           padding: 64px 80px;
           position: relative;
           overflow: hidden;
@@ -139,7 +139,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
           max-width: 631px;
         }
         .about-section {
-          background-color: #f5f0e8;
+          background-color: var(--mm-surface-alt, #f5f0e8);
           padding: 72px 80px;
           position: relative;
           overflow: hidden;
@@ -160,7 +160,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
           font-size: 30px;
           font-weight: 100;
           line-height: 36px;
-          color: #064E3B;
+          color: var(--mm-ink, #064E3B);
         }
         .features-grid {
           display: grid;
@@ -168,7 +168,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
           gap: 24px;
         }
         .more-guides-section {
-          background-color: #eeeae0;
+          background-color: var(--mm-track, #eeeae0);
           padding: 64px 80px;
         }
         .more-guides-header {
@@ -183,7 +183,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
           font-size: 30px;
           font-weight: 900;
           line-height: 36px;
-          color: #064E3B;
+          color: var(--mm-ink, #064E3B);
         }
         .more-guides-grid {
           display: grid;
@@ -286,7 +286,7 @@ export default function SepEBookClient({ book }: { book: Book }) {
           <div className="about-grid">
             {/* Book cover */}
             <div className="anim-book-cover">
-              <div style={{ width: "220px", height: "300px", background: "#0A2E24", borderRadius: "8px", boxShadow: "8px 12px 40px rgba(0,0,0,0.25)", position: "relative", overflow: "hidden" }}>
+              <div style={{ width: "220px", height: "300px", background: "var(--mm-deep, #0A2E24)", borderRadius: "8px", boxShadow: "8px 12px 40px rgba(0,0,0,0.25)", position: "relative", overflow: "hidden" }}>
                 <Image src={book.cover} alt={`${book.title} cover`} fill style={{ objectFit: "cover", borderRadius: "8px" }} />
               </div>
             </div>
@@ -294,12 +294,12 @@ export default function SepEBookClient({ book }: { book: Book }) {
             {/* Content */}
             <div className="anim-about-content" style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               <div>
-                <span style={{ display: "inline-flex", alignItems: "center", padding: "4px 12px", borderRadius: "9999px", background: "rgba(212,175,55,0.20)", color: "#064E3B", fontSize: "11px", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginBottom: "12px" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", padding: "4px 12px", borderRadius: "9999px", background: "rgba(212,175,55,0.20)", color: "var(--mm-ink, #064E3B)", fontSize: "11px", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginBottom: "12px" }}>
                   Premium Guide
                 </span>
                 <h2 className="about-title">About this E-Book</h2>
               </div>
-              <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "18px", fontWeight: 100, lineHeight: "29px", color: "#475569" }}>
+              <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "18px", fontWeight: 100, lineHeight: "29px", color: "var(--mm-text, #475569)" }}>
                 {book.description} This guide is crafted by the MoneyMati research team to simplify the complex world of personal finance — actionable from day one.
               </p>
 
@@ -310,8 +310,8 @@ export default function SepEBookClient({ book }: { book: Book }) {
                       {FEATURE_ICONS[i % FEATURE_ICONS.length]}
                     </div>
                     <div>
-                      <p style={{ margin: "0 0 4px", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 700, color: "#064E3B" }}>{f.title}</p>
-                      <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#475569" }}>{f.description}</p>
+                      <p style={{ margin: "0 0 4px", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 700, color: "var(--mm-ink, #064E3B)" }}>{f.title}</p>
+                      <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "var(--mm-text, #475569)" }}>{f.description}</p>
                     </div>
                   </div>
                 ))}
@@ -320,12 +320,12 @@ export default function SepEBookClient({ book }: { book: Book }) {
               <hr style={{ border: "none", borderTop: "1px solid rgba(6,78,59,0.15)", margin: "8px 0 0" }} />
 
               <div style={{ paddingTop: "4px" }}>
-                <p style={{ margin: "0 0 16px", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 300, color: "#064E3B" }}>Meet the Author: MoneyMati</p>
+                <p style={{ margin: "0 0 16px", fontFamily: "'Inter', sans-serif", fontSize: "14px", fontWeight: 300, color: "var(--mm-ink, #064E3B)" }}>Meet the Author: MoneyMati</p>
                 <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-                  <div style={{ width: "52px", height: "68px", borderRadius: "26px", background: "#064E3B", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "2px solid rgba(255,255,255,0.15)" }}>
+                  <div style={{ width: "52px", height: "68px", borderRadius: "26px", background: "var(--mm-deep, #064E3B)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "2px solid rgba(255,255,255,0.15)" }}>
                     <svg width="33" height="21" viewBox="0 0 33 21" fill="none"><path d="M16.125 16.5H17.2125V15.3C17.9125 15.2 18.5063 14.9125 18.9937 14.4375C19.4812 13.9625 19.725 13.35 19.725 12.6C19.725 11.95 19.475 11.4062 18.975 10.9688C18.475 10.5312 17.9 10.175 17.25 9.9V7.125C17.5 7.2 17.7062 7.325 17.8687 7.5C18.0312 7.675 18.15 7.8875 18.225 8.1375L19.575 7.575C19.4 7.05 19.1 6.63125 18.675 6.31875C18.25 6.00625 17.775 5.8 17.25 5.7V4.5H16.125V5.6625C15.425 5.7375 14.8313 5.99375 14.3438 6.43125C13.8562 6.86875 13.6125 7.45 13.6125 8.175C13.6125 8.85 13.8688 9.4125 14.3813 9.8625C14.8938 10.3125 15.475 10.675 16.125 10.95V13.9125C15.725 13.7875 15.3875 13.575 15.1125 13.275C14.8375 12.975 14.65 12.625 14.55 12.225L13.2375 12.7875C13.4375 13.4875 13.7875 14.0625 14.2875 14.5125C14.7875 14.9625 15.4 15.2375 16.125 15.3375V16.5ZM17.25 13.875V11.4C17.525 11.525 17.7688 11.675 17.9813 11.85C18.1938 12.025 18.3 12.2875 18.3 12.6375C18.3 13.0375 18.2 13.3187 18 13.4812C17.8 13.6438 17.55 13.775 17.25 13.875ZM16.125 9.4125C15.85 9.2875 15.6 9.1375 15.375 8.9625C15.15 8.7875 15.0375 8.525 15.0375 8.175C15.0375 7.825 15.15 7.56875 15.375 7.40625C15.6 7.24375 15.85 7.1375 16.125 7.0875V9.4125ZM10.5 21C7.575 21 5.09375 19.9813 3.05625 17.9438C1.01875 15.9062 0 13.425 0 10.5C0 7.575 1.01875 5.09375 3.05625 3.05625C5.09375 1.01875 7.575 0 10.5 0H22.5C25.425 0 27.9062 19.9813 29.9438 17.9438C31.9813 5.09375 33 7.575 33 10.5C33 13.425 31.9813 15.9062 29.9438 17.9438C27.9062 19.9813 25.425 21 22.5 21H10.5ZM10.5 18H22.5C24.575 18 26.3438 17.2687 27.8062 15.8062C29.2687 14.3438 30 12.575 30 10.5C30 8.425 29.2687 6.65625 27.8062 5.19375C26.3438 3.73125 24.575 3 22.5 3H10.5C8.425 3 6.65625 3.73125 5.19375 5.19375C3.73125 6.65625 3 8.425 3 10.5C3 12.575 3.73125 14.3438 5.19375 15.8062C6.65625 17.2687 8.425 18 10.5 18Z" fill="white"/></svg>
                   </div>
-                  <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: "22px", color: "#475569" }}>
+                  <p style={{ margin: 0, fontFamily: "'Inter', sans-serif", fontSize: "14px", lineHeight: "22px", color: "var(--mm-text, #475569)" }}>
                     &quot;Our mission is to democratize financial literacy across the globe. We believe everyone deserves a seat at the table of wealth, provided they have the right tools and knowledge.&quot;
                   </p>
                 </div>

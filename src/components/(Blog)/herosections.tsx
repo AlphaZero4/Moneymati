@@ -22,7 +22,7 @@ const FeaturedArticleCard: React.FC<FeaturedArticleCardProps> = ({
     <section
       className={`${playfair.variable} ${dancing.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#ffffff",
+        backgroundColor: "var(--mm-surface, #ffffff)",
         padding: "24px 16px",
       }}
     >
@@ -93,7 +93,7 @@ const FeaturedArticleCard: React.FC<FeaturedArticleCardProps> = ({
           gap: 8px;
           padding: 14px 28px;
           border-radius: 49px;
-          background-color: #004D40;
+          background-color: var(--mm-deep, #004D40);
           border: none;
           cursor: pointer;
           font-family: var(--font-dm-sans), sans-serif;
@@ -189,7 +189,7 @@ const FeaturedArticleCard: React.FC<FeaturedArticleCardProps> = ({
                 lineHeight: "16px",
                 letterSpacing: "0.6px",
                 textTransform: "uppercase",
-                color: "#11D462",
+                color: "var(--mm-brand-text, #11D462)",
               }}
             >
               Featured Article
@@ -240,7 +240,7 @@ const FeaturedArticleCard: React.FC<FeaturedArticleCardProps> = ({
                 fontWeight: 400,
                 fontSize: "13px",
                 lineHeight: "20px",
-                color: "#94A3B8",
+                color: "var(--mm-muted, #94A3B8)",
               }}
             >
               8 min read

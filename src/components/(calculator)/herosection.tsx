@@ -10,7 +10,7 @@ const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700", "
 
 export default function FinancialCalculators() {
   return (
-    <div className={`${inter.className} ${dancing.variable}`} style={{ backgroundColor: "#f5f0e8" }}>
+    <div className={`${inter.className} ${dancing.variable}`} style={{ backgroundColor: "var(--mm-surface-alt, #f5f0e8)" }}>
 
       {/* Mobile-only responsive overrides — desktop inline styles are untouched */}
       <style>{`
@@ -66,7 +66,7 @@ export default function FinancialCalculators() {
             position: "relative",
             width: "100%",
             minHeight: "200px",
-            backgroundColor: "#0d2818",
+            backgroundColor: "var(--mm-deep, #0d2818)",
             display: "flex",
             flexDirection: "column",
             justifyContent: "flex-start",
@@ -145,7 +145,7 @@ export default function FinancialCalculators() {
           <div
             className="fc-card-inner"
             style={{
-              backgroundColor: "#ffffff",
+              backgroundColor: "var(--mm-surface, #ffffff)",
               borderRadius: "20px",
               padding: "28px 56px",
               boxShadow: "0 8px 40px rgba(0,0,0,0.12)",
@@ -161,12 +161,12 @@ export default function FinancialCalculators() {
               style={{
                 padding: "4px 14px",
                 borderRadius: "9999px",
-                backgroundColor: "#f0fdf4",
+                backgroundColor: "var(--mm-surface-tint, #f0fdf4)",
                 fontSize: "11px",
                 fontWeight: 700,
                 letterSpacing: "1px",
                 textTransform: "uppercase",
-                color: "#047857",
+                color: "var(--mm-brand-strong, #047857)",
                 fontFamily: "var(--font-inter), sans-serif",
               }}
             >
@@ -176,7 +176,7 @@ export default function FinancialCalculators() {
             {/* Title */}
             <h2
               className="fc-card-title"
-              style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "24px", lineHeight: "32px", color: "#1a1a1a" }}
+              style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 700, fontSize: "24px", lineHeight: "32px", color: "var(--mm-ink, #1a1a1a)" }}
             >
               Financial Planning Suite
             </h2>
@@ -184,7 +184,7 @@ export default function FinancialCalculators() {
             {/* Description */}
             <p
               className="fc-card-desc"
-              style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: "14px", lineHeight: "22px", color: "#64748b", maxWidth: "380px" }}
+              style={{ margin: 0, fontFamily: "var(--font-inter), sans-serif", fontWeight: 400, fontSize: "14px", lineHeight: "22px", color: "var(--mm-muted, #64748b)", maxWidth: "380px" }}
             >
               Take control of your financial destiny with our suite of precision tools. Whether you're estimating returns, planning for retirement, or calculating long-term wealth growth, our algorithms provide the clarity you need.
             </p>
@@ -193,7 +193,7 @@ export default function FinancialCalculators() {
       </div>
 
       {/* ── Spacer for card overflow ── */}
-      <div className="fc-spacer" style={{ height: "180px", backgroundColor: "#f5f0e8" }} />
+      <div className="fc-spacer" style={{ height: "180px", backgroundColor: "var(--mm-surface-alt, #f5f0e8)" }} />
 
     </div>
   );

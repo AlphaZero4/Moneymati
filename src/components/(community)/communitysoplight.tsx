@@ -46,7 +46,7 @@ const forumStatuses = [
   },
   {
     label: "No Unread",
-    borderColor: "#e2e8f0",
+    borderColor: "var(--mm-border, #e2e8f0)",
     icon: (
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M5.73333 9.73333L10.4333 5.03333L9.5 4.1L5.73333 7.86667L3.83333 5.96667L2.9 6.9L5.73333 9.73333ZM6.66667 13.3333C5.74444 13.3333 4.87778 13.1583 4.06667 12.8083C3.25556 12.4583 2.55 11.9833 1.95 11.3833C1.35 10.7833 0.875 10.0778 0.525 9.26667C0.175 8.45555 0 7.58889 0 6.66667C0 5.74444 0.175 4.87778 0.525 4.06667C0.875 3.25556 1.35 2.55 1.95 1.95C2.55 1.35 3.25556 0.875 4.06667 0.525C4.87778 0.175 5.74444 0 6.66667 0C7.58889 0 8.45555 0.175 9.26667 0.525C10.0778 0.875 10.7833 1.35 11.3833 1.95C11.9833 2.55 12.4583 3.25556 12.8083 4.06667C13.1583 4.87778 13.3333 5.74444 13.3333 6.66667C13.3333 7.58889 13.1583 8.45555 12.8083 9.26667C12.4583 10.0778 11.9833 10.7833 11.3833 11.3833C10.7833 11.9833 10.0778 12.4583 9.26667 12.8083C8.45555 13.1583 7.58889 13.3333 6.66667 13.3333ZM6.66667 12C8.15556 12 9.41667 11.4833 10.45 10.45C11.4833 9.41667 12 8.15556 12 6.66667C12 5.17778 11.4833 3.91667 10.45 2.88333C9.41667 1.85 8.15556 1.33333 6.66667 1.33333C5.17778 1.33333 3.91667 1.85 2.88333 2.88333C1.85 3.91667 1.33333 5.17778 1.33333 6.66667C1.33333 8.15556 1.85 9.41667 2.88333 10.45C3.91667 11.4833 5.17778 12 6.66667 12Z" fill="#94A3B8"/>
@@ -70,7 +70,7 @@ export default function CommunitySpotlight() {
     <section
       className={`${playfair.variable} ${dmSans.variable}`}
       style={{
-        backgroundColor: "#f5f0e8",
+        backgroundColor: "var(--mm-surface-alt, #f5f0e8)",
         padding: "40px 48px 48px",
       }}
     >
@@ -87,7 +87,7 @@ export default function CommunitySpotlight() {
         {/* ── Network Spotlight Card ── */}
         <div
           style={{
-            background: "linear-gradient(135deg, #214533, #047857)",
+            background: "linear-gradient(135deg, var(--mm-deep, #214533), var(--mm-brand-strong, #047857))",
             borderRadius: "20px",
             padding: "28px",
             display: "flex",
@@ -133,7 +133,7 @@ export default function CommunitySpotlight() {
                 height: "72px",
                 borderRadius: "12px",
                 overflow: "hidden",
-                backgroundColor: "#065f46",
+                backgroundColor: "var(--mm-brand-strong, #065f46)",
                 position: "relative",
                 flexShrink: 0,
               }}
@@ -177,12 +177,12 @@ export default function CommunitySpotlight() {
               width: "100%",
               padding: "14px",
               borderRadius: "12px",
-              backgroundColor: "#ffffff",
+              backgroundColor: "var(--mm-surface, #ffffff)",
               border: "none",
               cursor: "pointer",
               fontSize: "15px",
               fontWeight: 700,
-              color: "#004D40",
+              color: "var(--mm-ink, #004D40)",
               fontFamily: "var(--font-dm-sans), sans-serif",
               display: "flex",
               alignItems: "center",
@@ -200,7 +200,7 @@ export default function CommunitySpotlight() {
         {/* ── Community Activity Card ── */}
         <div
           style={{
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--mm-surface, #ffffff)",
             borderRadius: "20px",
             padding: "28px",
             display: "flex",
@@ -215,7 +215,7 @@ export default function CommunitySpotlight() {
                 margin: 0,
                 fontSize: "20px",
                 fontWeight: 700,
-                color: "#1a1a1a",
+                color: "var(--mm-ink, #1a1a1a)",
                 fontFamily: "var(--font-dm-sans), sans-serif",
               }}
             >
@@ -226,7 +226,7 @@ export default function CommunitySpotlight() {
               style={{
                 fontSize: "14px",
                 fontWeight: 500,
-                color: "#214533",
+                color: "var(--mm-ink, #214533)",
                 textDecoration: "none",
                 fontFamily: "var(--font-dm-sans), sans-serif",
               }}
@@ -259,7 +259,7 @@ export default function CommunitySpotlight() {
                       style={{
                         fontSize: "14px",
                         fontWeight: a.muted ? 400 : 500,
-                        color: a.muted ? "#94a3b8" : "#1a1a1a",
+                        color: a.muted ? "var(--mm-muted, #94a3b8)" : "#1a1a1a",
                         fontFamily: "var(--font-dm-sans), sans-serif",
                       }}
                     >
@@ -269,7 +269,7 @@ export default function CommunitySpotlight() {
                       <div
                         style={{
                           fontSize: "12px",
-                          color: "#94a3b8",
+                          color: "var(--mm-muted, #94a3b8)",
                           fontFamily: "var(--font-dm-sans), sans-serif",
                           marginTop: "2px",
                         }}
@@ -280,7 +280,7 @@ export default function CommunitySpotlight() {
                   </div>
                 </div>
                 {i < activities.length - 1 && (
-                  <div style={{ height: "1px", backgroundColor: "#f1f5f9" }} />
+                  <div style={{ height: "1px", backgroundColor: "var(--mm-surface-alt, #f1f5f9)" }} />
                 )}
               </div>
             ))}
@@ -294,7 +294,7 @@ export default function CommunitySpotlight() {
               gap: "12px",
               marginTop: "auto",
               paddingTop: "8px",
-              borderTop: "1px solid #f1f5f9",
+              borderTop: "1px solid var(--mm-border, #f1f5f9)",
             }}
           >
             <span
@@ -303,7 +303,7 @@ export default function CommunitySpotlight() {
                 fontWeight: 700,
                 letterSpacing: "0.8px",
                 textTransform: "uppercase",
-                color: "#94a3b8",
+                color: "var(--mm-muted, #94a3b8)",
                 fontFamily: "var(--font-dm-sans), sans-serif",
                 whiteSpace: "nowrap",
               }}
@@ -321,7 +321,7 @@ export default function CommunitySpotlight() {
                     padding: "8px 16px",
                     borderRadius: "9999px",
                     border: `1px solid ${s.borderColor}`,
-                    backgroundColor: "#eef2f7",
+                    backgroundColor: "var(--mm-surface-alt, #eef2f7)",
                     cursor: "pointer",
                   }}
                 >
@@ -330,7 +330,7 @@ export default function CommunitySpotlight() {
                     style={{
                       fontSize: "14px",
                       fontWeight: 700,
-                      color: "#1e293b",
+                      color: "var(--mm-ink, #1e293b)",
                       fontFamily: "var(--font-dm-sans), sans-serif",
                     }}
                   >

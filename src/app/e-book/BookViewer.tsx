@@ -561,7 +561,7 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
   return (
     <div style={{
       width: "100%", height: "100vh",
-      background: "#1a3a2e",
+      background: "var(--mm-deep, #1a3a2e)",
       display: "flex", flexDirection: "column", overflow: "hidden",
     }}>
       <style>{`
@@ -609,7 +609,7 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
                   position: "relative",
                   borderRadius: 12,
                   overflow: "hidden",
-                  background: "#ffffff",
+                  background: "var(--mm-surface, #ffffff)",
                   boxShadow: "0 8px 40px rgba(0,0,0,0.32), 0 2px 8px rgba(0,0,0,0.16)",
                 }}>
                   {zoomedPw > 0 && ph > 0 && (
@@ -651,8 +651,8 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
                   style={navBtnStyle("prev", isPrevDisabled)}
                   disabled={isPrevDisabled}
                   onClick={() => go("bwd")}
-                  onMouseEnter={e => { if (!isPrevDisabled) { e.currentTarget.style.background = "#f0f0f0"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.18)"; }}}
-                  onMouseLeave={e => { if (!isPrevDisabled) { e.currentTarget.style.background = "#ffffff"; e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.12)"; }}}
+                  onMouseEnter={e => { if (!isPrevDisabled) { e.currentTarget.style.background = "var(--mm-surface-alt, #f0f0f0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.18)"; }}}
+                  onMouseLeave={e => { if (!isPrevDisabled) { e.currentTarget.style.background = "var(--mm-surface, #ffffff)"; e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.12)"; }}}
                   aria-label="Previous page"
                 >
                   &#8249;
@@ -664,8 +664,8 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
                   style={navBtnStyle("next", isNextDisabled)}
                   disabled={isNextDisabled}
                   onClick={() => go("fwd")}
-                  onMouseEnter={e => { if (!isNextDisabled) { e.currentTarget.style.background = "#f0f0f0"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.18)"; }}}
-                  onMouseLeave={e => { if (!isNextDisabled) { e.currentTarget.style.background = "#ffffff"; e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.12)"; }}}
+                  onMouseEnter={e => { if (!isNextDisabled) { e.currentTarget.style.background = "var(--mm-surface-alt, #f0f0f0)"; e.currentTarget.style.boxShadow = "0 4px 16px rgba(0,0,0,0.18)"; }}}
+                  onMouseLeave={e => { if (!isNextDisabled) { e.currentTarget.style.background = "var(--mm-surface, #ffffff)"; e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.12)"; }}}
                   aria-label="Next page"
                 >
                   &#8250;
@@ -741,9 +741,9 @@ export default function BookViewer({ pdfFile }: BookViewerProps) {
             href={withBase(pdfFile)}
             download
             style={{
-              background: "#ffffff",
+              background: "var(--mm-surface, #ffffff)",
               border: "1px solid rgba(255,255,255,0.2)",
-              color: "#1a3a2e",
+              color: "var(--mm-ink, #1a3a2e)",
               cursor: "pointer",
               padding: "0 16px",
               borderRadius: 8,

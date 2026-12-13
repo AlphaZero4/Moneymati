@@ -142,7 +142,7 @@ export default function FinancialConfidence() {
           style={{
             width: "48px",
             height: "3px",
-            backgroundColor: "#10B981",
+            backgroundColor: "var(--mm-brand, #10B981)",
             margin: "0 auto 24px",
             borderRadius: "2px",
           }}
